@@ -14,12 +14,12 @@ public class DefaultController implements IController {
         if (gamepad.left_stick_x == 0){
             return 0;
         }
-        double robotAngle = Math.atan2(gamepad.left_stick_y,gamepad.left_stick_x);
+        double robotAngle = Math.atan2(gamepad.left_stick_x,gamepad.left_stick_y);
 
         return (float) robotAngle;
     }
 
     public float computePower() {
-        return 0;
+        return (float) Math.hypot(gamepad.left_stick_x, gamepad.left_stick_y);
     }
 }
