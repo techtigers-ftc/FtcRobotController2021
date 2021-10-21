@@ -2,10 +2,20 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+/**
+ * Returns the correct controller cobject based on input
+ */
+
 public class ControllerFactory {
 
-
-    public IController getController(String controller, Gamepad gamepad){
+    /**
+     *
+     * @param controller which controller to return
+     * @param gamepad gamepad object
+     * @return controller object
+     * @throws Exception if invalid controlle name is inputed
+     */
+    public IController getController(String controller, Gamepad gamepad) throws Exception {
 
         if (controller == "DefaultController"){
             IController controllerObj = new DefaultController(gamepad);
@@ -14,7 +24,6 @@ public class ControllerFactory {
 
         else;
 
-        IController controllerObj = new DefaultController(gamepad);
-        return controllerObj;
+        throw new Exception("please pass a valid controller");
     }
 }

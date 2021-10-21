@@ -24,7 +24,7 @@ public class ControllerTest {
     }
 
     @Test()
-    public void testCero(){
+    public void testZero(){
         DefaultController controller = this.initController();
         this.mockGamepad.left_stick_x = 0;
         this.mockGamepad.left_stick_y = 0;
@@ -40,7 +40,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_y = 1;
         controller.update();
         assertEquals( (float) controller.getDriveDirection(), 0);
-//        assertEquals(controller.computePower(), 0);
+        assertEquals(controller.getDrivePower(), 1);
     }
 
     @Test()
@@ -50,7 +50,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_y = 0;
         controller.update();
         assertEquals( (float) controller.getDriveDirection(), (float) Math.PI/2);
-//        assertEquals(controller.computePower(), 0);
+        assertEquals(controller.getDrivePower(), 1);
     }
     @Test()
     public void testLeft(){
@@ -58,8 +58,8 @@ public class ControllerTest {
         this.mockGamepad.left_stick_x = -1;
         this.mockGamepad.left_stick_y = 0;
         controller.update();
-        assertEquals(round(controller.getDriveDirection()), round(-1*(Math.PI/2)));
-//        assertEquals(controller.computePower(), 0);
+        assertEquals(round(controller.getDriveDirection()), round(Math.PI*3/2));
+        assertEquals(controller.getDrivePower(), 1);
     }
     @Test()
     public void testBack(){
@@ -68,7 +68,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_y = -1;
         controller.update();
         assertEquals(round(controller.getDriveDirection()),0);
-//        assertEquals(controller.computePower(), 0);
+        assertEquals(controller.getDrivePower(), 1);
     }
 
     @Test()
@@ -79,7 +79,7 @@ public class ControllerTest {
         controller.update();
 
         assertEquals( (float) controller.getDriveDirection(), (float) Math.PI/4);
-//        assertEquals(controller.computePower(), 0);
+        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
     }
     @Test()
     public void testPower(){
@@ -89,7 +89,17 @@ public class ControllerTest {
         controller.update();
 
         assertEquals( round(controller.getDrivePower()), round(Math.sqrt(2)));
-//        assertEquals(controller.computePower(), 0);
+
+    }
+    @Test()
+    public void testDownLeftDiagonal(){
+        DefaultController controller = this.initController();
+        this.mockGamepad.left_stick_x = -1;
+        this.mockGamepad.left_stick_y = -1;
+        controller.update();
+
+        assertEquals( round(controller.getDriveDirection()), round(Math.PI + Math.PI/4));
+        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
     }
 
 }

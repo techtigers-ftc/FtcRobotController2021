@@ -45,6 +45,10 @@ public class DefaultController implements IController {
         if (gamepad.left_stick_x == 0){
             return 0;
         }
+        if (this.direction <= 0){
+            return (float) ((float) (Math.PI - Math.abs(this.direction)) + Math.PI);
+        }
+        System.out.println(Math.toDegrees(this.direction));
         return this.direction;
     }
 
