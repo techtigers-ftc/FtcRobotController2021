@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.Range;
 
 /**
  * Takes inputs from a gamepad and converts them into a standard format that the driver and manipulators can read
@@ -27,13 +28,14 @@ public class DefaultController implements IController {
 
         // sets direction to the angle formed in the triangle made by the x and y of the stiks
         //Inverted from y/x to x/y so that the 0 points forward as it would face to the right in y/x
-        this.direction = (double) Math.atan2(gamepad.left_stick_x,gamepad.left_stick_y);
+        double actualDir = Math.atan2(gamepad.left_stick_y,gamepad.left_stick_x);
+        this.direction = (actualDir+ Math.PI*2)%(Math.PI*2);
 
         //power is the hypotenuse of the triangle made by the x and y of the left stick
-        this.power = (double) Math.hypot(gamepad.left_stick_x, gamepad.left_stick_y);
+        this.power = Range.clip(Math.hypot(gamepad.left_stick_x, gamepad.left_stick_y), -1,1);
 
         //this is the speed of the orientation turn, just plain right stick x
-        this.turnPower = (double) gamepad.right_stick_x;
+        this.turnPower = gamepad.right_stick_x;
 
     }
 
@@ -42,15 +44,6 @@ public class DefaultController implements IController {
      * @return drive direction
      */
     public double getDriveDirection() {
-        if (gamepad.left_stick_x == 0){
-            if(gamepad.left_stick_y >=0){
-                return 0;
-            }
-        }
-        if (this.direction <= 0){
-            return (double) ((double) (Math.PI - Math.abs(this.direction)) + Math.PI);
-        }
-        System.out.println(Math.toDegrees(this.direction));
         return this.direction;
     }
 
