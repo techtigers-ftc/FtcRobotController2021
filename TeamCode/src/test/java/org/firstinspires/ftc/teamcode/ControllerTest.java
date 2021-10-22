@@ -38,7 +38,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_x = 0;
         this.mockGamepad.left_stick_y = 1;
         controller.update();
-        assertEquals( (float) controller.getDriveDirection(), 0);
+        assertEquals( (double) controller.getDriveDirection(), 0);
         assertEquals(controller.getDrivePower(), 1);
     }
 
@@ -48,7 +48,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_x = 1;
         this.mockGamepad.left_stick_y = 0;
         controller.update();
-        assertEquals( (float) controller.getDriveDirection(), (float) Math.PI/2);
+        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/2);
         assertEquals(controller.getDrivePower(), 1);
     }
     @Test()
@@ -77,7 +77,7 @@ public class ControllerTest {
         this.mockGamepad.left_stick_y = 1;
         controller.update();
 
-        assertEquals( (float) controller.getDriveDirection(), (float) Math.PI/4);
+        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/4);
         assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
     }
     @Test()
