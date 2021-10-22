@@ -6,7 +6,6 @@ import org.firstinspires.ftc.teamcode.controllers.DefaultController;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.ArgumentMatchers.floatThat;
 import static org.mockito.Mockito.mock;
 
 public class ControllerTest {

@@ -12,18 +12,18 @@ public interface IController {
      * Returns the target direction of the robot in radians. this is for strafing only
      * @return target direction in raidans
      */
-    public float getDriveDirection();
+    public double getDriveDirection();
 
     /**
      * Will get the power at which the robot should drive based on the stick inputs of the gamepad.
      * @return target power at which the robot should drive. ranges from -1 to 1
      */
-    public float getDrivePower();
+    public double getDrivePower();
 
     /**
      * Returns the target power at which the robot will turn.
      * @return target power of turn. Range -1 to 1
      */
-    public float getTurnPower();
+    public double getTurnPower();
 
 }
