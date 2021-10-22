@@ -11,19 +11,19 @@ public class DefaultController implements IController {
     private double direction;
     private double power;
     private double turnPower;
-
+    /**
+     * Sets up the gamepad
+     */
     public DefaultController(Gamepad gamepad){
-        /**
-         * Sets up the gamepad
-         */
+
         this.gamepad = gamepad;
     }
 
-
+    /**
+     * Does all the math and sets class atributes according to the gamepad
+     */
     public void update(){
-        /**
-         * Does all the math and sets class atributes according to the gamepad
-         */
+
 
         // sets direction to the angle formed in the triangle made by the x and y of the stiks
         //Inverted from y/x to x/y so that the 0 points forward as it would face to the right in y/x
