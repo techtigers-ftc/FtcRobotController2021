@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.drivers;
 
+import org.firstinspires.ftc.teamcode.controllers.IController;
+
 public class FakeController implements IController {
     public double driveDirection;
     public double drivePower;
@@ -10,6 +12,11 @@ public class FakeController implements IController {
         // Doing this because controller is expected to return direction in radians
         this.driveDirection = Math.toRadians(driveDirection);
         this.turnPower = turnPower;
+    }
+
+    @Override
+    public void update() {
+
     }
 
     @Override

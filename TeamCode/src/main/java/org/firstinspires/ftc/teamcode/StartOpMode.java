@@ -34,6 +34,9 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.firstinspires.ftc.teamcode.controllers.ControllerFactory;
+import org.firstinspires.ftc.teamcode.controllers.DefaultController;
+import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 
@@ -67,7 +70,7 @@ public class StartOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.REVERSE);
 
         Gamepad gamepad = gamepad1;
-        IController controller = new FakeDefaultController(gamepad);
+        IController controller = new DefaultController(gamepad1);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
 
         telemetry.addData("Waiting for ", "Start");
@@ -77,21 +80,21 @@ public class StartOpMode extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-//            controller.update();
-//            driver.drive(controller);
+            controller.update();
+            driver.drive(controller);
 
-            double r = Math.hypot(gamepad1.left_stick_x, gamepad1.left_stick_y);
-            double robotAngle = Math.atan2(gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI / 4;
-            double rightX = gamepad1.right_stick_x;
-            final double v1 = r * Math.cos(robotAngle) + rightX;
-            final double v2 = r * Math.sin(robotAngle) - rightX;
-            final double v3 = r * Math.sin(robotAngle) + rightX;
-            final double v4 = r * Math.cos(robotAngle) - rightX;
-
-            leftFront.setPower(v1);
-            rightFront.setPower(v2);
-            leftBack.setPower(v3);
-            rightBack.setPower(v4);
+//            double r = Math.hypot(gamepad1.left_stick_x, gamepad1.left_stick_y);
+//            double robotAngle = Math.atan2(gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI / 4;
+//            double rightX = gamepad1.right_stick_x;
+////            final double v1 = r * Math.cos(robotAngle) + rightX;
+//            final double v2 = r * Math.sin(robotAngle) - rightX;
+//            final double v3 = r * Math.sin(robotAngle) + rightX;
+//            final double v4 = r * Math.cos(robotAngle) - rightX;
+//
+//            leftFront.setPower(v1);
+//            rightFront.setPower(v2);
+//            leftBack.setPower(v3);
+//            rightBack.setPower(v4);
 
             telemetry.addData("Left Stick x", gamepad.left_stick_x);
             telemetry.addData("Left Stick y", gamepad.left_stick_y);

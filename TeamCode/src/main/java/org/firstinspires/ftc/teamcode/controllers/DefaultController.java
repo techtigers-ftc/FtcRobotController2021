@@ -43,7 +43,9 @@ public class DefaultController implements IController {
      */
     public double getDriveDirection() {
         if (gamepad.left_stick_x == 0){
-            return 0;
+            if(gamepad.left_stick_y >=0){
+                return 0;
+            }
         }
         if (this.direction <= 0){
             return (double) ((double) (Math.PI - Math.abs(this.direction)) + Math.PI);

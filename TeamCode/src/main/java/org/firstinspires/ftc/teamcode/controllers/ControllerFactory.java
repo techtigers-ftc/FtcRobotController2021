@@ -15,7 +15,7 @@ public class ControllerFactory {
      * @return controller object
      * @throws Exception if invalid controlle name is inputed
      */
-    public IController getController(String controller, Gamepad gamepad) throws Exception {
+    public static IController getController(String controller, Gamepad gamepad) throws Exception {
 
         if (controller == "DefaultController"){
             IController controllerObj = new DefaultController(gamepad);
