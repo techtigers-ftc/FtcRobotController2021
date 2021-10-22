@@ -4,8 +4,6 @@ package org.firstinspires.ftc.teamcode.drivers;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.teamcode.controllers.IController;
-
 /**
  * Implementation of driver interface for Mecanum drive
  */

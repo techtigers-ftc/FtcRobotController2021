@@ -1,7 +1,5 @@
 package org.firstinspires.ftc.teamcode.drivers;
 
-import org.firstinspires.ftc.teamcode.controllers.IController;
-
 public class FakeController implements IController {
     public double driveDirection;
     public double drivePower;
