@@ -1,5 +1,4 @@
 package org.firstinspires.ftc.teamcode.drivers;
-import static org.mockito.Mockito.*;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
@@ -8,9 +7,10 @@ import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 import org.mockito.AdditionalMatchers;
 
-import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.stream.Stream;
+
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 class MotorOutputs {
     public double leftFront;
