@@ -1,0 +1,13 @@
+package org.firstinspires.ftc.teamcode.drivers;
+
+/**
+ * Interface for classes that drive the robot. Drivers take inputs from Controllers and convert
+ * into robot motion
+ */
+public interface IDriver {
+    /**
+     * Drives the robot based on inputs from the controller
+     * @param controller Gives inputs to drive the robot
+     */
+    void drive(IController controller);
+}
