@@ -75,7 +75,7 @@ public class MecanumDriver implements IDriver {
     @Override
     public void drive(IController controller) {
         // Doing this to compensate for controller treating forward as 0, but we treat it like 90
-        double adjDirection = controller.getDriveDirection() + Math.PI/2;
+        double adjDirection = controller.getDriveDirection();
 
         double drivePower = controller.getDrivePower();
         double turnPower = controller.getTurnPower();
