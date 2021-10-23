@@ -45,82 +45,82 @@ public class MecanumDriverTest {
         return Stream.of(
                 Arguments.of(
                         "Forward Drive 50%",
-                        new FakeController(0.5, 0, 0),
+                        new FakeController(0.5, 90, 0),
                         new MotorOutputs(0.5, 0.5, 0.5, 0.5)
                 ),
                 Arguments.of(
                         "Forward Drive 100%",
-                        new FakeController(1,    0, 0),
+                        new FakeController(1,    90, 0),
                         new MotorOutputs(1, 1, 1, 1)
                 ),
                 Arguments.of(
                         "Reverse Drive 50%",
-                        new FakeController(0.5, 180, 0),
+                        new FakeController(0.5, 270, 0),
                         new MotorOutputs(-0.5, -0.5, -0.5, -0.5)
                 ),
                 Arguments.of(
                         "Reverse Drive 100%",
-                        new FakeController(1, 180, 0),
+                        new FakeController(1, 270, 0),
                         new MotorOutputs(-1, -1, -1, -1)
                 ),
                 Arguments.of(
                         "Left Strafe 50%",
-                        new FakeController(0.5, 90, 0),
+                        new FakeController(0.5, 180, 0),
                         new MotorOutputs(0.5, -0.5, -0.5, 0.5)
                 ),
                 Arguments.of(
                         "Left Strafe 100%",
-                        new FakeController(1, 90, 0),
+                        new FakeController(1, 180, 0),
                         new MotorOutputs(1, -1, -1, 1)
                 ),
                 Arguments.of(
                         "Right Strafe 50%",
-                        new FakeController(0.5, 270, 0),
+                        new FakeController(0.5, 0, 0),
                         new MotorOutputs(-0.5, 0.5, 0.5, -0.5)
                 ),
                 Arguments.of(
                         "Right Strafe 100%",
-                        new FakeController(1, 270, 0),
+                        new FakeController(1, 0, 0),
                         new MotorOutputs(-1, 1, 1, -1)
                 ),
                 Arguments.of(
                         "Forward-Left Strafe 50%",
-                        new FakeController(0.5, 315, 0),
-                        new MotorOutputs(0, 0.5, 0.5, 0)
+                        new FakeController(0.5, 135, 0),
+                        new MotorOutputs(0.5, 0, 0, 0.5)
                 ),
                 Arguments.of(
                         "Forward-Left Strafe 100%",
-                        new FakeController(1, 315, 0),
-                        new MotorOutputs(0, 1, 1, 0)
+                        new FakeController(1, 135, 0),
+                        new MotorOutputs(1, 0, 0, 1)
                 ),
                 Arguments.of(
                         "Forward-Right Strafe 50%",
                         new FakeController(0.5, 45, 0),
-                        new MotorOutputs(0.5, 0, 0, 0.5)
+                        new MotorOutputs(0, 0.5, 0.5, 0)
                 ),
                 Arguments.of(
                         "Forward-Right Strafe 100%",
                         new FakeController(1, 45, 0),
-                        new MotorOutputs(1, 0, 0, 1)
+                        new MotorOutputs(0, 1, 1, 0)
                 ),
                 Arguments.of(
                         "Reverse-Left Strafe 50%",
-                        new FakeController(0.5, 135, 0),
+                        new FakeController(0.5, 225, 0),
                         new MotorOutputs(0, -0.5, -0.5, 0)
                 ),
                 Arguments.of(
                         "Reverse-Left Strafe 100%",
-                        new FakeController(1, 135, 0),
+                        new FakeController(1, 225, 0),
                         new MotorOutputs(0, -1, -1, 0)
                 ),
                 Arguments.of(
                         "Reverse-Right Strafe 50%",
-                        new FakeController(0.5, 225, 0),
+                        new FakeController(0.5, 315, 0),
                         new MotorOutputs(-0.5, 0, 0, -0.5)
                 ),
                 Arguments.of(
                         "Reverse-Right Strafe 100%",
-                        new FakeController(1, 225, 0),
+                        new FakeController(1, 315, 0),
                         new MotorOutputs(-1, 0, 0, -1)
                 ),
                 Arguments.of(
@@ -145,37 +145,37 @@ public class MecanumDriverTest {
                 ),
                 Arguments.of(
                         "Drive Forward 50% Turn right 25%",
-                        new FakeController(.5, 0, .25),
+                        new FakeController(.5, 90, .25),
                         new MotorOutputs(.75, .75, .25, .25)
                 ),
                 Arguments.of(
                         "Drive Forward 50% Turn left 25%",
-                        new FakeController(.5, 0, -.25),
+                        new FakeController(.5, 90, -.25),
                         new MotorOutputs(.25, .25, .75, .75)
                 ),
                 Arguments.of(
                         "Drive Forward 100% Turn right 100%",
-                        new FakeController(1, 0, 1),
+                        new FakeController(1, 90, 1),
                         new MotorOutputs(1, 1, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 100% Turn left 100%",
-                        new FakeController(1, 0, -1),
+                        new FakeController(1, 90, -1),
                         new MotorOutputs(0, 0, 1, 1)
                 ),
                 Arguments.of(
                         "Drive Reverse 100% Turn right 100%",
-                        new FakeController(-1, 0, 1),
+                        new FakeController(-1, 90, 1),
                         new MotorOutputs(-1, -1, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 100% Turn left 100%",
-                        new FakeController(-1, 0, -1),
+                        new FakeController(-1, 90, -1),
                         new MotorOutputs(0, 0, -1, -1)
                 ),
                 Arguments.of(
                         "Strafe right 100% Turn right 100%",
-                        new FakeController(1, 270, 1),
+                        new FakeController(1, 0, 1),
                         new MotorOutputs(-1, 1, 0, 0)
                 )
         );
@@ -194,30 +194,4 @@ public class MecanumDriverTest {
         verify(this.rightFront).setPower(AdditionalMatchers.eq(expectedPower.rightFront, delta));
         verify(this.rightBack).setPower(AdditionalMatchers.eq(expectedPower.rightBack, delta));
     }
-
-//    @Test
-//    public void driveBackward(FakeController controller, double[] outputs) {
-//        MecanumDriver driver = initDriver();
-//        FakeController controller = new FakeController(0.5, -180)
-//
-//        driver.drive(controller);
-//
-//        verify(this.leftFront, times(1)).setPower(-0.5);
-//        verify(this.leftBack, times(1)).setPower(-0.5);
-//        verify(this.rightFront, times(1)).setPower(-0.5);
-//        verify(this.rightBack, times(1)).setPower(-0.5);
-//    }
-//
-//    @Test
-//    public void driveBackward() {
-//        MecanumDriver driver = initDriver();
-//        FakeController controller = new FakeController(0.5, -180);
-//
-//        driver.drive(controller);
-//
-//        verify(this.leftFront, times(1)).setPower(-0.5);
-//        verify(this.leftBack, times(1)).setPower(-0.5);
-//        verify(this.rightFront, times(1)).setPower(-0.5);
-//        verify(this.rightBack, times(1)).setPower(-0.5);
-//    }
 }
