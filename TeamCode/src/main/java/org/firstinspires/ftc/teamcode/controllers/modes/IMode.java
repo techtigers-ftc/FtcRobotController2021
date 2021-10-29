@@ -1,0 +1,40 @@
+package org.firstinspires.ftc.teamcode.controllers.modes;
+
+/**
+ * Interface for a step passed to the controller
+ */
+public interface IMode {
+    /**
+     * Allows mode to initialize itself
+     */
+    void start();
+
+    /**
+     * Tells you if mode has finished executing
+     * @return True if finished, false otherwise
+     */
+    boolean isFinished();
+
+    /**
+     * Allows the mode to update internal parameters
+     */
+    void update();
+
+    /**
+     * Returns the target direction of the robot in radians. this is for strafing only
+     * @return target direction in raidans
+     */
+    double getDriveDirection();
+
+    /**
+     * Will get the power at which the robot should drive based on the stick inputs of the gamepad.
+     * @return target power at which the robot should drive. ranges from -1 to 1
+     */
+    double getDrivePower();
+
+    /**
+     * Returns the target power at which the robot will turn.
+     * @return target power of turn. Range -1 to 1
+     */
+    double getTurnPower();
+}
