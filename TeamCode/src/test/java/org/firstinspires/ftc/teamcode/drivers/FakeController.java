@@ -33,4 +33,14 @@ public class FakeController implements IController {
     public double getTurnPower() {
         return turnPower;
     }
+
+    @Override
+    public double getIntakePower() {
+        return 0;
+    }
+
+    @Override
+    public double getSpinPower() {
+        return 0;
+    }
 }

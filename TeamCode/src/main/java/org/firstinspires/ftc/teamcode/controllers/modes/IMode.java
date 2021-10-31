@@ -37,4 +37,16 @@ public interface IMode {
      * @return target power of turn. Range -1 to 1
      */
     double getTurnPower();
+
+    /**
+     * Returns the target power which the intake motor should run.
+     * @return target power at which the intake motor should run. Range -1 to 1
+     */
+    double getIntakePower();
+
+    /**
+     * Returns the target power at which the spinner should run.
+     * @return target power of spinner. Range -1 to 1
+     */
+    double getSpinPower();
 }

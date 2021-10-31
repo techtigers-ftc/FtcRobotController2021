@@ -30,12 +30,17 @@ class ControllerOutputs{
     public double drivePower;
     public double driveDirection;
     public double turnPower;
+    public double intakePower;
+    public double spinPower;
 
-    public ControllerOutputs(double drivePower, double driveDirection, double turnPower){
+    public ControllerOutputs(double drivePower, double driveDirection, double turnPower,
+                             double intakePower, double spinPower){
 
         this.driveDirection = driveDirection;
         this.drivePower = drivePower;
         this.turnPower = turnPower;
+        this.intakePower = intakePower;
+        this.spinPower = spinPower;
     }
 }
 public class ControllerTest {
@@ -44,8 +49,7 @@ public class ControllerTest {
 
     private DefaultController initController(){
         mockGamepad = mock(Gamepad.class);
-        DefaultController controller = new DefaultController(mockGamepad);
-        return controller;
+        return new DefaultController(mockGamepad);
     }
 
     private static Stream<Arguments> providesParametersForController() {
@@ -54,109 +58,110 @@ public class ControllerTest {
                 Arguments.of(
                         "No inputs",
                         new GamepadInputs(0, 0, 0),
-                        new ControllerOutputs(0, 0, 0)
+                        new ControllerOutputs(0, 0, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left",
                         new GamepadInputs(-1, 0, 0),
-                        new ControllerOutputs(1, Math.PI, 0)
+                        new ControllerOutputs(1, Math.PI, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right",
                         new GamepadInputs(1, 0, 0),
-                        new ControllerOutputs(1, 0, 0)
+                        new ControllerOutputs(1, 0, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse",
+
                         new GamepadInputs(0, 1, 0),
-                        new ControllerOutputs(1, Math.PI*1.5, 0)
+                        new ControllerOutputs(1, Math.PI*1.5, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Forward",
                         new GamepadInputs(0, -1, 0),
-                        new ControllerOutputs(1, Math.PI/2, 0)
+                        new ControllerOutputs(1, Math.PI/2, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal",
                         new GamepadInputs(1, -1, 0),
-                        new ControllerOutputs(1, Math.PI/4, 0)
+                        new ControllerOutputs(1, Math.PI/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal",
                         new GamepadInputs(-1, -1, 0),
-                        new ControllerOutputs(1, Math.PI*3/4, 0)
+                        new ControllerOutputs(1, Math.PI*3/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse",
                         new GamepadInputs(1, 1, 0),
-                        new ControllerOutputs(1, Math.PI*7/4, 0)
+                        new ControllerOutputs(1, Math.PI*7/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse",
                         new GamepadInputs(-1, 1, 0),
-                        new ControllerOutputs(1, Math.PI*5/4, 0)
+                        new ControllerOutputs(1, Math.PI*5/4, 0, 0, 0)
                 ),
 
 
                 Arguments.of(
                         "Strafe Left 50%",
                         new GamepadInputs(-0.5f, 0, 0),
-                        new ControllerOutputs(.5, Math.PI, 0)
+                        new ControllerOutputs(.5, Math.PI, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right 50%",
                         new GamepadInputs(.5f, 0, 0),
-                        new ControllerOutputs(.5, 0, 0)
+                        new ControllerOutputs(.5, 0, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 50%",
                         new GamepadInputs(0, .5f, 0),
-                        new ControllerOutputs(.5, Math.PI*1.5, 0)
+                        new ControllerOutputs(.5, Math.PI*1.5, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 50%",
                         new GamepadInputs(0, -.5f, 0),
-                        new ControllerOutputs(.5, Math.PI/2, 0)
+                        new ControllerOutputs(.5, Math.PI/2, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal 50%",
                         new GamepadInputs(.5f, -.5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal 50%",
                         new GamepadInputs(-.5f, -.5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse 50%",
                         new GamepadInputs(.5f, .5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse 50%",
                         new GamepadInputs(-.5f, .5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0, 0, 0)
                 ),
                 Arguments.of(
                         "Turn Right 50%",
                         new GamepadInputs(0, 0, .5f),
-                        new ControllerOutputs(0, 0,.5)
+                        new ControllerOutputs(0, 0,.5, 0, 0)
                 ),
                 Arguments.of(
                         "Turn Left 50%",
                         new GamepadInputs(0, 0, -.5f),
-                        new ControllerOutputs(0, 0,-.5)
+                        new ControllerOutputs(0, 0,-.5, 0, 0)
                 ),
                 Arguments.of(
                         "Turn Right 100%",
                         new GamepadInputs(0, 0, 1),
-                        new ControllerOutputs(0, 0,1)
+                        new ControllerOutputs(0, 0,1, 0, 0)
                 ),
                 Arguments.of(
                         "Turn Left 100%",
                         new GamepadInputs(0, 0, -1),
-                        new ControllerOutputs(0, 0,-1)
+                        new ControllerOutputs(0, 0,-1, 0, 0)
                 )
         );
     }
@@ -175,96 +180,7 @@ public class ControllerTest {
         assertEquals(expected.driveDirection, controller.getDriveDirection(), delta);
         assertEquals(expected.drivePower, controller.getDrivePower(), delta);
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
+        assertEquals(expected.intakePower, controller.getIntakePower(), delta);
+        assertEquals(expected.spinPower,controller.getSpinPower(), delta);
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//
-//    @Test()
-//    public void testForward(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 0;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//        assertEquals( (double) controller.getDriveDirection(), 0);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//
-//    @Test()
-//    public void testRight(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 1;
-//        this.mockGamepad.left_stick_y = 0;
-//        controller.update();
-//        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/2);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//    @Test()
-//    public void testLeft(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = 0;
-//        controller.update();
-//        assertEquals(round(controller.getDriveDirection()), round(Math.PI*3/2));
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//    @Test()
-//    public void testBack(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 0;
-//        this.mockGamepad.left_stick_y = -1;
-//        controller.update();
-//        assertEquals(round(controller.getDriveDirection()),0);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//
-//    @Test()
-//    public void testRightDiagonal(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 1;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//
-//        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/4);
-//        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
-//    }
-//    @Test()
-//    public void testPower(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//
-//        assertEquals( round(controller.getDrivePower()), round(Math.sqrt(2)));
-//
-//    }
-//    @Test()
-//    public void testDownLeftDiagonal(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = -1;
-//        controller.update();
-//
-//        assertEquals( round(controller.getDriveDirection()), round(Math.PI + Math.PI/4));
-//        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
-//    }
-
-
 }
