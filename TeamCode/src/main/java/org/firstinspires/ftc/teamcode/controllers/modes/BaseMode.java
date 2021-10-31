@@ -1,0 +1,60 @@
+package org.firstinspires.ftc.teamcode.controllers.modes;
+
+public class BaseMode implements IMode {
+    /**
+     * Allows mode to initialize itself
+     */
+    @Override
+    public void start() {
+
+    }
+
+    /**
+     * Tells you if mode has finished executing
+     *
+     * @return True if finished, false otherwise
+     */
+    @Override
+    public boolean isFinished() {
+        return false;
+    }
+
+    /**
+     * Allows the mode to update internal parameters
+     */
+    @Override
+    public void update() {
+
+    }
+
+    /**
+     * Returns the target direction of the robot in radians. this is for strafing only
+     *
+     * @return target direction in raidans
+     */
+    @Override
+    public double getDriveDirection() {
+        return 0;
+    }
+
+    /**
+     * Will get the power at which the robot should drive based on the stick inputs of the gamepad.
+     *
+     * @return target power at which the robot should drive. ranges from -1 to 1
+     */
+    @Override
+    public double getDrivePower() {
+        return 0;
+    }
+
+    /**
+     * Returns the target power at which the robot will turn.
+     *
+     * @return target power of turn. Range -1 to 1
+     */
+    @Override
+    public double getTurnPower() {
+        return 0;
+    }
+}
+
