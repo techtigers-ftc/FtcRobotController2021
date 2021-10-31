@@ -64,10 +64,10 @@ public class StartOpMode extends LinearOpMode {
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
 
-        leftFront.setDirection(DcMotor.Direction.FORWARD);
-        leftBack.setDirection(DcMotor.Direction.FORWARD);
-        rightFront.setDirection(DcMotor.Direction.REVERSE);
-        rightBack.setDirection(DcMotor.Direction.REVERSE);
+        leftFront.setDirection(DcMotor.Direction.REVERSE);
+        leftBack.setDirection(DcMotor.Direction.REVERSE);
+        rightFront.setDirection(DcMotor.Direction.FORWARD);
+        rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         Gamepad gamepad = gamepad1;
         IController controller = new DefaultController(gamepad1);
