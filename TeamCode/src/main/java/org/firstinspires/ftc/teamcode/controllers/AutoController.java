@@ -62,4 +62,14 @@ public class AutoController implements IController{
     public double getTurnPower() {
         return this.turnPower;
     }
+
+    @Override
+    public double getIntakePower() {
+        return 0;
+    }
+
+    @Override
+    public double getSpinPower() {
+        return 0;
+    }
 }

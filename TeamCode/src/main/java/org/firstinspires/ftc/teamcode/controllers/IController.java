@@ -7,23 +7,35 @@ package org.firstinspires.ftc.teamcode.controllers;
  */
 public interface IController {
 
-    public void update();
+    void update();
     /**
      * Returns the target direction of the robot in radians. this is for strafing only
      * @return target direction in raidans
      */
-    public double getDriveDirection();
+    double getDriveDirection();
 
     /**
      * Will get the power at which the robot should drive based on the stick inputs of the gamepad.
      * @return target power at which the robot should drive. ranges from -1 to 1
      */
-    public double getDrivePower();
+    double getDrivePower();
 
     /**
      * Returns the target power at which the robot will turn.
      * @return target power of turn. Range -1 to 1
      */
-    public double getTurnPower();
+    double getTurnPower();
+
+    /**
+     * Returns the target power which the intake motor should run.
+     * @return target power at which the intake motor should run. Range -1 to 1
+     */
+    double getIntakePower();
+
+    /**
+     * Returns the target power at which the spinner should run.
+     * @return target power of spinner. Range -1 to 1
+     */
+    double getSpinPower();
 
 }
