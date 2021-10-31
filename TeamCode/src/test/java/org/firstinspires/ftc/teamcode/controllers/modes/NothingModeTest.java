@@ -15,6 +15,8 @@ public class NothingModeTest {
             assertEquals(0, mode.getDriveDirection());
             assertEquals(0, mode.getDrivePower());
             assertEquals(0, mode.getTurnPower());
+            assertEquals(0, mode.getIntakePower());
+            assertEquals(0, mode.getSpinPower());
             assertFalse(mode.isFinished());
         }
     }

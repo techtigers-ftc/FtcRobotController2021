@@ -54,4 +54,14 @@ public class NothingMode implements IMode{
     public double getTurnPower() {
         return 0;
     }
+
+    @Override
+    public double getIntakePower() {
+        return 0;
+    }
+
+    @Override
+    public double getSpinPower() {
+        return 0;
+    }
 }

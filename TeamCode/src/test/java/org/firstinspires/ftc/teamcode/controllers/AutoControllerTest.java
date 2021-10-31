@@ -13,6 +13,8 @@ public class AutoControllerTest {
             assertEquals(0, controller.getDriveDirection());
             assertEquals(0, controller.getDrivePower());
             assertEquals(0, controller.getTurnPower());
+            assertEquals(0, controller.getIntakePower());
+            assertEquals(0, controller.getSpinPower());
         }
     }
 
@@ -26,6 +28,8 @@ public class AutoControllerTest {
             assertEquals(i, controller.getDriveDirection());
             assertEquals(i, controller.getDrivePower());
             assertEquals(i, controller.getTurnPower());
+            assertEquals(0, controller.getIntakePower());
+            assertEquals(0, controller.getSpinPower());
         }
     }
 
