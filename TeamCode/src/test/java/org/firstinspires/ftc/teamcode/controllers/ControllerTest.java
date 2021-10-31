@@ -68,32 +68,32 @@ public class ControllerTest {
                 ),
                 Arguments.of(
                         "Drive Reverse",
-                        new GamepadInputs(0, -1, 0),
+                        new GamepadInputs(0, 1, 0),
                         new ControllerOutputs(1, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward",
-                        new GamepadInputs(0, 1, 0),
+                        new GamepadInputs(0, -1, 0),
                         new ControllerOutputs(1, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal",
-                        new GamepadInputs(1, 1, 0),
+                        new GamepadInputs(1, -1, 0),
                         new ControllerOutputs(1, Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal",
-                        new GamepadInputs(-1, 1, 0),
+                        new GamepadInputs(-1, -1, 0),
                         new ControllerOutputs(1, Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse",
-                        new GamepadInputs(1, -1, 0),
+                        new GamepadInputs(1, 1, 0),
                         new ControllerOutputs(1, Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse",
-                        new GamepadInputs(-1, -1, 0),
+                        new GamepadInputs(-1, 1, 0),
                         new ControllerOutputs(1, Math.PI*5/4, 0)
                 ),
 
@@ -110,32 +110,32 @@ public class ControllerTest {
                 ),
                 Arguments.of(
                         "Drive Reverse 50%",
-                        new GamepadInputs(0, -.5f, 0),
+                        new GamepadInputs(0, .5f, 0),
                         new ControllerOutputs(.5, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 50%",
-                        new GamepadInputs(0, .5f, 0),
+                        new GamepadInputs(0, -.5f, 0),
                         new ControllerOutputs(.5, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal 50%",
-                        new GamepadInputs(.5f, .5f, 0),
+                        new GamepadInputs(.5f, -.5f, 0),
                         new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal 50%",
-                        new GamepadInputs(-.5f, .5f, 0),
+                        new GamepadInputs(-.5f, -.5f, 0),
                         new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse 50%",
-                        new GamepadInputs(.5f, -.5f, 0),
+                        new GamepadInputs(.5f, .5f, 0),
                         new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse 50%",
-                        new GamepadInputs(-.5f, -.5f, 0),
+                        new GamepadInputs(-.5f, .5f, 0),
                         new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
                 ),
                 Arguments.of(
