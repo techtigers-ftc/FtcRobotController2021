@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.drivers;
+package org.firstinspires.ftc.teamcode.utils;
 
 import org.firstinspires.ftc.teamcode.controllers.IController;
 
@@ -6,12 +6,28 @@ public class FakeController implements IController {
     public double driveDirection;
     public double drivePower;
     public double turnPower;
+    public double intakePower;
+    public double spinPower;
+
+    private FakeController(){
+        this.driveDirection = 0;
+        this.drivePower = 0;
+        this.turnPower = 0;
+        this.intakePower = 0;
+        this.spinPower = 0;
+    }
 
     public FakeController(double drivePower, double driveDirection, double turnPower){
         this.drivePower = drivePower;
         // Doing this because controller is expected to return direction in radians
         this.driveDirection = Math.toRadians(driveDirection);
         this.turnPower = turnPower;
+    }
+
+    public static FakeController createControllerForIntake(double intakePower){
+        FakeController controller = new FakeController();
+        controller.intakePower = intakePower;
+        return controller;
     }
 
     @Override
@@ -21,26 +37,26 @@ public class FakeController implements IController {
 
     @Override
     public double getDriveDirection() {
-        return driveDirection;
+        return this.driveDirection;
     }
 
     @Override
     public double getDrivePower() {
-        return drivePower;
+        return this.drivePower;
     }
 
     @Override
     public double getTurnPower() {
-        return turnPower;
+        return this.turnPower;
     }
 
     @Override
     public double getIntakePower() {
-        return 0;
+        return this.intakePower;
     }
 
     @Override
     public double getSpinPower() {
-        return 0;
+        return this.spinPower;
     }
 }
