@@ -56,5 +56,25 @@ public class BaseMode implements IMode {
     public double getTurnPower() {
         return 0;
     }
+
+    /**
+     * Returns the target power which the intake motor should run.
+     *
+     * @return target power at which the intake motor should run. Range -1 to 1
+     */
+    @Override
+    public double getIntakePower() {
+        return 0;
+    }
+
+    /**
+     * Returns the target power at which the spinner should run.
+     *
+     * @return target power of spinner. Range -1 to 1
+     */
+    @Override
+    public double getSpinPower() {
+        return 0;
+    }
 }
 
