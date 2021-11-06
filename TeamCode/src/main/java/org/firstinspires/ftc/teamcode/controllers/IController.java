@@ -10,7 +10,7 @@ public interface IController {
     void update();
     /**
      * Returns the target direction of the robot in radians. this is for strafing only
-     * @return target direction in raidans
+     * @return target direction in radians
      */
     double getDriveDirection();
 
