@@ -13,15 +13,33 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.mockingDetails;
 
 class GamepadInputs {
-    public float leftX;
-    public float leftY;
-    public float rightX;
+    public double leftX;
+    public double leftY;
+    public double rightX;
+    public double leftTrigger;
+    public double rightTrigger;
+    public boolean leftBumper;
+    public boolean rightBumper;
 
-    public GamepadInputs(float leftX, float leftY, float rightX) {
+    public GamepadInputs(double leftX, double leftY, double rightX, double leftTrigger,
+                         double rightTrigger, boolean leftBumper, boolean rightBumper) {
 
         this.leftX = leftX;
         this.leftY = leftY;
         this.rightX = rightX;
+        this.leftTrigger = leftTrigger;
+        this.rightTrigger = rightTrigger;
+        this.leftBumper = leftBumper;
+        this.rightBumper = rightBumper;
+    }
+
+    public GamepadInputs(double leftX, double leftY, double rightX, double leftTrigger,
+                         double rightTrigger) {
+        this(leftX, leftY, rightX, leftTrigger, rightTrigger, false, false);
+    }
+
+    public GamepadInputs(double leftX, double leftY, double rightX) {
+        this(leftX, leftY, rightX, 0.0, 0.0);
     }
 }
 
@@ -42,6 +60,10 @@ class ControllerOutputs{
         this.intakePower = intakePower;
         this.spinPower = spinPower;
     }
+
+    public ControllerOutputs(double drivePower, double driveDirection, double turnPower){
+        this(drivePower, driveDirection, turnPower, 0.0, 0.0);
+    }
 }
 public class ControllerTest {
 
@@ -58,109 +80,250 @@ public class ControllerTest {
                 Arguments.of(
                         "No inputs",
                         new GamepadInputs(0, 0, 0),
-                        new ControllerOutputs(0, 0, 0, 0, 0)
+                        new ControllerOutputs(0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left",
                         new GamepadInputs(-1, 0, 0),
-                        new ControllerOutputs(1, Math.PI, 0, 0, 0)
+                        new ControllerOutputs(1, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Strafe Right",
                         new GamepadInputs(1, 0, 0),
-                        new ControllerOutputs(1, 0, 0, 0, 0)
+                        new ControllerOutputs(1, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse",
-                        new GamepadInputs(0, -1, 0),
-                        new ControllerOutputs(1, Math.PI*1.5, 0, 0, 0)
+
+                        new GamepadInputs(0, 1, 0),
+                        new ControllerOutputs(1, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward",
-                        new GamepadInputs(0, 1, 0),
-                        new ControllerOutputs(1, Math.PI/2, 0, 0, 0)
+                        new GamepadInputs(0, -1, 0),
+                        new ControllerOutputs(1, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal",
-                        new GamepadInputs(1, 1, 0),
-                        new ControllerOutputs(1, Math.PI/4, 0, 0, 0)
+                        new GamepadInputs(1, -1, 0),
+                        new ControllerOutputs(1, Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal",
-                        new GamepadInputs(-1, 1, 0),
-                        new ControllerOutputs(1, Math.PI*3/4, 0, 0, 0)
+                        new GamepadInputs(-1, -1, 0),
+                        new ControllerOutputs(1, Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse",
-                        new GamepadInputs(1, -1, 0),
-                        new ControllerOutputs(1, Math.PI*7/4, 0, 0, 0)
+                        new GamepadInputs(1, 1, 0),
+                        new ControllerOutputs(1, Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse",
-                        new GamepadInputs(-1, -1, 0),
-                        new ControllerOutputs(1, Math.PI*5/4, 0, 0, 0)
+                        new GamepadInputs(-1, 1, 0),
+                        new ControllerOutputs(1, Math.PI*5/4, 0)
                 ),
 
 
                 Arguments.of(
                         "Strafe Left 50%",
                         new GamepadInputs(-0.5f, 0, 0),
-                        new ControllerOutputs(.5, Math.PI, 0, 0, 0)
+                        new ControllerOutputs(.5, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Strafe Right 50%",
                         new GamepadInputs(.5f, 0, 0),
-                        new ControllerOutputs(.5, 0, 0, 0, 0)
+                        new ControllerOutputs(.5, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 50%",
-                        new GamepadInputs(0, -.5f, 0),
-                        new ControllerOutputs(.5, Math.PI*1.5, 0, 0, 0)
+                        new GamepadInputs(0, .5f, 0),
+                        new ControllerOutputs(.5, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 50%",
-                        new GamepadInputs(0, .5f, 0),
-                        new ControllerOutputs(.5, Math.PI/2, 0, 0, 0)
+                        new GamepadInputs(0, -.5f, 0),
+                        new ControllerOutputs(.5, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal 50%",
-                        new GamepadInputs(.5f, .5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0, 0, 0)
+                        new GamepadInputs(.5f, -.5f, 0),
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal 50%",
-                        new GamepadInputs(-.5f, .5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0, 0, 0)
+                        new GamepadInputs(-.5f, -.5f, 0),
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse 50%",
-                        new GamepadInputs(.5f, -.5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0, 0, 0)
+                        new GamepadInputs(.5f, .5f, 0),
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse 50%",
-                        new GamepadInputs(-.5f, -.5f, 0),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0, 0, 0)
+                        new GamepadInputs(-.5f, .5f, 0),
+                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
                 ),
                 Arguments.of(
                         "Turn Right 50%",
                         new GamepadInputs(0, 0, .5f),
-                        new ControllerOutputs(0, 0,.5, 0, 0)
+                        new ControllerOutputs(0, 0,.5)
                 ),
                 Arguments.of(
                         "Turn Left 50%",
                         new GamepadInputs(0, 0, -.5f),
-                        new ControllerOutputs(0, 0,-.5, 0, 0)
+                        new ControllerOutputs(0, 0,-.5)
                 ),
                 Arguments.of(
                         "Turn Right 100%",
                         new GamepadInputs(0, 0, 1),
-                        new ControllerOutputs(0, 0,1, 0, 0)
+                        new ControllerOutputs(0, 0,1)
                 ),
                 Arguments.of(
                         "Turn Left 100%",
                         new GamepadInputs(0, 0, -1),
-                        new ControllerOutputs(0, 0,-1, 0, 0)
+                        new ControllerOutputs(0, 0,-1)
+                ),
+                Arguments.of(
+                        "Intake Forward 100%",
+                        new GamepadInputs(0, 0, 0, 0, 1),
+                        new ControllerOutputs(0, 0,0, 1, 0)
+                ),
+                Arguments.of(
+                        "Intake Forward 50%",
+                        new GamepadInputs(0, 0, 0, 0, 0.5),
+                        new ControllerOutputs(0, 0,0, 0.5, 0)
+                ),
+                Arguments.of(
+                        "Intake Reverse 100%",
+                        new GamepadInputs(0, 0, 0, 1, 0),
+                        new ControllerOutputs(0, 0,0, -1, 0)
+                ),
+                Arguments.of(
+                        "Intake Reverse 50%",
+                        new GamepadInputs(0, 0, 0, 0.5, 0),
+                        new ControllerOutputs(0, 0,0, -0.5, 0)
+                ),
+                Arguments.of(
+                        "Intake Both Triggers 100%",
+                        new GamepadInputs(0, 0, 0, 1, 1),
+                        new ControllerOutputs(0, 0,0, 0, 0)
+                ),
+                Arguments.of(
+                        "Intake Both Triggers 50%",
+                        new GamepadInputs(0, 0, 0, 0.5, 0.5),
+                        new ControllerOutputs(0, 0,0, 0, 0)
+                ),
+                Arguments.of(
+                        "Intake LT 100% RT 50%",
+                        new GamepadInputs(0, 0, 0, 1, 0.5),
+                        new ControllerOutputs(0, 0,0, -0.5, 0)
+                ),
+                Arguments.of(
+                        "Intake LT 50% RT 100%",
+                        new GamepadInputs(0, 0, 0, 0.5, 1),
+                        new ControllerOutputs(0, 0,0, 0.5, 0)
+                ),
+                Arguments.of(
+                        "Drive Forward 100% Intake Forward 100%",
+                        new GamepadInputs(0, -1, 0, 0, 1),
+                        new ControllerOutputs(1, Math.PI/2,0, 1, 0)
+                ),
+                Arguments.of(
+                        "Drive Forward 50% Intake Forward 100%",
+                        new GamepadInputs(0, -0.5, 0, 0, 1),
+                        new ControllerOutputs(0.5, Math.PI/2,0, 1, 0)
+                ),
+                Arguments.of(
+                        "Drive Reverse 100% Intake Forward 100%",
+                        new GamepadInputs(0, 1, 0, 0, 1),
+                        new ControllerOutputs(1, Math.PI*1.5,0, 1, 0)
+                ),
+                Arguments.of(
+                        "Drive Reverse 50% Intake Forward 100%",
+                        new GamepadInputs(0, 0.5, 0, 0, 1),
+                        new ControllerOutputs(0.5, Math.PI*1.5,0, 1, 0)
+                ),
+                Arguments.of(
+                        "Turn Right 100% Intake Forward 100%",
+                        new GamepadInputs(0, 0, 1, 0, 1),
+                        new ControllerOutputs(0, 0,1, 1, 0)
+                ),
+                Arguments.of(
+                        "Turn Right 50% Intake Forward 100%",
+                        new GamepadInputs(0, 0, 0.5, 0, 1),
+                        new ControllerOutputs(0, 0,0.5, 1, 0)
+                ),
+                Arguments.of(
+                        "Turn Left 100% Intake Forward 100%",
+                        new GamepadInputs(0, 0, 1, 0, 1),
+                        new ControllerOutputs(0, 0,1, 1, 0)
+                ),
+                Arguments.of(
+                        "Turn Left 50% Intake Forward 100%",
+                        new GamepadInputs(0, 0, 0.5, 0, 1),
+                        new ControllerOutputs(0, 0,0.5, 1, 0)
+                ),
+                Arguments.of(
+                        "Spin Forward",
+                        new GamepadInputs(0, 0, 0, 0, 0,
+                                false, true),
+                        new ControllerOutputs(0, 0,0, 0, 1)
+                ),
+                Arguments.of(
+                        "Spin Backward",
+                        new GamepadInputs(0, 0, 0, 0, 0,
+                                true, false),
+                        new ControllerOutputs(0, 0,0, 0, -1)
+                ),
+                Arguments.of(
+                        "Both Bumpers",
+                        new GamepadInputs(0, 0, 0, 0, 0,
+                                true, true),
+                        new ControllerOutputs(0, 0,0, 0, 0)
+                ),
+                Arguments.of(
+                        "Spin Forward Intake Forward 100%",
+                        new GamepadInputs(0, 0, 0, 0, 1,
+                                false, true),
+                        new ControllerOutputs(0, 0,0, 1, 1)
+                ),
+                Arguments.of(
+                        "Spin Forward Intake Forward 50%",
+                        new GamepadInputs(0, 0, 0, 0, 0.5,
+                                false, true),
+                        new ControllerOutputs(0, 0,0, 0.5, 1)
+                ),
+                Arguments.of(
+                        "Spin Reverse Intake Forward 100%",
+                        new GamepadInputs(0, 0, 0, 0, 1,
+                                true, false),
+                        new ControllerOutputs(0, 0,0, 1, -1)
+                ),
+                Arguments.of(
+                        "Spin Reverse Intake Forward 50%",
+                        new GamepadInputs(0, 0, 0, 0, 0.5,
+                                true, false),
+                        new ControllerOutputs(0, 0,0, 0.5, -1)
+                ),
+                Arguments.of(
+                        "Spin Forward Drive Forward 100%",
+                        new GamepadInputs(0, -1, 0, 0, 0,
+                                false, true),
+                        new ControllerOutputs(1, Math.PI/2,0, 0, 1)
+                ),
+                Arguments.of(
+                        "Spin Forward Turn Right 100%",
+                        new GamepadInputs(0, 0, 1, 0, 0,
+                                false, true),
+                        new ControllerOutputs(0, 0,1, 0, 1)
+                ),
+                Arguments.of(
+                        "Spin Forward Intake Forward 100% Drive Forward 100% Turn Right 100%",
+                        new GamepadInputs(0, -1, 1, 0, 1,
+                                false, true),
+                        new ControllerOutputs(1, Math.PI/2,1, 1, 1)
                 )
         );
     }
@@ -169,9 +332,14 @@ public class ControllerTest {
     @MethodSource("providesParametersForController")
     public void testController(String name, GamepadInputs inputs, ControllerOutputs expected ){
         DefaultController controller = this.initController();
-        this.mockGamepad.left_stick_x = inputs.leftX;
-        this.mockGamepad.left_stick_y = inputs.leftY;
-        this.mockGamepad.right_stick_x = inputs.rightX;
+        this.mockGamepad.left_stick_x = (float) inputs.leftX;
+        this.mockGamepad.left_stick_y = (float) inputs.leftY;
+        this.mockGamepad.right_stick_x = (float) inputs.rightX;
+        this.mockGamepad.left_trigger = (float) inputs.leftTrigger;
+        this.mockGamepad.right_trigger = (float) inputs.rightTrigger;
+        this.mockGamepad.left_bumper = inputs.leftBumper;
+        this.mockGamepad.right_bumper = inputs.rightBumper;
+
 
         controller.update();
 
