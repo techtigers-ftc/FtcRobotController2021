@@ -75,6 +75,7 @@ public class AutoOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         IMode[] instructions = {
+                new DeadReckonDrive(1, Math.PI/2,1000),
                 new DeadReckonDrive(1,0,1000),
                 new DeadReckonTurn(1,1000),
                 new DeadReckonTurn(-1,1000),
