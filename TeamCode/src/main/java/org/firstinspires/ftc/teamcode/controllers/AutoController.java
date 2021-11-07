@@ -41,7 +41,7 @@ public class AutoController implements IController{
     public void update() {
         this.driveDirection = this.currentMode.getDriveDirection();
         this.drivePower = this.currentMode.getDrivePower();
-        this.turnPower = this.currentMode.getDriveDirection();
+        this.turnPower = this.currentMode.getTurnPower();
 
         if (currentMode.isFinished()) {
             this.gotoNextMode();
