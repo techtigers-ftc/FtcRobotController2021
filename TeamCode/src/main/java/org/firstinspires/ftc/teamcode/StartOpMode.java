@@ -33,6 +33,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.Gyroscope;
 
 import org.firstinspires.ftc.teamcode.controllers.ControllerFactory;
 import org.firstinspires.ftc.teamcode.controllers.DefaultController;
@@ -63,6 +64,7 @@ public class StartOpMode extends LinearOpMode {
         DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
+        Gyroscope imu;
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
@@ -73,6 +75,7 @@ public class StartOpMode extends LinearOpMode {
         IController controller = new DefaultController(gamepad1);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
 
+
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
 
@@ -82,6 +85,8 @@ public class StartOpMode extends LinearOpMode {
         while (opModeIsActive()) {
             controller.update();
             driver.drive(controller);
+
+
 
 //            double r = Math.hypot(gamepad1.left_stick_x, gamepad1.left_stick_y);
 //            double robotAngle = Math.atan2(gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI / 4;
@@ -99,6 +104,7 @@ public class StartOpMode extends LinearOpMode {
             telemetry.addData("Left Stick x", gamepad.left_stick_x);
             telemetry.addData("Left Stick y", gamepad.left_stick_y);
             telemetry.addData("Right Stick x", gamepad.right_stick_x);
+
 
             telemetry.addData("Drive direction", controller.getDriveDirection());
             telemetry.addData("Drive Power", controller.getDrivePower());

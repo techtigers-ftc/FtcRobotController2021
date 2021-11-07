@@ -5,7 +5,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 /**
  * A mode that does nothing for a period of time or forever.
  */
-public class NothingMode implements IMode{
+public class NothingMode  extends BaseMode{
     private long waitTime;
     private ElapsedTime runTime;
 
