@@ -40,6 +40,8 @@ import org.firstinspires.ftc.teamcode.controllers.DefaultController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
+import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 
 
 /**
@@ -64,6 +66,8 @@ public class StartOpMode extends LinearOpMode {
         DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
+
+        DcMotor spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
         Gyroscope imu;
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
@@ -74,6 +78,7 @@ public class StartOpMode extends LinearOpMode {
         Gamepad gamepad = gamepad1;
         IController controller = new DefaultController(gamepad1);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
+        IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
 
 
         telemetry.addData("Waiting for ", "Start");
@@ -85,21 +90,8 @@ public class StartOpMode extends LinearOpMode {
         while (opModeIsActive()) {
             controller.update();
             driver.drive(controller);
+            duckySpinner.manipulate(controller);
 
-
-
-//            double r = Math.hypot(gamepad1.left_stick_x, gamepad1.left_stick_y);
-//            double robotAngle = Math.atan2(gamepad1.left_stick_y, gamepad1.left_stick_x) - Math.PI / 4;
-//            double rightX = gamepad1.right_stick_x;
-////            final double v1 = r * Math.cos(robotAngle) + rightX;
-//            final double v2 = r * Math.sin(robotAngle) - rightX;
-//            final double v3 = r * Math.sin(robotAngle) + rightX;
-//            final double v4 = r * Math.cos(robotAngle) - rightX;
-//
-//            leftFront.setPower(v1);
-//            rightFront.setPower(v2);
-//            leftBack.setPower(v3);
-//            rightBack.setPower(v4);
 
             telemetry.addData("Left Stick x", gamepad.left_stick_x);
             telemetry.addData("Left Stick y", gamepad.left_stick_y);
