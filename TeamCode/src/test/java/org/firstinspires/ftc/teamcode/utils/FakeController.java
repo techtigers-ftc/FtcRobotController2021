@@ -30,6 +30,12 @@ public class FakeController implements IController {
         return controller;
     }
 
+    public static FakeController createControllerForSpinner(double intakeSpinner){
+        FakeController controller = new FakeController();
+        controller.spinPower = intakeSpinner;
+        return controller;
+    }
+
     @Override
     public void update() {
 
