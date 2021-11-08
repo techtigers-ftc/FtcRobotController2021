@@ -20,14 +20,17 @@ public class AutoControllerTest {
 
     private void verifyMode(AutoController controller, FakeMode mode) {
         for (int i = 0; i < 5; i++) {
-            mode.driveDirection = i;
-            mode.drivePower = i;
-            mode.turnPower = i;
+            double driveDirVal = Math.random();
+            double drivePowVal = Math.random();
+            double turnPowVal = Math.random();
+            mode.driveDirection = driveDirVal;
+            mode.drivePower = drivePowVal;
+            mode.turnPower = turnPowVal;
 
             controller.update();
-            assertEquals(i, controller.getDriveDirection());
-            assertEquals(i, controller.getDrivePower());
-            assertEquals(i, controller.getTurnPower());
+            assertEquals(driveDirVal, controller.getDriveDirection());
+            assertEquals(drivePowVal, controller.getDrivePower());
+            assertEquals(turnPowVal, controller.getTurnPower());
             assertEquals(0, controller.getIntakePower());
             assertEquals(0, controller.getSpinPower());
         }
