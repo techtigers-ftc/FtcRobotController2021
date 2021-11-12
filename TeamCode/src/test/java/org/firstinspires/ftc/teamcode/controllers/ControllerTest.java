@@ -20,9 +20,14 @@ class GamepadInputs {
     public double rightTrigger;
     public boolean leftBumper;
     public boolean rightBumper;
+    public boolean b;
+    public boolean dpadUp;
+    public boolean dpadDown;
+    public boolean dpadRight
 
     public GamepadInputs(double leftX, double leftY, double rightX, double leftTrigger,
-                         double rightTrigger, boolean leftBumper, boolean rightBumper) {
+                         double rightTrigger, boolean leftBumper, boolean rightBumper, boolean b,
+                         boolean dpadUp, boolean dpadDown, boolean dpadRight, double a, double x, double y) {
 
         this.leftX = leftX;
         this.leftY = leftY;
@@ -31,15 +36,29 @@ class GamepadInputs {
         this.rightTrigger = rightTrigger;
         this.leftBumper = leftBumper;
         this.rightBumper = rightBumper;
+        this.b = b;
+        this.dpadDown = dpadDown;
+        this.dpadUp = dpadUp;
+        this.dpadRight = dpadRight;
+    }
+    public GamepadInputs(double leftX, double leftY, double rightX, double leftTrigger,
+                         double rightTrigger, boolean leftBumper, boolean rightBumper) {
+        this(leftX,leftY,rightX,leftTrigger,rightTrigger,leftBumper,rightBumper,false,false,false);
+
     }
 
     public GamepadInputs(double leftX, double leftY, double rightX, double leftTrigger,
                          double rightTrigger) {
-        this(leftX, leftY, rightX, leftTrigger, rightTrigger, false, false);
+        this(leftX, leftY, rightX, leftTrigger, rightTrigger, false, false, false, false, false);
     }
 
     public GamepadInputs(double leftX, double leftY, double rightX) {
         this(leftX, leftY, rightX, 0.0, 0.0);
+    }
+
+    public GamepadInputs(boolean b, boolean dpadUp, boolean dpadDown){
+        this(0,0,0,0,0, false, false, b,dpadUp,dpadDown);
+
     }
 }
 
@@ -50,17 +69,22 @@ class ControllerOutputs{
     public double turnPower;
     public double intakePower;
     public double spinPower;
+    public SlideActions slideActions;
 
     public ControllerOutputs(double drivePower, double driveDirection, double turnPower,
-                             double intakePower, double spinPower){
+                             double intakePower, double spinPower, SlideActions slideActions){
 
         this.driveDirection = driveDirection;
         this.drivePower = drivePower;
         this.turnPower = turnPower;
         this.intakePower = intakePower;
         this.spinPower = spinPower;
+        this.slideActions = slideActions;
     }
 
+    public ControllerOutputs(double drivePower, double driveDirection, double turnPower, double intakePower,double spinPower){
+        this(drivePower, driveDirection, turnPower, intakePower, spinPower, null);
+    }
     public ControllerOutputs(double drivePower, double driveDirection, double turnPower){
         this(drivePower, driveDirection, turnPower, 0.0, 0.0);
     }
@@ -324,6 +348,12 @@ public class ControllerTest {
                         new GamepadInputs(0, -1, 1, 0, 1,
                                 false, true),
                         new ControllerOutputs(1, Math.PI/2,1, 1, 1)
+                ),
+                Arguments.of(
+                        "Go to 0",
+                        new GamepadInputs(0, 0, 0, 0, 0,
+                                false, false, true,false,false),
+                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
                 )
         );
     }
@@ -339,6 +369,9 @@ public class ControllerTest {
         this.mockGamepad.right_trigger = (float) inputs.rightTrigger;
         this.mockGamepad.left_bumper = inputs.leftBumper;
         this.mockGamepad.right_bumper = inputs.rightBumper;
+        this.mockGamepad.b = inputs.b;
+        this.mockGamepad.dpad_down = inputs.dpadDown;
+        this.mockGamepad.dpad_up = inputs.dpadUp;
 
 
         controller.update();
@@ -349,96 +382,7 @@ public class ControllerTest {
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
         assertEquals(expected.intakePower, controller.getIntakePower(), delta);
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
+        assertEquals(expected.slideActions, controller.getSlideAction());
+
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-//
-//    @Test()
-//    public void testForward(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 0;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//        assertEquals( (double) controller.getDriveDirection(), 0);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//
-//    @Test()
-//    public void testRight(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 1;
-//        this.mockGamepad.left_stick_y = 0;
-//        controller.update();
-//        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/2);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//    @Test()
-//    public void testLeft(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = 0;
-//        controller.update();
-//        assertEquals(round(controller.getDriveDirection()), round(Math.PI*3/2));
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//    @Test()
-//    public void testBack(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 0;
-//        this.mockGamepad.left_stick_y = -1;
-//        controller.update();
-//        assertEquals(round(controller.getDriveDirection()),0);
-//        assertEquals(controller.getDrivePower(), 1);
-//    }
-//
-//    @Test()
-//    public void testRightDiagonal(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = 1;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//
-//        assertEquals( (double) controller.getDriveDirection(), (double) Math.PI/4);
-//        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
-//    }
-//    @Test()
-//    public void testPower(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = 1;
-//        controller.update();
-//
-//        assertEquals( round(controller.getDrivePower()), round(Math.sqrt(2)));
-//
-//    }
-//    @Test()
-//    public void testDownLeftDiagonal(){
-//        DefaultController controller = this.initController();
-//        this.mockGamepad.left_stick_x = -1;
-//        this.mockGamepad.left_stick_y = -1;
-//        controller.update();
-//
-//        assertEquals( round(controller.getDriveDirection()), round(Math.PI + Math.PI/4));
-//        assertEquals(round(controller.getDrivePower()), round(Math.sqrt(2)));
-//    }
-
-
 }

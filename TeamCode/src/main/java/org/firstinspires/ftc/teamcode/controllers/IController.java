@@ -38,4 +38,5 @@ public interface IController {
      */
     double getSpinPower();
 
+    SlideActions getSlideAction();
 }
