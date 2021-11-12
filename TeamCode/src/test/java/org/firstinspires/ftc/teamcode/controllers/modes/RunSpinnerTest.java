@@ -10,24 +10,23 @@ public class RunSpinnerTest {
 
     @Test
     public void testStopAfterTimeExpires() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(0,0,1000);
+        RunSpinner mode = new RunSpinner(1,1000);
         mode.start();
         assertFalse(mode.isFinished());
         Thread.sleep(1200);
-        assertFalse(mode.isFinished());
+        assertTrue(mode.isFinished());
 
 
     }
     @Test
     public void testRunSpinner() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(1,10,1000);
+        RunSpinner mode = new RunSpinner(1,1000);
         mode.start();
 
 
         for (int i = 0; i < 10; i++) {
 
-            assertEquals(mode.getIntakePower(), 10);
-            assertEquals(mode.getDrivePower(), 1);
+            assertEquals(1, mode.getSpinPower());
             assertFalse(mode.isFinished());
             Thread.sleep(100);
         }
