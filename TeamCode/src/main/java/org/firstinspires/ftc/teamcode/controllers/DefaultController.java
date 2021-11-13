@@ -14,6 +14,7 @@ public class DefaultController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
+    private SlideActions slideAction;
 
     /**
      * Sets up the gamepad
@@ -46,6 +47,34 @@ public class DefaultController implements IController {
         // If left and right bumpers are pressed or left and right bumpers are not pressed, return 0.
         // Otherwise, left bumper is -1, right bumper is 1.
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+
+        if (gamepad.dpad_right){
+            this.slideAction = SlideActions.DROP;
+        }
+
+        if (gamepad.a){
+            this.slideAction = SlideActions.GOTO_1;
+        }
+
+        if (gamepad.x){
+            this.slideAction = SlideActions.GOTO_2;
+        }
+
+        if (gamepad.y){
+            this.slideAction = SlideActions.GOTO_3;
+        }
+
+        if (gamepad.dpad_up){
+            this.slideAction = SlideActions.MOVE_UP;
+        }
+
+        if (gamepad.dpad_down){
+            this.slideAction = SlideActions.MOVE_DOWN;
+        }
+
+        if (gamepad.b){
+            this.slideAction = SlideActions.GOTO_0;
+        }
 
     }
 
@@ -81,5 +110,9 @@ public class DefaultController implements IController {
     @Override
     public double getSpinPower() {
         return this.spinPower;
+    }
+
+    public SlideActions getSlideAction() {
+        return this.slideAction;
     }
 }

@@ -72,4 +72,9 @@ public class AutoController implements IController{
     public double getSpinPower() {
         return 0;
     }
+
+    @Override
+    public SlideActions getSlideAction() {
+        return null;
+    }
 }

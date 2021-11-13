@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import org.firstinspires.ftc.teamcode.controllers.IController;
+import org.firstinspires.ftc.teamcode.controllers.SlideActions;
 
 public class FakeController implements IController {
     public double driveDirection;
@@ -64,5 +65,10 @@ public class FakeController implements IController {
     @Override
     public double getSpinPower() {
         return this.spinPower;
+    }
+
+    @Override
+    public SlideActions getSlideAction() {
+        return null;
     }
 }
