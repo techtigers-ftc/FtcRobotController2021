@@ -35,6 +35,10 @@ public enum SlideActions {
      * Lower slide
      */
     MOVE_DOWN(0,-1,false),
+
+    /**
+     * Drop block
+     */
     DROP(0,0, true);
 
     private int level;

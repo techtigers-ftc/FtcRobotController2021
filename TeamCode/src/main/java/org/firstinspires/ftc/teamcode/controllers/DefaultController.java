@@ -48,6 +48,10 @@ public class DefaultController implements IController {
         // Otherwise, left bumper is -1, right bumper is 1.
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
+        if (gamepad.dpad_right){
+            this.slideAction = SlideActions.DROP;
+        }
+
         if (gamepad.a){
             this.slideAction = SlideActions.GOTO_1;
         }
@@ -66,10 +70,6 @@ public class DefaultController implements IController {
 
         if (gamepad.dpad_down){
             this.slideAction = SlideActions.MOVE_DOWN;
-        }
-
-        if (gamepad.dpad_right){
-            this.slideAction = SlideActions.DROP;
         }
 
         if (gamepad.b){
