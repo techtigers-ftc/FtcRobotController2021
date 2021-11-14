@@ -35,9 +35,9 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Gyroscope;
 
-import org.firstinspires.ftc.teamcode.controllers.ControllerFactory;
-import org.firstinspires.ftc.teamcode.controllers.DefaultController;
+import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
+import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
@@ -80,7 +80,11 @@ public class StartOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         Gamepad gamepad = gamepad1;
-        IController controller = new DefaultController(gamepad1);
+
+        // IController controller = new DefaultController(gamepad1);
+
+        IController driveController = new DriverController(gamepad1);
+        IController manipulatorController = new ManipulatorController(gamepad2);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
         IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
         IManipulator slide = new SlideManipulator(slideMotor, null, null);
@@ -94,12 +98,13 @@ public class StartOpMode extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            controller.update();
-            driver.drive(controller);
+            driveController.update();
+            manipulatorController.update();
+            driver.drive(driveController);
 
-            duckySpinner.manipulate(controller);
-            slide.manipulate(controller);
-            intake.manipulate(controller);
+            duckySpinner.manipulate(manipulatorController);
+            slide.manipulate(manipulatorController);
+            intake.manipulate(manipulatorController);
 
 
             telemetry.addData("Left Stick x", gamepad.left_stick_x);
@@ -107,9 +112,9 @@ public class StartOpMode extends LinearOpMode {
             telemetry.addData("Right Stick x", gamepad.right_stick_x);
 
 
-            telemetry.addData("Drive direction", controller.getDriveDirection());
-            telemetry.addData("Drive Power", controller.getDrivePower());
-            telemetry.addData("Turn Power", controller.getTurnPower());
+            telemetry.addData("Drive direction", driveController.getDriveDirection());
+            telemetry.addData("Drive Power", driveController.getDrivePower());
+            telemetry.addData("Turn Power", driveController.getTurnPower());
             telemetry.update();
         }
     }

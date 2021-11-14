@@ -10,7 +10,6 @@ import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.mockingDetails;
 
 class GamepadInputs {
     public double leftX;
@@ -87,32 +86,32 @@ class GamepadInputs {
     }
 
 
-    public static GamepadInputs createNoInputs(){
-        return new GamepadInputs();
+    public static DriverGamepadInputs createNoInputs(){
+        return new DriverGamepadInputs();
     }
 
-    public static GamepadInputs createForLeftStick(double x, double y){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForLeftStick(double x, double y){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftX = x;
         inputs.leftY = y;
         return inputs;
     }
 
-    public static GamepadInputs createForRightStick(double x){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForRightStick(double x){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.rightX = x;
         return inputs;
     }
 
-    public static GamepadInputs createForTriggers(double left, double right){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForTriggers(double left, double right){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftTrigger = left;
         inputs.rightTrigger = right;
         return inputs;
     }
 
-    public static GamepadInputs createForLeftStickAndTriggers(double leftX, double leftY, double leftTrigger, double rightTrigger){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForLeftStickAndTriggers(double leftX, double leftY, double leftTrigger, double rightTrigger){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftX = leftX;
         inputs.leftY = leftY;
         inputs.leftTrigger = leftTrigger;
@@ -120,24 +119,24 @@ class GamepadInputs {
         return inputs;
     }
 
-    public static GamepadInputs createForRightStickAndTriggers(double rightX, double leftTrigger, double rightTrigger){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForRightStickAndTriggers(double rightX, double leftTrigger, double rightTrigger){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.rightX = rightX;
         inputs.leftTrigger = leftTrigger;
         inputs.rightTrigger = rightTrigger;
         return inputs;
     }
 
-    public static GamepadInputs createForBumpers(boolean left, boolean right){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForBumpers(boolean left, boolean right){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftBumper = left;
         inputs.rightBumper = right;
         return inputs;
     }
 
-    public static GamepadInputs createForTriggersAndBumpers(double leftTrigger, double rightTrigger,
-                                                            boolean leftBumper, boolean rightBumper){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForTriggersAndBumpers(double leftTrigger, double rightTrigger,
+                                                                  boolean leftBumper, boolean rightBumper){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftTrigger = leftTrigger;
         inputs.rightTrigger = rightTrigger;
         inputs.leftBumper = leftBumper;
@@ -145,9 +144,9 @@ class GamepadInputs {
         return inputs;
     }
 
-    public static GamepadInputs createForLeftStickAndBumpers(double leftX, double leftY,
-                                                            boolean leftBumper, boolean rightBumper){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForLeftStickAndBumpers(double leftX, double leftY,
+                                                                   boolean leftBumper, boolean rightBumper){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftX = leftX;
         inputs.leftY = leftY;
         inputs.leftBumper = leftBumper;
@@ -155,20 +154,20 @@ class GamepadInputs {
         return inputs;
     }
 
-    public static GamepadInputs createForRightStickAndBumpers(double rightX, boolean leftBumper,
-                                                              boolean rightBumper){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForRightStickAndBumpers(double rightX, boolean leftBumper,
+                                                                    boolean rightBumper){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.rightX = rightX;
         inputs.leftBumper = leftBumper;
         inputs.rightBumper = rightBumper;
         return inputs;
     }
 
-    public static GamepadInputs createForLeftStickRightStickTriggersAndBumpers(double leftX, double leftY,
-                                                                               double rightX, double leftTrigger,
-                                                                               double rightTrigger, boolean leftBumper,
-                                                                               boolean rightBumper){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForLeftStickRightStickTriggersAndBumpers(double leftX, double leftY,
+                                                                                     double rightX, double leftTrigger,
+                                                                                     double rightTrigger, boolean leftBumper,
+                                                                                     boolean rightBumper){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.leftX = leftX;
         inputs.leftY = leftY;
         inputs.rightX = rightX;
@@ -179,16 +178,16 @@ class GamepadInputs {
         return inputs;
     }
 
-    public static GamepadInputs createForDpad(boolean dpadUp, boolean dpadDown, boolean dpadRight){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForDpad(boolean dpadUp, boolean dpadDown, boolean dpadRight){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.dpadUp = dpadUp;
         inputs.dpadDown = dpadDown;
         inputs.dpadRight = dpadRight;
         return inputs;
     }
 
-    public static GamepadInputs createForABXY(boolean a, boolean b, boolean x, boolean y){
-        GamepadInputs inputs = new GamepadInputs();
+    public static DriverGamepadInputs createForABXY(boolean a, boolean b, boolean x, boolean y){
+        DriverGamepadInputs inputs = new DriverGamepadInputs();
         inputs.a = a;
         inputs.b = b;
         inputs.x = x;
@@ -239,318 +238,318 @@ public class ControllerTest {
         return Stream.of(
                 Arguments.of(
                         "No inputs",
-                        GamepadInputs.createNoInputs(),
-                        new ControllerOutputs(0, 0, 0)
+                        DriverGamepadInputs.createNoInputs(),
+                        new DriverControllerOutputs(0, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Left",
-                        GamepadInputs.createForLeftStick(-1, 0),
-                        new ControllerOutputs(1, Math.PI, 0)
+                        DriverGamepadInputs.createForLeftStick(-1, 0),
+                        new DriverControllerOutputs(1, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Strafe Right",
-                        GamepadInputs.createForLeftStick(1, 0),
-                        new ControllerOutputs(1, 0, 0)
+                        DriverGamepadInputs.createForLeftStick(1, 0),
+                        new DriverControllerOutputs(1, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse",
-                        GamepadInputs.createForLeftStick(0, 1),
-                        new ControllerOutputs(1, Math.PI*1.5, 0)
+                        DriverGamepadInputs.createForLeftStick(0, 1),
+                        new DriverControllerOutputs(1, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward",
-                        GamepadInputs.createForLeftStick(0, -1),
-                        new ControllerOutputs(1, Math.PI/2, 0)
+                        DriverGamepadInputs.createForLeftStick(0, -1),
+                        new DriverControllerOutputs(1, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal",
-                        GamepadInputs.createForLeftStick(1, -1),
-                        new ControllerOutputs(1, Math.PI/4, 0)
+                        DriverGamepadInputs.createForLeftStick(1, -1),
+                        new DriverControllerOutputs(1, Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal",
-                        GamepadInputs.createForLeftStick(-1, -1),
-                        new ControllerOutputs(1, Math.PI*3/4, 0)
+                        DriverGamepadInputs.createForLeftStick(-1, -1),
+                        new DriverControllerOutputs(1, Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse",
-                        GamepadInputs.createForLeftStick(1, 1),
-                        new ControllerOutputs(1, Math.PI*7/4, 0)
+                        DriverGamepadInputs.createForLeftStick(1, 1),
+                        new DriverControllerOutputs(1, Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse",
-                        GamepadInputs.createForLeftStick(-1, 1),
-                        new ControllerOutputs(1, Math.PI*5/4, 0)
+                        DriverGamepadInputs.createForLeftStick(-1, 1),
+                        new DriverControllerOutputs(1, Math.PI*5/4, 0)
                 ),
 
 
                 Arguments.of(
                         "Strafe Left 50%",
-                        GamepadInputs.createForLeftStick(-0.5, 0),
-                        new ControllerOutputs(.5, Math.PI, 0)
+                        DriverGamepadInputs.createForLeftStick(-0.5, 0),
+                        new DriverControllerOutputs(.5, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Strafe Right 50%",
-                        GamepadInputs.createForLeftStick(0.5, 0),
-                        new ControllerOutputs(.5, 0, 0)
+                        DriverGamepadInputs.createForLeftStick(0.5, 0),
+                        new DriverControllerOutputs(.5, 0, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 50%",
-                        GamepadInputs.createForLeftStick(0, 0.5),
-                        new ControllerOutputs(.5, Math.PI*1.5, 0)
+                        DriverGamepadInputs.createForLeftStick(0, 0.5),
+                        new DriverControllerOutputs(.5, Math.PI*1.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 50%",
-                        GamepadInputs.createForLeftStick(0, -0.5),
-                        new ControllerOutputs(.5, Math.PI/2, 0)
+                        DriverGamepadInputs.createForLeftStick(0, -0.5),
+                        new DriverControllerOutputs(.5, Math.PI/2, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal 50%",
-                        GamepadInputs.createForLeftStick(0.5, -0.5),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
+                        DriverGamepadInputs.createForLeftStick(0.5, -0.5),
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal 50%",
-                        GamepadInputs.createForLeftStick(-0.5, -0.5),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
+                        DriverGamepadInputs.createForLeftStick(-0.5, -0.5),
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse 50%",
-                        GamepadInputs.createForLeftStick(0.5, 0.5),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
+                        DriverGamepadInputs.createForLeftStick(0.5, 0.5),
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse 50%",
-                        GamepadInputs.createForLeftStick(-0.5, 0.5),
-                        new ControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
+                        DriverGamepadInputs.createForLeftStick(-0.5, 0.5),
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
                 ),
                 Arguments.of(
                         "Turn Right 50%",
-                        GamepadInputs.createForRightStick(0.5),
-                        new ControllerOutputs(0, 0,.5)
+                        DriverGamepadInputs.createForRightStick(0.5),
+                        new DriverControllerOutputs(0, 0,.5)
                 ),
                 Arguments.of(
                         "Turn Left 50%",
-                        GamepadInputs.createForRightStick(-0.5),
-                        new ControllerOutputs(0, 0,-.5)
+                        DriverGamepadInputs.createForRightStick(-0.5),
+                        new DriverControllerOutputs(0, 0,-.5)
                 ),
                 Arguments.of(
                         "Turn Right 100%",
-                        GamepadInputs.createForRightStick(1),
-                        new ControllerOutputs(0, 0,1)
+                        DriverGamepadInputs.createForRightStick(1),
+                        new DriverControllerOutputs(0, 0,1)
                 ),
                 Arguments.of(
                         "Turn Left 100%",
-                        GamepadInputs.createForRightStick(-1),
-                        new ControllerOutputs(0, 0,-1)
+                        DriverGamepadInputs.createForRightStick(-1),
+                        new DriverControllerOutputs(0, 0,-1)
                 ),
                 Arguments.of(
                         "Intake Forward 100%",
-                        GamepadInputs.createForTriggers(0, 1),
-                        new ControllerOutputs(0, 0,0, 1, 0)
+                        DriverGamepadInputs.createForTriggers(0, 1),
+                        new DriverControllerOutputs(0, 0,0, 1, 0)
                 ),
                 Arguments.of(
                         "Intake Forward 50%",
-                        GamepadInputs.createForTriggers(0, 0.5),
-                        new ControllerOutputs(0, 0,0, 0.5, 0)
+                        DriverGamepadInputs.createForTriggers(0, 0.5),
+                        new DriverControllerOutputs(0, 0,0, 0.5, 0)
                 ),
                 Arguments.of(
                         "Intake Reverse 100%",
-                        GamepadInputs.createForTriggers(1, 0),
-                        new ControllerOutputs(0, 0,0, -1, 0)
+                        DriverGamepadInputs.createForTriggers(1, 0),
+                        new DriverControllerOutputs(0, 0,0, -1, 0)
                 ),
                 Arguments.of(
                         "Intake Reverse 50%",
-                        GamepadInputs.createForTriggers(0.5, 0),
-                        new ControllerOutputs(0, 0,0, -0.5, 0)
+                        DriverGamepadInputs.createForTriggers(0.5, 0),
+                        new DriverControllerOutputs(0, 0,0, -0.5, 0)
                 ),
                 Arguments.of(
                         "Intake Both Triggers 100%",
-                        GamepadInputs.createForTriggers(1, 1),
-                        new ControllerOutputs(0, 0,0, 0, 0)
+                        DriverGamepadInputs.createForTriggers(1, 1),
+                        new DriverControllerOutputs(0, 0,0, 0, 0)
                 ),
                 Arguments.of(
                         "Intake Both Triggers 50%",
-                        GamepadInputs.createForTriggers(0.5, 0.5),
-                        new ControllerOutputs(0, 0,0, 0, 0)
+                        DriverGamepadInputs.createForTriggers(0.5, 0.5),
+                        new DriverControllerOutputs(0, 0,0, 0, 0)
                 ),
                 Arguments.of(
                         "Intake LT 100% RT 50%",
-                        GamepadInputs.createForTriggers(1, 0.5),
-                        new ControllerOutputs(0, 0,0, -0.5, 0)
+                        DriverGamepadInputs.createForTriggers(1, 0.5),
+                        new DriverControllerOutputs(0, 0,0, -0.5, 0)
                 ),
                 Arguments.of(
                         "Intake LT 50% RT 100%",
-                        GamepadInputs.createForTriggers(0.5, 1),
-                        new ControllerOutputs(0, 0,0, 0.5, 0)
+                        DriverGamepadInputs.createForTriggers(0.5, 1),
+                        new DriverControllerOutputs(0, 0,0, 0.5, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 100% Intake Forward 100%",
-                        GamepadInputs.createForLeftStickAndTriggers(0, -1, 0, 1),
-                        new ControllerOutputs(1, Math.PI/2,0, 1, 0)
+                        DriverGamepadInputs.createForLeftStickAndTriggers(0, -1, 0, 1),
+                        new DriverControllerOutputs(1, Math.PI/2,0, 1, 0)
                 ),
                 Arguments.of(
                         "Drive Forward 50% Intake Forward 100%",
-                        GamepadInputs.createForLeftStickAndTriggers(0, -0.5, 0, 1),
-                        new ControllerOutputs(0.5, Math.PI/2,0, 1, 0)
+                        DriverGamepadInputs.createForLeftStickAndTriggers(0, -0.5, 0, 1),
+                        new DriverControllerOutputs(0.5, Math.PI/2,0, 1, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 100% Intake Forward 100%",
-                        GamepadInputs.createForLeftStickAndTriggers(0, 1, 0, 1),
-                        new ControllerOutputs(1, Math.PI*1.5,0, 1, 0)
+                        DriverGamepadInputs.createForLeftStickAndTriggers(0, 1, 0, 1),
+                        new DriverControllerOutputs(1, Math.PI*1.5,0, 1, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 50% Intake Forward 100%",
-                        GamepadInputs.createForLeftStickAndTriggers(0, 0.5, 0, 1),
-                        new ControllerOutputs(0.5, Math.PI*1.5,0, 1, 0)
+                        DriverGamepadInputs.createForLeftStickAndTriggers(0, 0.5, 0, 1),
+                        new DriverControllerOutputs(0.5, Math.PI*1.5,0, 1, 0)
                 ),
                 Arguments.of(
                         "Turn Right 100% Intake Forward 100%",
-                        GamepadInputs.createForRightStickAndTriggers(1, 0, 1),
-                        new ControllerOutputs(0, 0,1, 1, 0)
+                        DriverGamepadInputs.createForRightStickAndTriggers(1, 0, 1),
+                        new DriverControllerOutputs(0, 0,1, 1, 0)
                 ),
                 Arguments.of(
                         "Turn Right 50% Intake Forward 100%",
-                        GamepadInputs.createForRightStickAndTriggers(0.5, 0, 1),
-                        new ControllerOutputs(0, 0,0.5, 1, 0)
+                        DriverGamepadInputs.createForRightStickAndTriggers(0.5, 0, 1),
+                        new DriverControllerOutputs(0, 0,0.5, 1, 0)
                 ),
                 Arguments.of(
                         "Turn Left 100% Intake Forward 100%",
-                        GamepadInputs.createForRightStickAndTriggers(-1, 0, 1),
-                        new ControllerOutputs(0, 0,-1, 1, 0)
+                        DriverGamepadInputs.createForRightStickAndTriggers(-1, 0, 1),
+                        new DriverControllerOutputs(0, 0,-1, 1, 0)
                 ),
                 Arguments.of(
                         "Turn Left 50% Intake Forward 100%",
-                        GamepadInputs.createForRightStickAndTriggers(-0.5, 0, 1),
-                        new ControllerOutputs(0, 0,-0.5, 1, 0)
+                        DriverGamepadInputs.createForRightStickAndTriggers(-0.5, 0, 1),
+                        new DriverControllerOutputs(0, 0,-0.5, 1, 0)
                 ),
                 Arguments.of(
                         "Spin Forward",
-                        GamepadInputs.createForBumpers(false, true),
-                        new ControllerOutputs(0, 0,0, 0, 1)
+                        DriverGamepadInputs.createForBumpers(false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 1)
                 ),
                 Arguments.of(
                         "Spin Backward",
-                        GamepadInputs.createForBumpers(true, false),
-                        new ControllerOutputs(0, 0,0, 0, -1)
+                        DriverGamepadInputs.createForBumpers(true, false),
+                        new DriverControllerOutputs(0, 0,0, 0, -1)
                 ),
                 Arguments.of(
                         "Both Bumpers",
-                        GamepadInputs.createForBumpers(true, true),
-                        new ControllerOutputs(0, 0,0, 0, 0)
+                        DriverGamepadInputs.createForBumpers(true, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0)
                 ),
                 Arguments.of(
                         "Spin Forward Intake Forward 100%",
-                        GamepadInputs.createForTriggersAndBumpers(0, 1, false, true),
-                        new ControllerOutputs(0, 0,0, 1, 1)
+                        DriverGamepadInputs.createForTriggersAndBumpers(0, 1, false, true),
+                        new DriverControllerOutputs(0, 0,0, 1, 1)
                 ),
                 Arguments.of(
                         "Spin Forward Intake Forward 50%",
-                        GamepadInputs.createForTriggersAndBumpers(0, 0.5, false, true),
-                        new ControllerOutputs(0, 0,0, 0.5, 1)
+                        DriverGamepadInputs.createForTriggersAndBumpers(0, 0.5, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0.5, 1)
                 ),
                 Arguments.of(
                         "Spin Reverse Intake Forward 100%",
-                        GamepadInputs.createForTriggersAndBumpers(0, 1, true, false),
-                        new ControllerOutputs(0, 0,0, 1, -1)
+                        DriverGamepadInputs.createForTriggersAndBumpers(0, 1, true, false),
+                        new DriverControllerOutputs(0, 0,0, 1, -1)
                 ),
                 Arguments.of(
                         "Spin Reverse Intake Forward 50%",
-                        GamepadInputs.createForTriggersAndBumpers(0, 0.5, true, false),
-                        new ControllerOutputs(0, 0,0, 0.5, -1)
+                        DriverGamepadInputs.createForTriggersAndBumpers(0, 0.5, true, false),
+                        new DriverControllerOutputs(0, 0,0, 0.5, -1)
                 ),
                 Arguments.of(
                         "Spin Forward Drive Forward 100%",
-                        GamepadInputs.createForLeftStickAndBumpers(0, -1, false, true),
-                        new ControllerOutputs(1, Math.PI/2,0, 0, 1)
+                        DriverGamepadInputs.createForLeftStickAndBumpers(0, -1, false, true),
+                        new DriverControllerOutputs(1, Math.PI/2,0, 0, 1)
                 ),
                 Arguments.of(
                         "Spin Forward Turn Right 100%",
-                        GamepadInputs.createForRightStickAndBumpers(1,false, true),
-                        new ControllerOutputs(0, 0,1, 0, 1)
+                        DriverGamepadInputs.createForRightStickAndBumpers(1,false, true),
+                        new DriverControllerOutputs(0, 0,1, 0, 1)
                 ),
                 Arguments.of(
                         "Spin Forward Intake Forward 100% Drive Forward 100% Turn Right 100%",
-                        GamepadInputs.createForLeftStickRightStickTriggersAndBumpers(0, -1,
+                        DriverGamepadInputs.createForLeftStickRightStickTriggersAndBumpers(0, -1,
                                 1, 0, 1, false, true),
-                        new ControllerOutputs(1, Math.PI/2,1, 1, 1)
+                        new DriverControllerOutputs(1, Math.PI/2,1, 1, 1)
                 ),
                 Arguments.of(
                         "Go up",
-                        GamepadInputs.createForDpad(true, false, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
+                        DriverGamepadInputs.createForDpad(true, false, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
                 ),
                 Arguments.of(
                         "Go down",
-                        GamepadInputs.createForDpad(false, true, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
+                        DriverGamepadInputs.createForDpad(false, true, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
                 ),
                 Arguments.of(
                         "Drop block",
-                        GamepadInputs.createForDpad(false, false, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP)
+                        DriverGamepadInputs.createForDpad(false, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP)
                 ),
                 Arguments.of(
                         "Go to 0",
-                        GamepadInputs.createForABXY(false, true, false, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        DriverGamepadInputs.createForABXY(false, true, false, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
                 ),
                 Arguments.of(
                         "Go to 1",
-                        GamepadInputs.createForABXY(true, false, false, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_1)
+                        DriverGamepadInputs.createForABXY(true, false, false, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_1)
                 ),
                 Arguments.of(
                         "Go to 2",
-                        GamepadInputs.createForABXY(false, false, true, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        DriverGamepadInputs.createForABXY(false, false, true, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
                 ),
                 Arguments.of(
                         "Go to 3",
-                        GamepadInputs.createForABXY(false, false, false, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        DriverGamepadInputs.createForABXY(false, false, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 1 and 2 pressed at same time",
-                        GamepadInputs.createForABXY(true, false, true, false),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        DriverGamepadInputs.createForABXY(true, false, true, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
                 ),
                 Arguments.of(
                         "Level 2 and 3 pressed at same time",
-                        GamepadInputs.createForABXY(false, false, true, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        DriverGamepadInputs.createForABXY(false, false, true, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 1 and 3 pressed at same time",
-                        GamepadInputs.createForABXY(true, false, false, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        DriverGamepadInputs.createForABXY(true, false, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 0 and 3 pressed at same time",
-                        GamepadInputs.createForABXY(false, true, false, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        DriverGamepadInputs.createForABXY(false, true, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
                 ),
                 Arguments.of(
                         "All 4 buttons pressed at same time",
-                        GamepadInputs.createForABXY(true, true, true, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        DriverGamepadInputs.createForABXY(true, true, true, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
                 ),
                 Arguments.of(
                         "Right and down pressed at same time",
-                        GamepadInputs.createForDpad(false, true, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
+                        DriverGamepadInputs.createForDpad(false, true, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
                 ),
                 Arguments.of(
                         "Right and up pressed at same time",
-                        GamepadInputs.createForDpad(true, false, true),
-                        new ControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
+                        DriverGamepadInputs.createForDpad(true, false, true),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
                 )
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForController")
-    public void testController(String name, GamepadInputs inputs, ControllerOutputs expected ){
+    public void testController(String name, DriverGamepadInputs inputs, DriverControllerOutputs expected ){
         DefaultController controller = this.initController();
         this.mockGamepad.left_stick_x = (float) inputs.leftX;
         this.mockGamepad.left_stick_y = (float) inputs.leftY;
