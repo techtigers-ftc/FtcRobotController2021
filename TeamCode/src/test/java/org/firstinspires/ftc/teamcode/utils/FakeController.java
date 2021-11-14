@@ -79,6 +79,6 @@ public class FakeController implements IController {
 
     @Override
     public SlideActions getSlideAction() {
-        return null;
+        return this.slideActions;
     }
 }
