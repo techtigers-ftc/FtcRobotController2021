@@ -70,7 +70,7 @@ public class StartOpMode extends LinearOpMode {
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
 
         DcMotor spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
-        DcMotor inakeMotor = hardwareMap.get(DcMotor.class, "intake");
+        DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
         DcMotor slideMotor = hardwareMap.get(DcMotor.class, "slide");
         Gyroscope imu;
 
@@ -84,7 +84,7 @@ public class StartOpMode extends LinearOpMode {
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
         IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
         IManipulator slide = new SlideManipulator(slideMotor, null, null);
-        IManipulator intake = new IntakeManipulator(inakeMotor);
+        IManipulator intake = new IntakeManipulator(intakeMotor);
 
 
         telemetry.addData("Waiting for ", "Start");
