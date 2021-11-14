@@ -6,6 +6,8 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 public enum SlideActions {
 
+
+    NOTHING(0,0,false),
     /**
      * Move slide to level 0
      */

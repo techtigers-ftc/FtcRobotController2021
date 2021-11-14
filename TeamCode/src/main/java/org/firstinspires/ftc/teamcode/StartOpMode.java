@@ -41,6 +41,8 @@ import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.SlideManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 
 
@@ -68,6 +70,8 @@ public class StartOpMode extends LinearOpMode {
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
 
         DcMotor spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
+        DcMotor inakeMotor = hardwareMap.get(DcMotor.class, "intake");
+        DcMotor slideMotor = hardwareMap.get(DcMotor.class, "slide");
         Gyroscope imu;
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
@@ -79,6 +83,8 @@ public class StartOpMode extends LinearOpMode {
         IController controller = new DefaultController(gamepad1);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
         IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
+        IManipulator slide = new SlideManipulator(slideMotor, null, null);
+        IManipulator intake = new IntakeManipulator(inakeMotor);
 
 
         telemetry.addData("Waiting for ", "Start");
@@ -90,7 +96,10 @@ public class StartOpMode extends LinearOpMode {
         while (opModeIsActive()) {
             controller.update();
             driver.drive(controller);
+
             duckySpinner.manipulate(controller);
+            slide.manipulate(controller);
+            intake.manipulate(controller);
 
 
             telemetry.addData("Left Stick x", gamepad.left_stick_x);
