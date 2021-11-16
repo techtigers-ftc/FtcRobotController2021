@@ -5,6 +5,11 @@ package org.firstinspires.ftc.teamcode.controllers;
  */
 
 public enum SlideActions {
+
+    /**
+     * Do nothing
+     */
+    NONE(0,0,false),
     /**
      * Move slide to level 0
      */
@@ -41,7 +46,6 @@ public enum SlideActions {
     DROP(0,0, true);
 
     private int level;
-
     private int fineDirection;
     private boolean drop;
 
@@ -58,14 +62,26 @@ public enum SlideActions {
         this.level = level;
     }
 
+    /**
+     * Returns the direction the slide should go. 1 or -1, 0 if not called.
+     * @return The direction the slide should go
+     */
     public int getFineDirection() {
         return fineDirection;
     }
 
+    /**
+     * Returns the target level for the slide.
+     * @return The level the slide should go to. 0-4, with 0 being ground
+     */
     public int getLevel() {
         return level;
     }
 
+    /**
+     * Returns if the slide should drop the block or not.
+     * @return True for drop, False for no drop
+     */
     public boolean isDrop() {
         return drop;
     }

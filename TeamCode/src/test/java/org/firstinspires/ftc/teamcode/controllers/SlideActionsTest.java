@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SlideActionsTest {
 
@@ -11,7 +13,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 0);
         assertEquals(slideActions.getLevel(), 0);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
     }
 
     @Test
@@ -20,7 +22,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 0);
         assertEquals(slideActions.getLevel(), 1);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
     }
 
     @Test
@@ -29,7 +31,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 0);
         assertEquals(slideActions.getLevel(), 2);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
     }
 
     @Test
@@ -38,7 +40,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 0);
         assertEquals(slideActions.getLevel(), 3);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
     }
 
     @Test
@@ -47,7 +49,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 0);
         assertEquals(slideActions.getLevel(), 0);
-        assertEquals(slideActions.isDrop(), true);
+        assertTrue(slideActions.isDrop());
     }
 
     @Test
@@ -56,7 +58,7 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), 1);
         assertEquals(slideActions.getLevel(), 0);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
     }
 
     @Test
@@ -65,7 +67,16 @@ public class SlideActionsTest {
 
         assertEquals(slideActions.getFineDirection(), -1);
         assertEquals(slideActions.getLevel(), 0);
-        assertEquals(slideActions.isDrop(), false);
+        assertFalse(slideActions.isDrop());
+    }
+
+    @Test
+    public void testNone(){
+        SlideActions slideActions = SlideActions.NONE;
+
+        assertEquals(slideActions.getFineDirection(), 0);
+        assertEquals(slideActions.getLevel(), 0);
+        assertFalse(slideActions.isDrop());
     }
 
 }
