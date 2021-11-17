@@ -218,7 +218,7 @@ class ManipulatorControllerOutputs {
     }
 
     public ManipulatorControllerOutputs(double drivePower, double driveDirection, double turnPower, double intakePower, double spinPower){
-        this(drivePower, driveDirection, turnPower, intakePower, spinPower, null);
+        this(drivePower, driveDirection, turnPower, intakePower, spinPower, SlideActions.NONE);
     }
     public ManipulatorControllerOutputs(double drivePower, double driveDirection, double turnPower){
         this(drivePower, driveDirection, turnPower, 0.0, 0.0);
@@ -381,6 +381,11 @@ public class ManipulatorControllerTest {
                         "Right and up pressed at same time",
                         DriverGamepadInputs.createForDpad(true, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
+                ),
+                Arguments.of(
+                        "Nothing pressed",
+                        DriverGamepadInputs.createForDpad(false, false, false),
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.NONE)
                 )
         );
     }
