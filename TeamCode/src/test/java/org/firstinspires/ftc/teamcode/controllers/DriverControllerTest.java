@@ -218,7 +218,7 @@ class DriverControllerOutputs {
     }
 
     public DriverControllerOutputs(double drivePower, double driveDirection, double turnPower, double intakePower, double spinPower){
-        this(drivePower, driveDirection, turnPower, intakePower, spinPower, null);
+        this(drivePower, driveDirection, turnPower, intakePower, spinPower, SlideActions.NONE);
     }
     public DriverControllerOutputs(double drivePower, double driveDirection, double turnPower){
         this(drivePower, driveDirection, turnPower, 0.0, 0.0);

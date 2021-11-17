@@ -38,12 +38,11 @@ public class SlideManipulator implements IManipulator{
     public void manipulate(IController controller) {
 
         SlideActions slideActions = controller.getSlideAction();
-        if (slideActions != null) {
+        if (slideActions != SlideActions.NONE) {
             slideMotor.setPower(slideActions.getFineDirection() * 0.5);
         }
 
         else {
-            System.out.println("null boi");
             slideMotor.setPower(0);
         }
 

@@ -79,6 +79,6 @@ public class DriverController implements IController {
     }
 
     public SlideActions getSlideAction() {
-        return null;
+        return SlideActions.NONE;
     }
 }

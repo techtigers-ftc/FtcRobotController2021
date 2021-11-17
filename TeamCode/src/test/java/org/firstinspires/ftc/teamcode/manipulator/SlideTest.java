@@ -22,7 +22,7 @@ public class SlideTest {
     private static Stream<Arguments> providesParametersForSlide() {
 
         return Stream.of(
-                Arguments.of("Dont move", null, 0.0),
+                Arguments.of("Don't move", SlideActions.NONE, 0.0),
                 Arguments.of("Move up", SlideActions.MOVE_UP, .5),
                 Arguments.of("Move down", SlideActions.MOVE_DOWN, -0.5)
         );
@@ -39,5 +39,6 @@ public class SlideTest {
 
         double delta = 0.001;
         verify(motor).setPower(AdditionalMatchers.eq(expectedPower, delta));
+//        verify(controller).get(AdditionalMatchers.eq(expectedPower, delta));
     }
 }
