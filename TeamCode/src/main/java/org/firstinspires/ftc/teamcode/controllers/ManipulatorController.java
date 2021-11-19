@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.util.Range;
 
 /**
  * Takes inputs from a gamepad and converts them into a standard format that the driver and manipulators can read
@@ -36,7 +35,7 @@ public class ManipulatorController implements IController {
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
         if (gamepad.b){
-            this.slideAction = SlideActions.GOTO_0;
+            this.slideAction = SlideActions.CARRY;
 
         } else if (gamepad.dpad_down){
             this.slideAction = SlideActions.MOVE_DOWN;
@@ -44,17 +43,15 @@ public class ManipulatorController implements IController {
         } else if (gamepad.dpad_up){
             this.slideAction = SlideActions.MOVE_UP;
 
-        } else if (gamepad.y){
-            this.slideAction = SlideActions.GOTO_3;
+        } else if (gamepad.a){
+            this.slideAction = SlideActions.RECEIVE;
 
         } else if (gamepad.x){
-            this.slideAction = SlideActions.GOTO_2;
+            this.slideAction = SlideActions.DROP_1;
 
-        } else if (gamepad.a){
-            this.slideAction = SlideActions.GOTO_1;
+        } else if (gamepad.y){
+            this.slideAction = SlideActions.DROP_2;
 
-        } else if (gamepad.dpad_right){
-            this.slideAction = SlideActions.DROP;
         } else {
             this.slideAction = SlideActions.NONE;
         }

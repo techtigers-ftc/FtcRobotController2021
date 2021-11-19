@@ -485,54 +485,34 @@ public class DefaultControllerTest {
                         new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
                 ),
                 Arguments.of(
-                        "Drop block",
-                        DriverGamepadInputs.createForDpad(false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP)
-                ),
-                Arguments.of(
-                        "Go to 0",
-                        DriverGamepadInputs.createForABXY(false, true, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
-                ),
-                Arguments.of(
                         "Go to 1",
                         DriverGamepadInputs.createForABXY(true, false, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_1)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP_1)
                 ),
                 Arguments.of(
                         "Go to 2",
                         DriverGamepadInputs.createForABXY(false, false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP_2)
                 ),
                 Arguments.of(
                         "Go to 3",
                         DriverGamepadInputs.createForABXY(false, false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.RECEIVE)
                 ),
                 Arguments.of(
                         "Level 1 and 2 pressed at same time",
                         DriverGamepadInputs.createForABXY(true, false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP_2)
                 ),
                 Arguments.of(
                         "Level 2 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(false, false, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.RECEIVE)
                 ),
                 Arguments.of(
                         "Level 1 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(true, false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
-                ),
-                Arguments.of(
-                        "Level 0 and 3 pressed at same time",
-                        DriverGamepadInputs.createForABXY(false, true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
-                ),
-                Arguments.of(
-                        "All 4 buttons pressed at same time",
-                        DriverGamepadInputs.createForABXY(true, true, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.RECEIVE)
                 ),
                 Arguments.of(
                         "Right and down pressed at same time",
