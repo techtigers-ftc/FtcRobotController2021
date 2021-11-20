@@ -38,5 +38,7 @@ public interface IController {
      */
     double getSpinPower();
 
+    String getPivot();
+
     SlideActions getSlideAction();
 }

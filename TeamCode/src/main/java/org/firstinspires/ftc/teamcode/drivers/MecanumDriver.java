@@ -84,9 +84,27 @@ public class MecanumDriver implements IDriver {
 
         motorPowers = this.computeTurn(motorPowers, turnPower);
 
-        this.leftFrontDrive.setPower(motorPowers[0]);
-        this.leftBackDrive.setPower(motorPowers[1]);
-        this.rightFrontDrive.setPower(motorPowers[2]);
-        this.rightBackDrive.setPower(motorPowers[3]);
+        if (controller.getPivot() == "center"){
+            this.leftFrontDrive.setPower(motorPowers[0]);
+            this.leftBackDrive.setPower(motorPowers[1]);
+            this.rightFrontDrive.setPower(motorPowers[2]);
+            this.rightBackDrive.setPower(motorPowers[3]);
+        }
+
+        if (controller.getPivot() == "right"){
+            this.leftFrontDrive.setPower(0);
+            this.leftBackDrive.setPower(0);
+            this.rightFrontDrive.setPower(motorPowers[2]);
+            this.rightBackDrive.setPower(motorPowers[3]);
+        }
+        if (controller.getPivot() == "left"){
+            this.leftFrontDrive.setPower(motorPowers[0]);
+            this.leftBackDrive.setPower(motorPowers[1]);
+            this.rightFrontDrive.setPower(0);
+            this.rightBackDrive.setPower(0);
+        }
+
+
+
     }
 }

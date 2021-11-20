@@ -15,6 +15,7 @@ public class DriverController implements IController {
     private double intakePower;
     private double spinPower;
     private SlideActions slideAction;
+    private String pivot;
 
     /**
      * Sets up the gamepad
@@ -42,6 +43,14 @@ public class DriverController implements IController {
         //this is the speed of the orientation turn, just plain right stick x
         this.turnPower = gamepad.right_stick_x;
 
+        pivot = "center";
+
+        if (gamepad.left_bumper){
+            pivot = "left";
+        }
+        else if(gamepad.right_bumper){
+            pivot = "right";
+        }
     }
 
     /**
@@ -76,6 +85,11 @@ public class DriverController implements IController {
     @Override
     public double getSpinPower() {
         return 0;
+    }
+
+    @Override
+    public String getPivot() {
+        return this.pivot;
     }
 
     public SlideActions getSlideAction() {
