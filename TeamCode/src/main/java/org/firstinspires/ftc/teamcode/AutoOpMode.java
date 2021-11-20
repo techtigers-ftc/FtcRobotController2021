@@ -29,6 +29,8 @@
 
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
+import com.qualcomm.hardware.bosch.JustLoggingAccelerationIntegrator;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -41,6 +43,7 @@ import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.modes.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.modes.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.modes.IMode;
+import org.firstinspires.ftc.teamcode.controllers.modes.ImuDriveMode;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 
@@ -50,11 +53,27 @@ public class AutoOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
 
+        BNO055IMU imu;
+
+        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
+        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
+        parameters.accelUnit           = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
+        parameters.calibrationDataFile = "BNO055IMUCalibration.json"; // see the calibration sample opmode
+        parameters.loggingEnabled      = true;
+        parameters.loggingTag          = "IMU";
+        parameters.accelerationIntegrationAlgorithm = new JustLoggingAccelerationIntegrator();
+
+        // Retrieve and initialize the IMU. We expect the IMU to be attached to an I2C port
+        // on a Core Device Interface Module, configured to be a sensor of type "AdaFruit IMU",
+        // and named "imu".
+        imu = hardwareMap.get(BNO055IMU.class, "imu");
+        imu.initialize(parameters);
+
         DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
         DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
         DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
         DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
-        Gyroscope imu;
+
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
@@ -62,10 +81,9 @@ public class AutoOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         IMode[] instructions = {
-                new DeadReckonDrive(1, Math.PI/2,1000),
-                new DeadReckonDrive(1,0,1000),
-                new DeadReckonTurn(1,1000),
-                new DeadReckonTurn(-1,1000),
+
+                new ImuDriveMode(imu, 1000, 0)
+
         };
         IController controller = new AutoController(instructions);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
