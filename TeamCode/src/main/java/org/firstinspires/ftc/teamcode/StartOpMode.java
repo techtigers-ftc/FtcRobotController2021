@@ -34,6 +34,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.Gyroscope;
+Mimport com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
@@ -72,12 +73,18 @@ public class StartOpMode extends LinearOpMode {
         DcMotor spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
         DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
         DcMotor slideMotor = hardwareMap.get(DcMotor.class, "slide");
+
+        Servo arm = hardwareMap.get(Servo.class, "arm");
+        Servo dropper = hardwareMap.get(Servo.class, "dropper");
         Gyroscope imu;
 
         leftFront.setDirection(DcMotor.Direction.REVERSE);
         leftBack.setDirection(DcMotor.Direction.REVERSE);
         rightFront.setDirection(DcMotor.Direction.FORWARD);
         rightBack.setDirection(DcMotor.Direction.FORWARD);
+
+        arm.setDirection(Servo.Direction.REVERSE);
+        dropper.setDirection(Servo.Direction.REVERSE);
 
         Gamepad gamepad = gamepad1;
 
@@ -87,8 +94,10 @@ public class StartOpMode extends LinearOpMode {
         IController manipulatorController = new ManipulatorController(gamepad2);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
         IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
-        IManipulator slide = new SlideManipulator(slideMotor, null, null);
+        IManipulator slide = new SlideManipulator(slideMotor, arm, dropper);
         IManipulator intake = new IntakeManipulator(intakeMotor);
+
+        ((SlideManipulator) slide).deleteTelemetry = telemetry;
 
 
         telemetry.addData("Waiting for ", "Start");
@@ -107,14 +116,12 @@ public class StartOpMode extends LinearOpMode {
             intake.manipulate(manipulatorController);
 
 
-            telemetry.addData("Left Stick x", gamepad.left_stick_x);
-            telemetry.addData("Left Stick y", gamepad.left_stick_y);
-            telemetry.addData("Right Stick x", gamepad.right_stick_x);
+            telemetry.addData("a", gamepad.a);
+            telemetry.addData("b", gamepad.b);
+            telemetry.addData("x", gamepad.x);
+            telemetry.addData("y", gamepad.y);
+            telemetry.addData("Slide Action", manipulatorController.getSlideAction());
 
-
-            telemetry.addData("Drive direction", driveController.getDriveDirection());
-            telemetry.addData("Drive Power", driveController.getDrivePower());
-            telemetry.addData("Turn Power", driveController.getTurnPower());
             telemetry.update();
         }
     }

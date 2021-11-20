@@ -32,10 +32,10 @@ public class ManipulatorController implements IController {
 
         // If left and right bumpers are pressed or left and right bumpers are not pressed, return 0.
         // Otherwise, left bumper is -1, right bumper is 1.
-        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+        this.spinPower = (gamepad.left_bumper?-0.5:0) + (gamepad.right_bumper?0.5:0);
 
         if (gamepad.b){
-            this.slideAction = SlideActions.CARRY;
+            this.slideAction = SlideActions.RECEIVE;
 
         } else if (gamepad.dpad_down){
             this.slideAction = SlideActions.MOVE_DOWN;
@@ -44,7 +44,7 @@ public class ManipulatorController implements IController {
             this.slideAction = SlideActions.MOVE_UP;
 
         } else if (gamepad.a){
-            this.slideAction = SlideActions.RECEIVE;
+            this.slideAction = SlideActions.CARRY;
 
         } else if (gamepad.x){
             this.slideAction = SlideActions.DROP_1;
