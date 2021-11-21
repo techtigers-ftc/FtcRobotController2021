@@ -3,23 +3,42 @@ package org.firstinspires.ftc.teamcode.controllers.modes;
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
+import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 public class ImuTurn extends BaseMode {
 
-    ElapsedTime runTime = new ElapsedTime();
-    private double turnPower;
-    private long time;
+
     private Pid pid;
+    private BNO055IMU imu;
+    private double targetAngle;
+    private double tolerance;
+    private double turnPower;
+    private boolean isFinished;
 
 
-    public ImuTurn(double angle , BNO055IMU imu, Pid pid){
-
-        this.turnPower = turnPower;
-        this.time = time;
+    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance){
         this.pid = pid;
+        this.imu = imu;
+        this.targetAngle = targetAngle;
+        this.tolerance = tolerance;
+        this.turnPower = 0;
+        this.isFinished = false;
+    }
 
+    public ImuTurn( BNO055IMU imu, Pid pid, double targetAngle){
+        this(imu, pid, targetAngle, 2);
+    }
 
+    @Override
+    public void update(){
+        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+        double error = imuOrientation.firstAngle - targetAngle;
+        this.turnPower = pid.computeDriveAngle(error);
+        this.isFinished = Math.abs(error) <= tolerance;
     }
 
     /**
@@ -28,7 +47,6 @@ public class ImuTurn extends BaseMode {
     @Override
     public void start() {
         pid.resetPid();
-        runTime.reset();
     }
 
     /**
@@ -38,7 +56,7 @@ public class ImuTurn extends BaseMode {
      */
     @Override
     public boolean isFinished() {
-        return runTime.milliseconds() >= this.time;
+        return this.isFinished;
     }
 
 

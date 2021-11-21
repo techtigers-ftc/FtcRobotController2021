@@ -82,9 +82,9 @@ public class AutoOpMode extends LinearOpMode {
 
         IMode[] instructions = {
 
-                new ImuDriveMode(imu, 1000, 0)
 
         };
+
         IController controller = new AutoController(instructions);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
 
