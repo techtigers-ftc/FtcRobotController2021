@@ -14,7 +14,7 @@ public class DriverController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
-    private SlideActions slideAction;
+    private DropperActions slideAction;
 
     /**
      * Sets up the gamepad
@@ -78,7 +78,7 @@ public class DriverController implements IController {
         return 0;
     }
 
-    public SlideActions getSlideAction() {
-        return SlideActions.NONE;
+    public DropperActions getSlideAction() {
+        return DropperActions.NONE;
     }
 }

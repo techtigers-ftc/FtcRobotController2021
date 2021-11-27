@@ -4,14 +4,14 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.SlideActions;
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 
 /**
  * Is the manipulator for the Slide
  * Takes inputs from the slide actions enum and sets the power of the motor accordingly
  */
 
-public class SlideManipulator implements IManipulator{
+public class DropperManipulator implements IManipulator{
     DcMotor slideMotor;
     Servo claw;
     Servo clawMount;
@@ -23,7 +23,7 @@ public class SlideManipulator implements IManipulator{
      * @param clawMount servo object for the claw mount
      */
 
-    public SlideManipulator(DcMotor slideMotor, Servo claw, Servo clawMount){
+    public DropperManipulator(DcMotor slideMotor, Servo claw, Servo clawMount){
 
         this.slideMotor = slideMotor;
         this.claw = claw;
@@ -37,9 +37,9 @@ public class SlideManipulator implements IManipulator{
     @Override
     public void manipulate(IController controller) {
 
-        SlideActions slideActions = controller.getSlideAction();
-        if (slideActions != SlideActions.NONE) {
-            slideMotor.setPower(slideActions.getFineDirection() * 0.5);
+        DropperActions dropperActions = controller.getSlideAction();
+        if (dropperActions != DropperActions.NONE) {
+
         }
 
         else {

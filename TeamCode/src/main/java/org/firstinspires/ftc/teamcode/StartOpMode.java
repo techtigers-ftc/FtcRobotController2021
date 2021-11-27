@@ -42,7 +42,7 @@ import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.SlideManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 
 
@@ -87,7 +87,7 @@ public class StartOpMode extends LinearOpMode {
         IController manipulatorController = new ManipulatorController(gamepad2);
         IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
         IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
-        IManipulator slide = new SlideManipulator(slideMotor, null, null);
+        IManipulator slide = new DropperManipulator(slideMotor, null, null);
         IManipulator intake = new IntakeManipulator(intakeMotor);
 
 

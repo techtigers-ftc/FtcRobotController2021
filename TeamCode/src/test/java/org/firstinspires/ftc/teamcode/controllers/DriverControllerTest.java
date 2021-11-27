@@ -204,21 +204,21 @@ class DriverControllerOutputs {
     public double turnPower;
     public double intakePower;
     public double spinPower;
-    public SlideActions slideActions;
+    public DropperActions dropperActions;
 
     public DriverControllerOutputs(double drivePower, double driveDirection, double turnPower,
-                                   double intakePower, double spinPower, SlideActions slideActions){
+                                   double intakePower, double spinPower, DropperActions dropperActions){
 
         this.driveDirection = driveDirection;
         this.drivePower = drivePower;
         this.turnPower = turnPower;
         this.intakePower = intakePower;
         this.spinPower = spinPower;
-        this.slideActions = slideActions;
+        this.dropperActions = dropperActions;
     }
 
     public DriverControllerOutputs(double drivePower, double driveDirection, double turnPower, double intakePower, double spinPower){
-        this(drivePower, driveDirection, turnPower, intakePower, spinPower, SlideActions.NONE);
+        this(drivePower, driveDirection, turnPower, intakePower, spinPower, DropperActions.NONE);
     }
     public DriverControllerOutputs(double drivePower, double driveDirection, double turnPower){
         this(drivePower, driveDirection, turnPower, 0.0, 0.0);
@@ -375,7 +375,7 @@ public class DriverControllerTest {
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
         assertEquals(expected.intakePower, controller.getIntakePower(), delta);
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
-        assertEquals(expected.slideActions, controller.getSlideAction());
+        assertEquals(expected.dropperActions, controller.getSlideAction());
 
     }
 }

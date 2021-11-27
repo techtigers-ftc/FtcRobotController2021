@@ -204,21 +204,21 @@ class ControllerOutputs{
     public double turnPower;
     public double intakePower;
     public double spinPower;
-    public SlideActions slideActions;
+    public DropperActions dropperActions;
 
     public ControllerOutputs(double drivePower, double driveDirection, double turnPower,
-                             double intakePower, double spinPower, SlideActions slideActions){
+                             double intakePower, double spinPower, DropperActions dropperActions){
 
         this.driveDirection = driveDirection;
         this.drivePower = drivePower;
         this.turnPower = turnPower;
         this.intakePower = intakePower;
         this.spinPower = spinPower;
-        this.slideActions = slideActions;
+        this.dropperActions = dropperActions;
     }
 
     public ControllerOutputs(double drivePower, double driveDirection, double turnPower, double intakePower,double spinPower){
-        this(drivePower, driveDirection, turnPower, intakePower, spinPower, SlideActions.NONE);
+        this(drivePower, driveDirection, turnPower, intakePower, spinPower, DropperActions.NONE);
     }
     public ControllerOutputs(double drivePower, double driveDirection, double turnPower){
         this(drivePower, driveDirection, turnPower, 0.0, 0.0);
@@ -477,72 +477,72 @@ public class DefaultControllerTest {
                 Arguments.of(
                         "Go up",
                         DriverGamepadInputs.createForDpad(true, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
                 ),
                 Arguments.of(
                         "Go down",
                         DriverGamepadInputs.createForDpad(false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
                 ),
                 Arguments.of(
                         "Drop block",
                         DriverGamepadInputs.createForDpad(false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.DROP)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.DROP)
                 ),
                 Arguments.of(
                         "Go to 0",
                         DriverGamepadInputs.createForABXY(false, true, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
                 ),
                 Arguments.of(
                         "Go to 1",
                         DriverGamepadInputs.createForABXY(true, false, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_1)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_1)
                 ),
                 Arguments.of(
                         "Go to 2",
                         DriverGamepadInputs.createForABXY(false, false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_2)
                 ),
                 Arguments.of(
                         "Go to 3",
                         DriverGamepadInputs.createForABXY(false, false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 1 and 2 pressed at same time",
                         DriverGamepadInputs.createForABXY(true, false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_2)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_2)
                 ),
                 Arguments.of(
                         "Level 2 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(false, false, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 1 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(true, false, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_3)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Level 0 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(false, true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
                 ),
                 Arguments.of(
                         "All 4 buttons pressed at same time",
                         DriverGamepadInputs.createForABXY(true, true, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.GOTO_0)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
                 ),
                 Arguments.of(
                         "Right and down pressed at same time",
                         DriverGamepadInputs.createForDpad(false, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_DOWN)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
                 ),
                 Arguments.of(
                         "Right and up pressed at same time",
                         DriverGamepadInputs.createForDpad(true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, SlideActions.MOVE_UP)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
                 )
         );
     }
@@ -575,7 +575,7 @@ public class DefaultControllerTest {
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
         assertEquals(expected.intakePower, controller.getIntakePower(), delta);
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
-        assertEquals(expected.slideActions, controller.getSlideAction());
+        assertEquals(expected.dropperActions, controller.getSlideAction());
 
     }
 }
