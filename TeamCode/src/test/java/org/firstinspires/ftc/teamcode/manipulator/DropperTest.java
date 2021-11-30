@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.manipulator;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
@@ -16,26 +17,28 @@ import java.util.stream.Stream;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-public class SlideTest {
+public class DropperTest {
 
     private static Stream<Arguments> providesParametersForSlide() {
 
         return Stream.of(
-                Arguments.of("Don't move", DropperActions.NONE, 0.0)
+                Arguments.of("Don't move", DropperActions.NONE, 0.0, 0.0)
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForSlide")
-    public void testSlide(String title, DropperActions dropperActions, double expectedPower){
+    public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos){
         FakeController controller = FakeController.createControllerForSlide(dropperActions);
-        DcMotor motor = mock(DcMotor.class);
+        Servo arm = mock(Servo.class);
+        Servo cage = mock(Servo.class);
 
-        IManipulator slide = new DropperManipulator(motor, null, null);
-        slide.manipulate(controller);
+        IManipulator dropper = new DropperManipulator(arm, cage);
+        dropper.manipulate(controller);
 
         double delta = 0.001;
-        verify(motor).setPower(AdditionalMatchers.eq(expectedPower, delta));
+        verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
+        verify(cage).setPosition(AdditionalMatchers.eq(cagePos, delta));
 //        verify(controller).get(AdditionalMatchers.eq(expectedPower, delta));
     }
 }

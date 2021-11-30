@@ -12,19 +12,24 @@ public enum DropperActions {
     NONE,
 
     /**
-     * Drop block on level 1
+     * Go to level 1
      */
-    DROP_1,
+    GOTO_1,
 
     /**
-     * Drop block on level 2
+     * Go to level 2
      */
-    DROP_2,
+    GOTO_2,
 
     /**
-     * Drop block on level 3
+     * Go to level 3
      */
-    DROP_3,
+    GOTO_3,
+
+    /**
+     * Go to level 3
+     */
+    DROP,
 
     /**
      * Move slide to receive
