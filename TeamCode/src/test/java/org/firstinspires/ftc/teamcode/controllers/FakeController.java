@@ -1,7 +1,4 @@
-package org.firstinspires.ftc.teamcode.utils;
-
-import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+package org.firstinspires.ftc.teamcode.controllers;
 
 public class FakeController implements IController {
     public double driveDirection;

@@ -1,12 +1,11 @@
 package org.firstinspires.ftc.teamcode.manipulator;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
-import org.firstinspires.ftc.teamcode.utils.FakeController;
+import org.firstinspires.ftc.teamcode.controllers.FakeController;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
