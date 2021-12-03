@@ -10,8 +10,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
- * a mode that takes inputs from the IMU and uses a pid to return a turnpower that will help the
- * robot orient itself towards a tagt angle
+ * A mode that takes inputs from the IMU and uses a pid to return a turnPower that will help the
+ * robot orient itself towards a target angle.
  */
 
 public class ImuTurn extends BaseMode {
@@ -23,41 +23,31 @@ public class ImuTurn extends BaseMode {
     private double tolerance;
     private double turnPower;
     private boolean isFinished;
-    private long timeout;
     private  ElapsedTime runtime;
 
     /**
-     * initializes all of the values
+     * Initializes all of the values
      * @param imu imu object
      * @param pid pid object
      * @param targetAngle target angle for the robot
      * @param tolerance tolerence of the target angle
-     * @param timeout precaution if the robot gets stuck
      */
 
 
-    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance, long timeout){
+    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance){
         this.pid = pid;
         this.imu = imu;
         this.targetAngle = targetAngle;
         this.tolerance = tolerance;
         this.turnPower = 0;
         this.isFinished = false;
-        this.timeout = timeout;
         this.runtime = new ElapsedTime();
         this.runtime.reset();
     }
 
-    public ImuTurn( BNO055IMU imu, Pid pid, double targetAngle){
-        this(imu, pid, targetAngle, 999999999);
-    }
-
-    public ImuTurn( BNO055IMU imu, Pid pid, double targetAngle, long timeout){
-        this(imu, pid, targetAngle, 2, timeout);
-    }
 
     /**
-     * updates all of the values of the turn
+     * Updates all of the values of the turn
      */
     @Override
     public void update(){
