@@ -26,24 +26,25 @@ public class ManipulatorController implements IController {
     /**
      * Does all the math and sets class atributes according to the gamepad
      */
-    public void update(){
+    public void update() {
 
         this.intakePower = -gamepad.left_trigger + gamepad.right_trigger;
 
         // If left and right bumpers are pressed or left and right bumpers are not pressed, return 0.
         // Otherwise, left bumper is -1, right bumper is 1.
-        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+        this.spinPower = (gamepad.left_bumper ? -1 : 0) + (gamepad.right_bumper ? 1 : 0);
 
-        if (gamepad.b){
-            this.slideAction = DropperActions.GOTO_0;
+//        if (gamepad.b){
+//            this.slideAction = DropperActions.GOTO_0;
+//
+//        } else if (gamepad.dpad_down){
+//            this.slideAction = DropperActions.MOVE_DOWN;
+//
+//        } else if (gamepad.dpad_up){
+//            this.slideAction = DropperActions.MOVE_UP;
+//    }
 
-        } else if (gamepad.dpad_down){
-            this.slideAction = DropperActions.MOVE_DOWN;
-
-        } else if (gamepad.dpad_up){
-            this.slideAction = DropperActions.MOVE_UP;
-
-        } else if (gamepad.y){
+         if (gamepad.y){
             this.slideAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){

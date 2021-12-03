@@ -75,10 +75,6 @@ public class StartOpMode extends LinearOpMode {
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
-        IDriver driver = new MecanumDriver(leftFront, leftBack, rightFront, rightBack);
-        IManipulator duckySpinner = new SpinnerManipulator(spinnerMotor);
-        IManipulator slide = new SlideManipulator(slideMotor, null, null);
-        IManipulator intake = new IntakeManipulator(intakeMotor);
 
         BNO055IMU imu = hwManager.imu;
 
