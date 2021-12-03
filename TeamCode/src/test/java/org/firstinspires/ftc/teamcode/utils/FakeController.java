@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
 import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.SlideActions;
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 
 public class FakeController implements IController {
     public double driveDirection;
@@ -9,7 +9,7 @@ public class FakeController implements IController {
     public double turnPower;
     public double intakePower;
     public double spinPower;
-    public SlideActions slideActions;
+    public DropperActions dropperActions;
 
     private FakeController(){
         this.driveDirection = 0;
@@ -17,7 +17,7 @@ public class FakeController implements IController {
         this.turnPower = 0;
         this.intakePower = 0;
         this.spinPower = 0;
-        this.slideActions = null;
+        this.dropperActions = null;
     }
 
     public FakeController(double drivePower, double driveDirection, double turnPower){
@@ -39,9 +39,9 @@ public class FakeController implements IController {
         return controller;
     }
 
-    public static FakeController createControllerForSlide(SlideActions slideActions){
+    public static FakeController createControllerForSlide(DropperActions dropperActions){
         FakeController controller = new FakeController();
-        controller.slideActions = slideActions;
+        controller.dropperActions = dropperActions;
         return controller;
     }
 
@@ -76,7 +76,7 @@ public class FakeController implements IController {
     }
 
     @Override
-    public SlideActions getSlideAction() {
-        return this.slideActions;
+    public DropperActions getSlideAction() {
+        return this.dropperActions;
     }
 }

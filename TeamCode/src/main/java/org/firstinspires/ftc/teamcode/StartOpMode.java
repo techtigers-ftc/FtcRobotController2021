@@ -29,9 +29,8 @@
 
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.hardware.bosch.BNO055IMU;
-import com.qualcomm.hardware.bosch.JustLoggingAccelerationIntegrator;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -44,8 +43,9 @@ import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.SlideManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 
 /**
@@ -65,40 +65,13 @@ import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 public class StartOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
+        HardwareManager hwManager = new HardwareManager(this.hardwareMap);
 
-        BNO055IMU imu;
-
-        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
-        parameters.accelUnit           = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
-        parameters.calibrationDataFile = "BNO055IMUCalibration.json"; // see the calibration sample opmode
-        parameters.loggingEnabled      = true;
-        parameters.loggingTag          = "IMU";
-        parameters.accelerationIntegrationAlgorithm = new JustLoggingAccelerationIntegrator();
-
-        // Retrieve and initialize the IMU. We expect the IMU to be attached to an I2C port
-        // on a Core Device Interface Module, configured to be a sensor of type "AdaFruit IMU",
-        // and named "imu".
-        imu = hardwareMap.get(BNO055IMU.class, "imu");
-        imu.initialize(parameters);
-
-        DcMotor leftFront = hardwareMap.get(DcMotor.class, "left_front");
-        DcMotor leftBack = hardwareMap.get(DcMotor.class, "left_back");
-        DcMotor rightFront = hardwareMap.get(DcMotor.class, "right_front");
-        DcMotor rightBack = hardwareMap.get(DcMotor.class, "right_back");
-
-        DcMotor spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
-        DcMotor intakeMotor = hardwareMap.get(DcMotor.class, "intake");
-        DcMotor slideMotor = hardwareMap.get(DcMotor.class, "slide");
-
-        leftFront.setDirection(DcMotor.Direction.REVERSE);
-        leftBack.setDirection(DcMotor.Direction.REVERSE);
-        rightFront.setDirection(DcMotor.Direction.FORWARD);
-        rightBack.setDirection(DcMotor.Direction.FORWARD);
-
-        Gamepad gamepad = gamepad1;
-
-        // IController controller = new DefaultController(gamepad1);
+        IDriver driver = new MecanumDriver(hwManager.leftFront, hwManager.leftBack,
+                hwManager.rightFront, hwManager.rightBack);
+        IManipulator intake = new IntakeManipulator(hwManager.intakeMotor);
+        IManipulator spinner = new SpinnerManipulator(hwManager.spinnerMotor);
+        IManipulator dropper = new DropperManipulator(hwManager.arm, hwManager.cage);
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
@@ -107,6 +80,7 @@ public class StartOpMode extends LinearOpMode {
         IManipulator slide = new SlideManipulator(slideMotor, null, null);
         IManipulator intake = new IntakeManipulator(intakeMotor);
 
+        BNO055IMU imu = hwManager.imu;
 
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
@@ -119,14 +93,14 @@ public class StartOpMode extends LinearOpMode {
             manipulatorController.update();
             driver.drive(driveController);
 
-            duckySpinner.manipulate(manipulatorController);
-            slide.manipulate(manipulatorController);
+            spinner.manipulate(manipulatorController);
+            dropper.manipulate(manipulatorController);
             intake.manipulate(manipulatorController);
 
 
-            telemetry.addData("Left Stick x", gamepad.left_stick_x);
-            telemetry.addData("Left Stick y", gamepad.left_stick_y);
-            telemetry.addData("Right Stick x", gamepad.right_stick_x);
+            telemetry.addData("Left Stick x", gamepad1.left_stick_x);
+            telemetry.addData("Left Stick y", gamepad1.left_stick_y);
+            telemetry.addData("Right Stick x", gamepad1.right_stick_x);
 
 
             telemetry.addData("Drive direction", driveController.getDriveDirection());

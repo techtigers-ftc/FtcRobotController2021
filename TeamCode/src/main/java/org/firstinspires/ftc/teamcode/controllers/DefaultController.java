@@ -14,7 +14,7 @@ public class DefaultController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
-    private SlideActions slideAction;
+    private DropperActions slideAction;
 
     /**
      * Sets up the gamepad
@@ -48,32 +48,29 @@ public class DefaultController implements IController {
         // Otherwise, left bumper is -1, right bumper is 1.
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
-        if (gamepad.dpad_right){
-            this.slideAction = SlideActions.DROP;
-        }
-
-        if (gamepad.a){
-            this.slideAction = SlideActions.GOTO_1;
-        }
-
-        if (gamepad.x){
-            this.slideAction = SlideActions.GOTO_2;
-        }
-
-        if (gamepad.y){
-            this.slideAction = SlideActions.GOTO_3;
-        }
-
-        if (gamepad.dpad_up){
-            this.slideAction = SlideActions.MOVE_UP;
-        }
-
-        if (gamepad.dpad_down){
-            this.slideAction = SlideActions.MOVE_DOWN;
-        }
-
         if (gamepad.b){
-            this.slideAction = SlideActions.GOTO_0;
+            this.slideAction = DropperActions.GOTO_0;
+
+        } else if (gamepad.dpad_down){
+            this.slideAction = DropperActions.MOVE_DOWN;
+
+        } else if (gamepad.dpad_up){
+            this.slideAction = DropperActions.MOVE_UP;
+
+        } else if (gamepad.y){
+            this.slideAction = DropperActions.GOTO_3;
+
+        } else if (gamepad.x){
+            this.slideAction = DropperActions.GOTO_2;
+
+        } else if (gamepad.a){
+            this.slideAction = DropperActions.GOTO_1;
+
+        } else if (gamepad.dpad_right){
+            this.slideAction = DropperActions.DROP;
+
+        } else {
+            this.slideAction = DropperActions.NONE;
         }
 
     }
@@ -112,7 +109,7 @@ public class DefaultController implements IController {
         return this.spinPower;
     }
 
-    public SlideActions getSlideAction() {
+    public DropperActions getSlideAction() {
         return this.slideAction;
     }
 }
