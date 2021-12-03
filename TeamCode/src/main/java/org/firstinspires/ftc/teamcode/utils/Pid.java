@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode.utils;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
- * Takes error and returns turnPower based on inputed P I and D values
+ * Takes error and returns turnPower based on inputed P, I, and D values
  */
 
 public class Pid {
@@ -17,7 +17,7 @@ public class Pid {
     private double totalError;
 
     /**
-     * intializes values
+     * Intializes values
      * @param kp proportional value
      * @param ki integral value
      * @param kd derivative value
