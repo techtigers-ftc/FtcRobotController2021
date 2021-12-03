@@ -1,16 +1,10 @@
 package org.firstinspires.ftc.teamcode.drivers;
 
 
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
  * Implementation of driver interface for Mecanum drive
@@ -20,10 +14,6 @@ public class MecanumDriver implements IDriver {
     private DcMotor leftBackDrive;
     private DcMotor rightFrontDrive;
     private DcMotor rightBackDrive;
-    private boolean useImu;
-    private BNO055IMU imu;
-    private float targetAngle;
-    private Pid[] pids;
 
     /**
      * Initializes a mecanum driver object given the 4 motors
@@ -37,26 +27,8 @@ public class MecanumDriver implements IDriver {
         this.leftBackDrive = leftBack;
         this.rightFrontDrive = rightFront;
         this.rightBackDrive = rightBack;
-        this.useImu = false;
-        this.imu = null;
-        this.targetAngle=0;
     }
 
-    public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack, BNO055IMU imu){
-
-        this.leftFrontDrive = leftFront;
-        this.leftBackDrive = leftBack;
-        this.rightFrontDrive = rightFront;
-        this.rightBackDrive = rightBack;
-        this.useImu = true;
-        this.imu = imu;
-        this.targetAngle=0;
-        this.pids = new Pid[]{
-                new Pid(0.1, 0, -1)
-        };
-
-
-    }
     private double[] computeDrive(double driveDirection, double drivePower){
         double sinDirection = Math.sin(driveDirection);
         double cosDirection = Math.cos(driveDirection);
@@ -100,39 +72,13 @@ public class MecanumDriver implements IDriver {
         return turnValues;
     }
 
-    public double findAngle(double drivePower, Orientation imuOrientation){
-
-        if (drivePower == 0){
-            this.targetAngle = imuOrientation.firstAngle;
-        }
-
-        return imuOrientation.firstAngle;
-    }
-
-    public double findError(double drivePower){
-        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-
-        return findAngle(drivePower, imuOrientation) - imuOrientation.firstAngle;
-
-    }
-
     @Override
     public void drive(IController controller) {
         // Doing this to compensate for controller treating forward as 0, but we treat it like 90
-
-
         double adjDirection = controller.getDriveDirection();
 
         double drivePower = controller.getDrivePower();
         double turnPower = controller.getTurnPower();
-
-        if (drivePower == 0) {
-            turnPower = 0;
-
-        } else if(imu != null && this.useImu) {
-            turnPower = pids[0].computeDriveAngle(findError(drivePower));;
-        }
-
 
         double[] motorPowers = this.computeDrive(adjDirection, drivePower);
 
