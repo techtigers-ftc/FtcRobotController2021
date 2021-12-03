@@ -9,6 +9,11 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
+/**
+ * a mode that takes inputs from the IMU and uses a pid to return a turnpower that will help the
+ * robot orient itself towards a tagt angle
+ */
+
 public class ImuTurn extends BaseMode {
 
 
@@ -20,6 +25,15 @@ public class ImuTurn extends BaseMode {
     private boolean isFinished;
     private long timeout;
     private  ElapsedTime runtime;
+
+    /**
+     * initializes all of the values
+     * @param imu imu object
+     * @param pid pid object
+     * @param targetAngle target angle for the robot
+     * @param tolerance tolerence of the target angle
+     * @param timeout precaution if the robot gets stuck
+     */
 
 
     public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance, long timeout){
@@ -42,6 +56,9 @@ public class ImuTurn extends BaseMode {
         this(imu, pid, targetAngle, 2, timeout);
     }
 
+    /**
+     * updates all of the values of the turn
+     */
     @Override
     public void update(){
         Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
