@@ -44,8 +44,10 @@ import org.firstinspires.ftc.teamcode.controllers.modes.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.modes.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.modes.IMode;
 import org.firstinspires.ftc.teamcode.controllers.modes.ImuDriveMode;
+import org.firstinspires.ftc.teamcode.controllers.modes.ImuTurn;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 @TeleOp(name="Auto Opmode", group="Linear Opmode")
@@ -81,7 +83,8 @@ public class AutoOpMode extends LinearOpMode {
         rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         IMode[] instructions = {
-
+                new ImuTurn(imu, new Pid(.1,0,-1), 90),
+                new DeadReckonDrive(.5, 0, 1000)
 
         };
 

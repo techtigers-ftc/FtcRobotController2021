@@ -18,19 +18,28 @@ public class ImuTurn extends BaseMode {
     private double tolerance;
     private double turnPower;
     private boolean isFinished;
+    private long timeout;
+    private  ElapsedTime runtime;
 
 
-    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance){
+    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance, long timeout){
         this.pid = pid;
         this.imu = imu;
         this.targetAngle = targetAngle;
         this.tolerance = tolerance;
         this.turnPower = 0;
         this.isFinished = false;
+        this.timeout = timeout;
+        this.runtime = new ElapsedTime();
+        this.runtime.reset();
     }
 
     public ImuTurn( BNO055IMU imu, Pid pid, double targetAngle){
-        this(imu, pid, targetAngle, 2);
+        this(imu, pid, targetAngle, 999999999);
+    }
+
+    public ImuTurn( BNO055IMU imu, Pid pid, double targetAngle, long timeout){
+        this(imu, pid, targetAngle, 2, timeout);
     }
 
     @Override
@@ -47,6 +56,7 @@ public class ImuTurn extends BaseMode {
     @Override
     public void start() {
         pid.resetPid();
+        this.runtime.reset();
     }
 
     /**
