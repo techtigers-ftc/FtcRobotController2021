@@ -2,6 +2,10 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+/**
+ * Takes error and returns turnPower based on inputed P I and D values
+ */
+
 public class Pid {
     private  ElapsedTime runTime;
     private double kp;
@@ -11,6 +15,13 @@ public class Pid {
     private double lastError;
     private double lastTime;
     private double totalError;
+
+    /**
+     * intializes values
+     * @param kp proportional value
+     * @param ki integral value
+     * @param kd derivative value
+     */
 
     public Pid(double kp, double ki, double kd){
 
@@ -27,6 +38,9 @@ public class Pid {
 
     }
 
+    /**
+     * Reset values to 0 and reset the clock
+     */
     public void  resetPid(){
         this.runTime.reset();
 
@@ -36,6 +50,12 @@ public class Pid {
 
 
     }
+
+    /**
+     * Compute the turn power based on values and error
+     * @param error target - actual
+     * @return turn power
+     */
 
     public double computeDriveAngle(double error){
 
