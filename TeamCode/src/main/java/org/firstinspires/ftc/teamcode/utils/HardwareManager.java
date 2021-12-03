@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
+import com.qualcomm.hardware.bosch.JustLoggingAccelerationIntegrator;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gyroscope;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -14,6 +16,7 @@ public class HardwareManager {
     public final DcMotor intakeMotor;
     public final Servo arm;
     public final Servo cage;
+    public final BNO055IMU imu;
 
     public HardwareManager(HardwareMap hardwareMap){
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");
@@ -39,6 +42,19 @@ public class HardwareManager {
 
         this.arm.setDirection(Servo.Direction.REVERSE);
         this.cage.setDirection(Servo.Direction.REVERSE);
+
+        // Imu set-up
+
+        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
+        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
+        parameters.accelUnit           = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
+        parameters.calibrationDataFile = "BNO055IMUCalibration.json"; // see the calibration sample opmode
+        parameters.loggingEnabled      = true;
+        parameters.loggingTag          = "IMU";
+        parameters.accelerationIntegrationAlgorithm = new JustLoggingAccelerationIntegrator();
+
+        imu = hardwareMap.get(BNO055IMU.class, "imu");
+        imu.initialize(parameters);
     }
 }
 

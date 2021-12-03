@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -74,6 +75,8 @@ public class StartOpMode extends LinearOpMode {
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
+
+        BNO055IMU imu = hwManager.imu;
 
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
