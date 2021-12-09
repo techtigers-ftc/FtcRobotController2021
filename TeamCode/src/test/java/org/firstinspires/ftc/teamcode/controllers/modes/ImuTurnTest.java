@@ -1,245 +1,78 @@
 package org.firstinspires.ftc.teamcode.controllers.modes;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
+import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
+import org.firstinspires.ftc.teamcode.utils.FakeController;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.mockito.AdditionalMatchers;
 import org.mockito.Mock;
+
+import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 public class ImuTurnTest {
 
-    @Test
-    public void testTurnRight() throws InterruptedException {
+
+
+    private static Stream<Arguments> providesParametersForTurn() {
+
+        return Stream.of(
+                Arguments.of("Turn 0 to 90", 90,0),
+                Arguments.of("Dont turn", 90,90),
+                Arguments.of("Turn -90 to 90", 90,-90),
+                Arguments.of("Turn 90 to 0", 0,90),
+                Arguments.of("Turn 0 to -90", -90,0),
+                Arguments.of("Turn 90 to -90", -90,90)
+        );
+    }
+
+    @ParameterizedTest(name = "[{index}] {0}")
+    @MethodSource("providesParametersForTurn")
+    public void testTurn(String title, double target, float current){
+
         BNO055IMU imu = mock(BNO055IMU.class);
         Orientation orientation = mock(Orientation.class);
         when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
 
         orientation.firstAngle = 0;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), 90, 2);
+        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), target, 2);
 
-        float current = 0;
         int tolerance = 1;
 
-        while ( !(current <= 90 + tolerance && current >= 90 - tolerance)) {
+        while ( !(current <= target + tolerance && current >= target - tolerance)) {
             orientation.firstAngle = current;
             turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
+            try {
+                Thread.sleep(10);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
             current = (float) (current + turn.getTurnPower()*70);
 
         }
 
         orientation.firstAngle = current;
         turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
-    @Test
-    public void testTurnLeft() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = 0;
-
-        double angle = -90;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
 
         assertEquals(true, turn.isFinished());
 
     }
 
-    @Test
-    public void testDontTurn() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = 0;
-
-        double angle = 0;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
-    @Test
-    public void testTurn180() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = 0;
-
-        double angle = 180;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
-    @Test
-    public void testTurnNegative180() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = 0;
-
-        double angle = -180;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
-    @Test
-    public void testTurn90toNeg90() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = 90;
-
-        double angle = -90;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
-
-    @Test
-    public void testTurnNeg90to90() throws InterruptedException {
-        BNO055IMU imu = mock(BNO055IMU.class);
-        Orientation orientation = mock(Orientation.class);
-        when(imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES)).thenReturn(orientation);
-
-        orientation.firstAngle = -90;
-
-        double angle = 90;
-        ImuTurn turn = new ImuTurn(imu, new Pid(-0.01,0,-.1), angle, 2);
-
-        float current = 0;
-        int tolerance = 1;
-
-        while ( !(current <= angle + tolerance && current >= angle - tolerance)) {
-            orientation.firstAngle = current;
-            turn.update();
-            Thread.sleep(10);
-            System.out.println(current);
-            System.out.println(turn.getTurnPower());
-
-            current = (float) (current + turn.getTurnPower()*70);
-
-        }
-
-        orientation.firstAngle = current;
-        turn.update();
-        System.out.println(current);
-
-        assertEquals(true, turn.isFinished());
-
-    }
 
     @Test
     public void testTolerance(){
