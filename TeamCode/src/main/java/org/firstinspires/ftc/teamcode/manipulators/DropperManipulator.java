@@ -18,21 +18,15 @@ public class DropperManipulator implements IManipulator {
     Servo cageServo;
     DropperActions currentAction;
     ElapsedTime timer;
-    private final double ARM_RECEIVE = 0.0;
-    private final double ARM_POS_1 = 0.0;
-    private final double ARM_POS_2 = 0.0;
-    private final double ARM_POS_3 = 0.0;
-    private final double CAGE_RECEIVE = 0.0;
-    private final double CAGE_POS_1 = 0.0;
-    private final double CAGE_POS_2 = 0.0;
-    private final double CAGE_POS_3 = 0.0;
-    private final double CAGE_DROP = 0.0;
+    IServoAction servoAction;
+    boolean isWaiting;
+    int curIndex;
 
     /**
      * Sets all class variables to the params
      *
-     * @param armServo   servo object for the armServo
-     * @param cageServo  servo object for the armServo mount
+     * @param armServo  servo object for the armServo
+     * @param cageServo servo object for the armServo mount
      */
 
     public DropperManipulator(Servo armServo, Servo cageServo) {
@@ -42,89 +36,83 @@ public class DropperManipulator implements IManipulator {
         this.currentAction = DropperActions.NONE;
         this.timer = new ElapsedTime();
         this.timer.reset();
+        this.servoAction = null;
+        this.isWaiting = true;
+        this.curIndex = 0;
     }
 
-    private boolean isActionInProgress() {
-        return this.currentAction != DropperActions.NONE;
-    }
-
-    private void startAction(IController controller) {
-        DropperActions action = controller.getSlideAction();
-
-        if (action == DropperActions.RECEIVE || action == DropperActions.GOTO_1
-                || action == DropperActions.GOTO_2 || action == DropperActions.GOTO_3
-                || action == DropperActions.DROP) {
-            this.currentAction = action;
-            this.timer.reset();
-            this.finishAction(controller);
-        }
-
-    }
-
-    private void finishAction(IController controller) {
+    /**
+     * Will create an array of servo actions for the action the robot wants to perform
+     *
+     * @param controller The controller inputs object
+     * @return The array of servo actions
+     */
+    private IServoAction[] createActions(IController controller) {
         switch (this.currentAction) {
             case RECEIVE:
-                this.moveCageFirst(CAGE_RECEIVE, ARM_RECEIVE);
-                break;
+                return new IServoAction[]{
+                        new ParallelServoAction(new ServoAction[]{
+                                new ServoAction(this.armServo, 0, 500),
+                                new ServoAction(this.cageServo, 0, 500)
+                        })
+                };
             case GOTO_1:
-                this.moveCageFirst(CAGE_POS_1 , ARM_POS_1);
-                break;
+                return new IServoAction[]{
+                        new ParallelServoAction(new ServoAction[]{
+                                new ServoAction(this.armServo, 0.25, 500),
+                                new ServoAction(this.cageServo, 0.25, 500)
+                        })
+                };
             case GOTO_2:
-                this.moveCageFirst(CAGE_POS_2 , ARM_POS_2);
-                break;
+                return new IServoAction[]{
+                        new ParallelServoAction(new ServoAction[]{
+                                new ServoAction(this.armServo, 0.5, 500),
+                                new ServoAction(this.cageServo, 0.5, 500)
+                        })
+                };
             case GOTO_3:
-                this.moveCageFirst(CAGE_POS_3 , ARM_POS_3);
-                break;
+                return new IServoAction[]{
+                        new ParallelServoAction(new ServoAction[]{
+                                new ServoAction(this.armServo, 0.75, 500),
+                                new ServoAction(this.cageServo, 0.75, 500)
+                        })
+                };
             case DROP:
-                this.moveCageOnly(CAGE_DROP);
-                break;
+                return new IServoAction[]{
+                        new ServoAction(this.cageServo, 1, 500)
+                };
         }
+        return new IServoAction[0];
     }
 
-    private void moveCageFirst(double cagePos, double armPos) {
-        if (this.timer.milliseconds() <= 500) {
-            this.cageServo.setPosition(cagePos);
-
-        } else if (this.timer.milliseconds() <= 1000) {
-            this.armServo.setPosition(armPos);
-
-        } else {
-            this.currentAction = DropperActions.NONE;
-        }
-    }
-
-    private void moveArmFirst(double cagePos, double armPos) {
-
-        if (this.timer.milliseconds() <= 500) {
-            this.armServo.setPosition(armPos);
-
-        } else if (this.timer.milliseconds() <= 1000) {
-            this.cageServo.setPosition(cagePos);
-
-        } else {
-            this.currentAction = DropperActions.NONE;
-        }
-    }
-
-    private void moveCageOnly(double cagePos) {
-
-        if (this.timer.milliseconds() <= 500) {
-            this.cageServo.setPosition(cagePos);
-
-        } else {
-            this.currentAction = DropperActions.NONE;
+    /**
+     * Will run through all servo actions in an array
+     * @param actions The array of servo actions
+     */
+    public void runActions(IServoAction[] actions){
+        IServoAction action = actions[this.curIndex];
+        if (action.isFinished()){
+            this.curIndex++;
+            if (this.curIndex >= actions.length){
+                this.isWaiting = true;
+            } else {
+                actions[curIndex].update();
+            }
         }
     }
 
     @Override
     public void manipulate(IController controller) {
-        DropperActions slideAction = controller.getSlideAction();
+        DropperActions dropperAction = controller.getSlideAction();
 
-        if (this.isActionInProgress()) {
-            this.finishAction(controller);
-
-        } else {
-            this.startAction(controller);
+        if (this.isWaiting) {
+            if (dropperAction == DropperActions.NONE){
+                return;
+            }
+            this.isWaiting = false;
+            this.currentAction = dropperAction;
+            this.curIndex = 0;
         }
+        this.runActions(this.createActions(controller));
     }
 }
