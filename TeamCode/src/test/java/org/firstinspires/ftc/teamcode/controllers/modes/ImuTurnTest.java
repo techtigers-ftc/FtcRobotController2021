@@ -28,7 +28,6 @@ import static org.mockito.Mockito.when;
 public class ImuTurnTest {
 
 
-
     private static Stream<Arguments> providesParametersForTurn() {
 
         return Stream.of(
