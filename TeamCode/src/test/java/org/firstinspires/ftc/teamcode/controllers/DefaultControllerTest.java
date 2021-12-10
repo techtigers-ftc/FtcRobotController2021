@@ -474,26 +474,26 @@ public class DefaultControllerTest {
                                 1, 0, 1, false, true),
                         new DriverControllerOutputs(1, Math.PI/2,1, 1, 1)
                 ),
-                Arguments.of(
-                        "Go up",
-                        DriverGamepadInputs.createForDpad(true, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
-                ),
-                Arguments.of(
-                        "Go down",
-                        DriverGamepadInputs.createForDpad(false, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
-                ),
+//                Arguments.of(
+//                        "Go up",
+//                        DriverGamepadInputs.createForDpad(true, false, false),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
+//                ),
+//                Arguments.of(
+//                        "Go down",
+//                        DriverGamepadInputs.createForDpad(false, true, false),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
+//                ),
                 Arguments.of(
                         "Drop block",
                         DriverGamepadInputs.createForDpad(false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.DROP)
                 ),
-                Arguments.of(
-                        "Go to 0",
-                        DriverGamepadInputs.createForABXY(false, true, false, false),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
-                ),
+//                Arguments.of(
+//                        "Go to 0",
+//                        DriverGamepadInputs.createForABXY(false, true, false, false),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
+//                ),
                 Arguments.of(
                         "Go to 1",
                         DriverGamepadInputs.createForABXY(true, false, false, false),
@@ -523,27 +523,28 @@ public class DefaultControllerTest {
                         "Level 1 and 3 pressed at same time",
                         DriverGamepadInputs.createForABXY(true, false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
-                ),
-                Arguments.of(
-                        "Level 0 and 3 pressed at same time",
-                        DriverGamepadInputs.createForABXY(false, true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
-                ),
-                Arguments.of(
-                        "All 4 buttons pressed at same time",
-                        DriverGamepadInputs.createForABXY(true, true, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
-                ),
-                Arguments.of(
-                        "Right and down pressed at same time",
-                        DriverGamepadInputs.createForDpad(false, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
-                ),
-                Arguments.of(
-                        "Right and up pressed at same time",
-                        DriverGamepadInputs.createForDpad(true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
                 )
+                //,
+//                Arguments.of(
+//                        "Level 0 and 3 pressed at same time",
+//                        DriverGamepadInputs.createForABXY(false, true, false, true),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
+//                ),
+//                Arguments.of(
+//                        "All 4 buttons pressed at same time",
+//                        DriverGamepadInputs.createForABXY(true, true, true, true),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_0)
+//                ),
+//                Arguments.of(
+//                        "Right and down pressed at same time",
+//                        DriverGamepadInputs.createForDpad(false, true, true),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_DOWN)
+//                ),
+//                Arguments.of(
+//                        "Right and up pressed at same time",
+//                        DriverGamepadInputs.createForDpad(true, false, true),
+//                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.MOVE_UP)
+//                )
         );
     }
 
