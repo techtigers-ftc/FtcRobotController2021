@@ -68,10 +68,9 @@ public class TestOpMode extends LinearOpMode {
         waitForStart();
 
         while (opModeIsActive()) {
-            double motorPower;
             double rt = gamepad1.right_trigger;
             double lt = gamepad1.left_trigger;
-            motorPower = rt - lt;
+            double motorPower = rt - lt;
             testMotor.setPower(motorPower);
 
             telemetry.addData("Right Trigger ", rt);
