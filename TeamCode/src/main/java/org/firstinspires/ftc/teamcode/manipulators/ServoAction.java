@@ -8,44 +8,47 @@ import com.qualcomm.robotcore.util.ElapsedTime;
  */
 public class ServoAction implements IServoAction {
     private Servo servo;
-    private double servoPosLink;
+    private double linkSize;
     private double currentServoPos;
-    private double duration;
+    private int duration;
     private ElapsedTime time;
     private double currentLink;
 
     private final double INTERVAL = 100;
 
-    public ServoAction(Servo servo, double expectedServoPos, double duration){
+    public ServoAction(Servo servo, double expectedServoPos, double duration) {
+
+        if (servo == null) {
+            throw new IllegalArgumentException("Invalid servo (arg #1)");
+        }
+        if (duration < 0) {
+            throw new IllegalArgumentException("Invalid duration (arg #3)");
+        }
+        if (expectedServoPos > 1 || expectedServoPos < 0) {
+            throw new IllegalArgumentException("Invalid position (arg #2)");
+        }
+
         this.servo = servo;
-        this.duration = duration;
+        this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
+
         this.time = new ElapsedTime();
         this.currentLink = 1;
 
-        this.servoPosLink = expectedServoPos / (duration/INTERVAL);
-        this.currentServoPos = this.servoPosLink;
-    }
-
-    public ServoAction(double duration){
-        this(null, 0, duration);
+        this.linkSize = expectedServoPos / (this.duration / INTERVAL);
+        this.currentServoPos = this.linkSize;
     }
 
     @Override
-    public void update(){
-        if (this.time.milliseconds() >= (INTERVAL * this.currentLink)){
+    public void update() {
+        if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
-
-        if (this.servo != null){
-            this.servo.setPosition(this.currentLink*this.servoPosLink);
-        }
+        this.servo.setPosition(this.currentLink * this.linkSize);
     }
 
+
     @Override
-    public boolean isFinished(){
-        if (this.time.milliseconds() >= duration){
-            return true;
-        }
-        return false;
+    public boolean isFinished() {
+        return this.time.milliseconds() >= this.duration;
     }
 }
