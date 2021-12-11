@@ -35,16 +35,20 @@ public class ManipulatorController implements IController {
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
         if (gamepad.b){
-            this.slideAction = DropperActions.GOTO_0;
+            // TODO: review and fix
+            //this.slideAction = DropperActions.GOTO_0;
 
         } else if (gamepad.dpad_down){
-            this.slideAction = DropperActions.MOVE_DOWN;
+            // TODO: review and fix
+            //this.slideAction = DropperActions.MOVE_DOWN;
 
         } else if (gamepad.dpad_up){
-            this.slideAction = DropperActions.MOVE_UP;
+            // TODO: review and fix
+            //this.slideAction = DropperActions.MOVE_UP;
 
         } else if (gamepad.y){
-            this.slideAction = DropperActions.GOTO_3;
+            // TODO: review and fix
+            //this.slideAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){
             this.slideAction = DropperActions.GOTO_2;
