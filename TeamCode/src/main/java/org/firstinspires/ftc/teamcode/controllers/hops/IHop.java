@@ -1,9 +1,9 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 /**
  * Interface for a step passed to the controller
  */
-public interface IMode {
+public interface IHop {
     /**
      * Allows mode to initialize itself
      */

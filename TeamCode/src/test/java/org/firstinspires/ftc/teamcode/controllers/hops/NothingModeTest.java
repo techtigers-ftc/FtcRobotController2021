@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class NothingModeTest {
-    private void verifyZero(NothingMode mode) {
+    private void verifyZero(NothingHop mode) {
         for (int i = 0; i < 5; i++) {
             mode.update();
             assertEquals(0, mode.getDriveDirection());
@@ -24,7 +24,7 @@ public class NothingModeTest {
     @Test
     @DisplayName("Run infinite")
     public void testRunInfinite() {
-        NothingMode mode = new NothingMode();
+        NothingHop mode = new NothingHop();
         mode.start();
 
         verifyZero(mode);
@@ -33,7 +33,7 @@ public class NothingModeTest {
     @Test
     @DisplayName("Run one second")
     public void testRunOneSecond() throws InterruptedException {
-        NothingMode mode = new NothingMode(1000);
+        NothingHop mode = new NothingHop(1000);
         mode.start();
 
         verifyZero(mode);

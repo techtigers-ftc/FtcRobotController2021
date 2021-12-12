@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 public class BaseModeTest {
 
-    private void verifyZero(BaseMode mode) {
+    private void verifyZero(BaseHop mode) {
         for (int i = 0; i < 5; i++) {
             mode.update();
             assertEquals(0, mode.getDriveDirection());
@@ -21,7 +21,7 @@ public class BaseModeTest {
     @Test
     @DisplayName("Test Base")
     public void testBaseClass() {
-        BaseMode mode = new BaseMode();
+        BaseHop mode = new BaseHop();
         mode.start();
         verifyZero(mode);
     }

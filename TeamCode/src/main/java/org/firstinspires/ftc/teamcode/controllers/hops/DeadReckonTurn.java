@@ -1,8 +1,8 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class DeadReckonTurn extends BaseMode {
+public class DeadReckonTurn extends BaseHop {
 
     ElapsedTime runTime = new ElapsedTime();
     private double turnPower;

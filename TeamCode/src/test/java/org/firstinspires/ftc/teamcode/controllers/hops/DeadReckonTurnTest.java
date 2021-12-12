@@ -1,35 +1,37 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class RunIntakeTest {
+public class DeadReckonTurnTest {
 
     @Test
     public void testStopAfterTimeExpires() throws InterruptedException {
-        RunIntake mode = new RunIntake(1,1000);
+        DeadReckonTurn mode = new DeadReckonTurn(1,1000);
         mode.start();
         assertFalse(mode.isFinished());
         Thread.sleep(1200);
         assertTrue(mode.isFinished());
 
-    }
 
+    }
     @Test
-    public void testRunIntake() throws InterruptedException {
-        RunIntake mode = new RunIntake(1,1000);
+    public void testDeadReckonTurnTest() throws InterruptedException {
+        DeadReckonTurn mode = new DeadReckonTurn(1,1000);
         mode.start();
 
-
         for (int i = 0; i < 10; i++) {
-
-            assertEquals(1, mode.getIntakePower());
-            assertFalse(mode.isFinished());
+            assertEquals(mode.getTurnPower(), 1);
+            assertFalse(    mode.isFinished());
             Thread.sleep(100);
+
         }
         assertTrue(mode.isFinished());
+
+
     }
 }
+

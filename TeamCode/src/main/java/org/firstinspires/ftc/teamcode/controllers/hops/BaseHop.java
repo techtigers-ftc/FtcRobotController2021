@@ -1,6 +1,6 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
-public class BaseMode implements IMode {
+public class BaseHop implements IHop {
     /**
      * Allows mode to initialize itself
      */

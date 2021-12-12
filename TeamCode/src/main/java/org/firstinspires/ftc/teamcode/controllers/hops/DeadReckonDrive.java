@@ -1,16 +1,19 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class RunIntake extends BaseMode {
+public class DeadReckonDrive extends BaseHop {
 
     ElapsedTime runTime = new ElapsedTime();
+    private double power;
     private long time;
-    private double intakePower;
+    private double driveDirection;
 
-    public RunIntake(double intakePower , long time){
+    public DeadReckonDrive(double power,double driveDirection , long time){
+        this.power = power;
         this.time = time;
-        this.intakePower = intakePower;
+        this.driveDirection = driveDirection;
+
     }
 
     /**
@@ -45,7 +48,17 @@ public class RunIntake extends BaseMode {
      * @return target direction in raidans
      */
     @Override
-    public double getIntakePower() {
-        return this.intakePower;
+    public double getDriveDirection() {
+        return this.driveDirection;
+    }
+
+    /**
+     * Will get the power at which the robot should drive based on the stick inputs of the gamepad.
+     *
+     * @return target power at which the robot should drive. ranges from -1 to 1
+     */
+    @Override
+    public double getDrivePower() {
+        return this.power;
     }
 }

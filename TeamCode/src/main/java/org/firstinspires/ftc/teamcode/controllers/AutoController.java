@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
-import org.firstinspires.ftc.teamcode.controllers.modes.IMode;
-import org.firstinspires.ftc.teamcode.controllers.modes.NothingMode;
+import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 
 /**
  * A controller that runs a set of modes given to it
@@ -11,15 +11,15 @@ public class AutoController implements IController{
     private double turnPower;
     private double driveDirection;
     private int modeIndex;
-    private IMode[] modes;
-    private IMode currentMode;
+    private IHop[] modes;
+    private IHop currentMode;
 
     /**
      * Initializes AutoController and expects an array of modes. If the array is empty, then the
      * controller does nothing
      * @param modes The arr
      */
-    public AutoController(IMode[] modes) throws IllegalArgumentException{
+    public AutoController(IHop[] modes) throws IllegalArgumentException{
         if (modes == null) {
             throw new IllegalArgumentException("Invalid modes (arg #1)");
         }
@@ -33,7 +33,7 @@ public class AutoController implements IController{
 
     private void gotoNextMode() {
         this.modeIndex++;
-        this.currentMode = this.modes.length == this.modeIndex? new NothingMode() : this.modes[modeIndex];
+        this.currentMode = this.modes.length == this.modeIndex? new NothingHop() : this.modes[modeIndex];
         this.currentMode.start();
     }
 

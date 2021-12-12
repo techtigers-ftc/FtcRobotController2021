@@ -18,7 +18,7 @@ public class AutoControllerTest {
         }
     }
 
-    private void verifyMode(AutoController controller, FakeMode mode) {
+    private void verifyMode(AutoController controller, FakeHop mode) {
         for (int i = 0; i < 5; i++) {
             double driveDirVal = Math.random();
             double drivePowVal = Math.random();
@@ -47,23 +47,23 @@ public class AutoControllerTest {
     @Test
     @DisplayName("Empty modes")
     public void testEmptyModes() {
-        AutoController controller = new AutoController(new FakeMode[]{});
+        AutoController controller = new AutoController(new FakeHop[]{});
         this.verifyZero(controller);
     }
 
     @Test
     @DisplayName("One mode - infinite")
     public void testOneModeInfinite() {
-        FakeMode mode = new FakeMode();
-        AutoController controller = new AutoController(new FakeMode[]{mode});
+        FakeHop mode = new FakeHop();
+        AutoController controller = new AutoController(new FakeHop[]{mode});
         this.verifyMode(controller, mode);
     }
 
     @Test
     @DisplayName("One mode - finite")
     public void testOneModeFinite() {
-        FakeMode mode = new FakeMode();
-        AutoController controller = new AutoController(new FakeMode[]{mode});
+        FakeHop mode = new FakeHop();
+        AutoController controller = new AutoController(new FakeHop[]{mode});
 
         this.verifyMode(controller, mode);
         mode.finished = true;
@@ -74,7 +74,7 @@ public class AutoControllerTest {
         @Test
         @DisplayName("Two modes - finite")
         public void testTwoModesFinite() {
-            FakeMode[] modes = new FakeMode[]{new FakeMode(), new FakeMode()};
+            FakeHop[] modes = new FakeHop[]{new FakeHop(), new FakeHop()};
             AutoController controller = new AutoController(modes);
 
             this.verifyMode(controller, modes[0]);

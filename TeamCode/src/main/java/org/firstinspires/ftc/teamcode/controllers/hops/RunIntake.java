@@ -1,16 +1,16 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class RunSpinner extends BaseMode {
+public class RunIntake extends BaseHop {
 
     ElapsedTime runTime = new ElapsedTime();
     private long time;
-    private double spinPower;
+    private double intakePower;
 
-    public RunSpinner(double spinPower , long time){
+    public RunIntake(double intakePower , long time){
         this.time = time;
-        this.spinPower = spinPower;
+        this.intakePower = intakePower;
     }
 
     /**
@@ -45,7 +45,7 @@ public class RunSpinner extends BaseMode {
      * @return target direction in raidans
      */
     @Override
-    public double getSpinPower() {
-        return this.spinPower;
+    public double getIntakePower() {
+        return this.intakePower;
     }
 }
