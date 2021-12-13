@@ -78,9 +78,11 @@ public class DropperManipulator implements IManipulator {
                         })
                 };
             case DROP:
+                System.out.println("entered the drop");
                 return new IServoAction[]{
                         new ServoAction(this.cageServo, 1, 500)
                 };
+
         }
         return new IServoAction[0];
     }
@@ -90,14 +92,17 @@ public class DropperManipulator implements IManipulator {
      * @param actions The array of servo actions
      */
     public void runActions(IServoAction[] actions){
+
         IServoAction action = actions[this.curIndex];
         if (action.isFinished()){
             this.curIndex++;
             if (this.curIndex >= actions.length){
                 this.isWaiting = true;
-            } else {
-                actions[curIndex].update();
             }
+        }
+        else {
+            System.out.println("entered the else");
+            actions[curIndex].update();
         }
     }
 

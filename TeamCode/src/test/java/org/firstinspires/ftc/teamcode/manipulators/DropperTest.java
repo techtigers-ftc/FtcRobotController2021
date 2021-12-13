@@ -19,23 +19,30 @@ public class DropperTest {
     private static Stream<Arguments> providesParametersForSlide() {
 
         return Stream.of(
-                Arguments.of("Don't move", DropperActions.NONE, 0.0, 0.0)
+                Arguments.of("Go to receive position", DropperActions.RECEIVE, 0.0, 0.0),
+                Arguments.of("Go to 1 position", DropperActions.GOTO_1, 0.05, 0.05),
+                Arguments.of("Go to 2 position", DropperActions.GOTO_2, 0.1, 0.1),
+                Arguments.of("Go to 3 position", DropperActions.GOTO_3, 0.15, 0.15),
+                Arguments.of("Go to drop position", DropperActions.DROP, .2, .2)
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForSlide")
-    public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos){
+    public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos) throws InterruptedException {
         FakeController controller = FakeController.createControllerForSlide(dropperActions);
         Servo arm = mock(Servo.class);
         Servo cage = mock(Servo.class);
 
         IManipulator dropper = new DropperManipulator(arm, cage);
         dropper.manipulate(controller);
+        Thread.sleep(1010);
 
         double delta = 0.001;
-        verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
+        if (dropperActions != DropperActions.DROP){
+            verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
+        }
+
         verify(cage).setPosition(AdditionalMatchers.eq(cagePos, delta));
-//        verify(controller).get(AdditionalMatchers.eq(expectedPower, delta));
     }
 }

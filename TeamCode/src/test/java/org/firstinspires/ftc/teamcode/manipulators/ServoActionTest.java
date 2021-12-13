@@ -61,7 +61,7 @@ public class ServoActionTest {
 
     @ParameterizedTest
     @ValueSource(doubles = {-1.0, 2.0, 1.1, -0.1, 15.0})
-    @DisplayName("Invalod pos test")
+    @DisplayName("Invalid pos test")
     public void testInvalidPos(double position){
         Servo servo = mock(Servo.class);
         Exception exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
