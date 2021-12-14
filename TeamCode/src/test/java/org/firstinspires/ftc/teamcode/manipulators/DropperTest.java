@@ -1,9 +1,12 @@
-package org.firstinspires.ftc.teamcode.manipulators;
+package org.firstinspires.ftc.teamcode.manipulator;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.controllers.FakeController;
+import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
+import org.firstinspires.ftc.teamcode.utils.FakeController;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -16,33 +19,26 @@ import static org.mockito.Mockito.verify;
 
 public class DropperTest {
 
-    private static Stream<Arguments> providesParametersForDropper() {
+    private static Stream<Arguments> providesParametersForSlide() {
 
         return Stream.of(
-                Arguments.of("Go to receive position", DropperActions.RECEIVE, 0.0, 0.0),
-                Arguments.of("Go to 1 position", DropperActions.GOTO_1, 0.05, 0.05),
-                Arguments.of("Go to 2 position", DropperActions.GOTO_2, 0.1, 0.1),
-                Arguments.of("Go to 3 position", DropperActions.GOTO_3, 0.15, 0.15),
-                Arguments.of("Go to drop position", DropperActions.DROP, .2, .2)
+                Arguments.of("Don't move", DropperActions.NONE, 0.0, 0.0)
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("providesParametersForDropper")
-    public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos) throws InterruptedException {
-        FakeController controller = FakeController.createControllerForDropper(dropperActions);
+    @MethodSource("providesParametersForSlide")
+    public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos){
+        FakeController controller = FakeController.createControllerForSlide(dropperActions);
         Servo arm = mock(Servo.class);
         Servo cage = mock(Servo.class);
 
         IManipulator dropper = new DropperManipulator(arm, cage);
         dropper.manipulate(controller);
-        Thread.sleep(1010);
 
         double delta = 0.001;
-        if (dropperActions != DropperActions.DROP){
-            verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
-        }
-
+        verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
         verify(cage).setPosition(AdditionalMatchers.eq(cagePos, delta));
+//        verify(controller).get(AdditionalMatchers.eq(expectedPower, delta));
     }
 }
