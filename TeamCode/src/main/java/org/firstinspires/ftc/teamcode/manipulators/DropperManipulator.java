@@ -78,7 +78,7 @@ public class DropperManipulator implements IManipulator {
                         })
                 };
             case DROP:
-                System.out.println("entered the drop");
+
                 return new IServoAction[]{
                         new ServoAction(this.cageServo, 1, 500)
                 };
@@ -101,7 +101,6 @@ public class DropperManipulator implements IManipulator {
             }
         }
         else {
-            System.out.println("entered the else");
             actions[curIndex].update();
         }
     }

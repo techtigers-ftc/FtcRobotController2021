@@ -40,12 +40,10 @@ public class ServoAction implements IServoAction {
 
     @Override
     public void update() {
-        System.out.println("Servo action update called");
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
         this.servo.setPosition(this.currentLink * this.linkSize);
-        System.out.println("Current Link: " + currentLink + " | " + "Linksize: " + linkSize + " | "+ "Product: " + currentLink*linkSize);
     }
 
 
