@@ -375,7 +375,7 @@ public class DriverControllerTest {
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
         assertEquals(expected.intakePower, controller.getIntakePower(), delta);
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
-        assertEquals(expected.dropperActions, controller.getSlideAction());
+        assertEquals(expected.dropperActions, controller.getDropperAction());
 
     }
 }

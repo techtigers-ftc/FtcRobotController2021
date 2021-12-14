@@ -38,8 +38,5 @@ public class IntakeTest {
 
         double delta = 0.001;
         verify(servo).setPosition(AdditionalMatchers.eq(intakePos, delta));
-
-
-
     }
 }

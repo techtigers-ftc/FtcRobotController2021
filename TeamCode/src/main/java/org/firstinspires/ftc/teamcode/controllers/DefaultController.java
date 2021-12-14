@@ -112,7 +112,7 @@ public class DefaultController implements IController {
         return this.spinPower;
     }
 
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
         return this.slideAction;
     }
 

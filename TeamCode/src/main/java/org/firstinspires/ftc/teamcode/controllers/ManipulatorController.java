@@ -96,7 +96,7 @@ public class ManipulatorController implements IController {
     }
 
     @Override
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
         return this.slideAction;
     }
 

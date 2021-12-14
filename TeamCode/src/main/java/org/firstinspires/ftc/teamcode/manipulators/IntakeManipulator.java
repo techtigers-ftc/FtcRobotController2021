@@ -9,8 +9,8 @@ import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 
 /**
- * Is the manipulator for the Slide
- * Takes inputs from the slide actions enum and sets the power of the motor accordingly
+ * Is the manipulator for the Intake
+ * Takes inputs from the intake actions enum and sets the power of the servo accordingly
  */
 
 public class IntakeManipulator implements IManipulator {

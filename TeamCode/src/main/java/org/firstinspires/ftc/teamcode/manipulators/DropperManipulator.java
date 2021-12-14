@@ -1,10 +1,8 @@
 package org.firstinspires.ftc.teamcode.manipulators;
 
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 
@@ -107,7 +105,7 @@ public class DropperManipulator implements IManipulator {
 
     @Override
     public void manipulate(IController controller) {
-        DropperActions dropperAction = controller.getSlideAction();
+        DropperActions dropperAction = controller.getDropperAction();
 
         if (this.isWaiting) {
             if (dropperAction == DropperActions.NONE){

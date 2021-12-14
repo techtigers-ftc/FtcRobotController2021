@@ -38,7 +38,7 @@ public class FakeController implements IController {
         return controller;
     }
 
-    public static FakeController createControllerForSlide(DropperActions dropperActions){
+    public static FakeController createControllerForDropper(DropperActions dropperActions){
         FakeController controller = new FakeController();
         controller.dropperActions = dropperActions;
         return controller;
@@ -81,7 +81,7 @@ public class FakeController implements IController {
     }
 
     @Override
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
         return this.dropperActions;
     }
 

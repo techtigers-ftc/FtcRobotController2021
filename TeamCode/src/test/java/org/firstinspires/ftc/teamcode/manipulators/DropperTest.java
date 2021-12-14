@@ -30,7 +30,7 @@ public class DropperTest {
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForSlide")
     public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos) throws InterruptedException {
-        FakeController controller = FakeController.createControllerForSlide(dropperActions);
+        FakeController controller = FakeController.createControllerForDropper(dropperActions);
         Servo arm = mock(Servo.class);
         Servo cage = mock(Servo.class);
 
