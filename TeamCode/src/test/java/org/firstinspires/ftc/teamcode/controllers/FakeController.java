@@ -7,6 +7,7 @@ public class FakeController implements IController {
     public double intakePower;
     public double spinPower;
     public DropperActions dropperActions;
+    public IntakeActions intakeActions;
 
     private FakeController(){
         this.driveDirection = 0;
@@ -15,6 +16,7 @@ public class FakeController implements IController {
         this.intakePower = 0;
         this.spinPower = 0;
         this.dropperActions = null;
+        this.intakeActions = null;
     }
 
     public FakeController(double drivePower, double driveDirection, double turnPower){
@@ -39,6 +41,12 @@ public class FakeController implements IController {
     public static FakeController createControllerForSlide(DropperActions dropperActions){
         FakeController controller = new FakeController();
         controller.dropperActions = dropperActions;
+        return controller;
+    }
+
+    public static FakeController createControllerForIntake(IntakeActions intakeActions){
+        FakeController controller = new FakeController();
+        controller.intakeActions = intakeActions;
         return controller;
     }
 
@@ -75,5 +83,10 @@ public class FakeController implements IController {
     @Override
     public DropperActions getSlideAction() {
         return this.dropperActions;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return intakeActions;
     }
 }

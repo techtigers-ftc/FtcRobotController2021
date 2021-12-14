@@ -31,9 +31,6 @@ package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.hardware.Gyroscope;
 
 import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
@@ -41,8 +38,8 @@ import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
+import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
@@ -68,7 +65,7 @@ public class StartOpMode extends LinearOpMode {
 
         IDriver driver = new MecanumDriver(hwManager.leftFront, hwManager.leftBack,
                 hwManager.rightFront, hwManager.rightBack);
-        IManipulator intake = new IntakeManipulator(hwManager.intakeMotor);
+        IManipulator intake = new IntakeManipulator( hwManager.intake, hwManager.intakeMotor);
         IManipulator spinner = new SpinnerManipulator(hwManager.spinnerMotor);
         IManipulator dropper = new DropperManipulator(hwManager.arm, hwManager.cage);
 

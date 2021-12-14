@@ -14,6 +14,7 @@ public class ManipulatorController implements IController {
     private double intakePower;
     private double spinPower;
     private DropperActions slideAction;
+    private IntakeActions intakeActions;
 
     /**
      * Sets up the gamepad
@@ -38,10 +39,10 @@ public class ManipulatorController implements IController {
             this.slideAction = DropperActions.RECEIVE;
 
         } else if (gamepad.dpad_down){
-
+            this.intakeActions = IntakeActions.RECEIVE;
 
         } else if (gamepad.dpad_up){
-
+            this.intakeActions = IntakeActions.TRANSFER;
 
         } else if (gamepad.y){
             this.slideAction = DropperActions.GOTO_3;
@@ -97,5 +98,10 @@ public class ManipulatorController implements IController {
     @Override
     public DropperActions getSlideAction() {
         return this.slideAction;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return this.intakeActions;
     }
 }

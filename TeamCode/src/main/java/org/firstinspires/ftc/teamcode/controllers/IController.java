@@ -39,4 +39,5 @@ public interface IController {
     double getSpinPower();
 
     DropperActions getSlideAction();
+    IntakeActions getIntakeAction();
 }

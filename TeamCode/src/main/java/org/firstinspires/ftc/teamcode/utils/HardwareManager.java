@@ -14,6 +14,7 @@ public class HardwareManager {
     public final DcMotor intakeMotor;
     public final Servo arm;
     public final Servo cage;
+    public final Servo intake;
 
     public HardwareManager(HardwareMap hardwareMap){
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");
@@ -26,6 +27,7 @@ public class HardwareManager {
 
         this.arm = hardwareMap.get(Servo.class, "arm");
         this.cage = hardwareMap.get(Servo.class, "cage");
+        this.intake = hardwareMap.get(Servo.class, "intakeServo");
 
         this.leftFront.setDirection(DcMotor.Direction.REVERSE);
         this.leftBack.setDirection(DcMotor.Direction.REVERSE);

@@ -81,4 +81,9 @@ public class DriverController implements IController {
     public DropperActions getSlideAction() {
         return DropperActions.NONE;
     }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return null;
+    }
 }

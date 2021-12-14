@@ -115,4 +115,9 @@ public class DefaultController implements IController {
     public DropperActions getSlideAction() {
         return this.slideAction;
     }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return null;
+    }
 }

@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.FakeController;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -15,27 +18,28 @@ import static org.mockito.Mockito.verify;
 
 public class IntakeTest {
 
-    private static Stream<Arguments> providesParametersForIntake() {
+    private static Stream<Arguments> providesParametersForSlide() {
 
         return Stream.of(
-                Arguments.of("Intake power 0", 0.0, 0.0),
-                Arguments.of("Intake power 1", 1.0, 1.0),
-                Arguments.of("Intake power .5", 0.5, 0.5),
-                Arguments.of("Intake power -1", -1.0, -1.0),
-                Arguments.of("Intake power -0.5", -0.5, -0.5)
+                Arguments.of("Go to receive position", IntakeActions.RECEIVE, 0.0, 0.0),
+                Arguments.of("Go to transfer", IntakeActions.TRANSFER, 0.05, 0.05)
+
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("providesParametersForIntake")
-    public void testIntake(String title, double intakePower, double expectedPower){
-        FakeController controller = FakeController.createControllerForIntake(intakePower);
-        DcMotor motor = mock(DcMotor.class);
+    @MethodSource("providesParametersForSlide")
+    public void testSlide(String title, IntakeActions intakeActions, double intakePos){
+        FakeController controller = FakeController.createControllerForIntake(intakeActions);
+        Servo servo = mock(Servo.class);
 
-        IManipulator intake = new IntakeManipulator(motor);
+        IManipulator intake = new IntakeManipulator(servo, mock(DcMotor.class));
         intake.manipulate(controller);
 
         double delta = 0.001;
-        verify(motor).setPower(AdditionalMatchers.eq(expectedPower, delta));
+        verify(servo).setPosition(AdditionalMatchers.eq(intakePos, delta));
+
+
+
     }
 }
