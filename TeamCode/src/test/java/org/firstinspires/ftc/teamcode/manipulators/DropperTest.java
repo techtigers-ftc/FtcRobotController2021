@@ -16,7 +16,7 @@ import static org.mockito.Mockito.verify;
 
 public class DropperTest {
 
-    private static Stream<Arguments> providesParametersForSlide() {
+    private static Stream<Arguments> providesParametersForDropper() {
 
         return Stream.of(
                 Arguments.of("Go to receive position", DropperActions.RECEIVE, 0.0, 0.0),
@@ -28,7 +28,7 @@ public class DropperTest {
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("providesParametersForSlide")
+    @MethodSource("providesParametersForDropper")
     public void testSlide(String title, DropperActions dropperActions, double armPos, double cagePos) throws InterruptedException {
         FakeController controller = FakeController.createControllerForDropper(dropperActions);
         Servo arm = mock(Servo.class);

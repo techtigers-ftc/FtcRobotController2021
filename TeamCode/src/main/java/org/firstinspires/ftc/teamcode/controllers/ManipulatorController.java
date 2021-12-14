@@ -13,7 +13,7 @@ public class ManipulatorController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
-    private DropperActions slideAction;
+    private DropperActions dropperAction;
     private IntakeActions intakeActions;
 
     /**
@@ -36,7 +36,7 @@ public class ManipulatorController implements IController {
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
         if (gamepad.b){
-            this.slideAction = DropperActions.RECEIVE;
+            this.dropperAction = DropperActions.RECEIVE;
 
         } else if (gamepad.dpad_down){
             this.intakeActions = IntakeActions.RECEIVE;
@@ -45,18 +45,18 @@ public class ManipulatorController implements IController {
             this.intakeActions = IntakeActions.TRANSFER;
 
         } else if (gamepad.y){
-            this.slideAction = DropperActions.GOTO_3;
+            this.dropperAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){
-            this.slideAction = DropperActions.GOTO_2;
+            this.dropperAction = DropperActions.GOTO_2;
 
         } else if (gamepad.a){
-            this.slideAction = DropperActions.GOTO_1;
+            this.dropperAction = DropperActions.GOTO_1;
 
         } else if (gamepad.dpad_right){
-            this.slideAction = DropperActions.DROP;
+            this.dropperAction = DropperActions.DROP;
         } else {
-            this.slideAction = DropperActions.NONE;
+            this.dropperAction = DropperActions.NONE;
         }
 
     }
@@ -97,7 +97,7 @@ public class ManipulatorController implements IController {
 
     @Override
     public DropperActions getDropperAction() {
-        return this.slideAction;
+        return this.dropperAction;
     }
 
     @Override

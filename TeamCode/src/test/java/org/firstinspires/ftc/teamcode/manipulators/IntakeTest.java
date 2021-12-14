@@ -18,7 +18,7 @@ import static org.mockito.Mockito.verify;
 
 public class IntakeTest {
 
-    private static Stream<Arguments> providesParametersForSlide() {
+    private static Stream<Arguments> providesParametersForDropper() {
 
         return Stream.of(
                 Arguments.of("Go to receive position", IntakeActions.RECEIVE, 0.0, 0.0),
@@ -28,7 +28,7 @@ public class IntakeTest {
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
-    @MethodSource("providesParametersForSlide")
+    @MethodSource("providesParametersForDropper")
     public void testSlide(String title, IntakeActions intakeActions, double intakePos){
         FakeController controller = FakeController.createControllerForIntake(intakeActions);
         Servo servo = mock(Servo.class);
