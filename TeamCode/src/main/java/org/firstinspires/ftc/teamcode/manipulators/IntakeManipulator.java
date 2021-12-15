@@ -87,6 +87,7 @@ public class IntakeManipulator implements IManipulator {
     @Override
     public void manipulate(IController controller) {
         IntakeActions intakeAction = controller.getIntakeAction();
+        intakeMotor.setPower(controller.getIntakePower());
 
         if (this.isWaiting) {
             if (intakeAction == IntakeActions.NONE){
