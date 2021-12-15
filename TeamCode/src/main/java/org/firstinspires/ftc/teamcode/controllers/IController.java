@@ -38,5 +38,16 @@ public interface IController {
      */
     double getSpinPower();
 
-    DropperActions getSlideAction();
+    /**
+     * Returns the dropper actions enum to control the actions of the dropper
+     * @return
+     */
+
+    DropperActions getDropperAction();
+
+    /**
+     * Returns the intake actions enum to control the actions of the intake
+     * @return
+     */
+    IntakeActions getIntakeAction();
 }

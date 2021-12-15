@@ -1,7 +1,7 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
 /**
- * Enumeration for the possible actions of the slide!!
+ * Enumeration for the possible actions of the dropper!!
  */
 
 public enum DropperActions {
