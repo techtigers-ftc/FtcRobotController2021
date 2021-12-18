@@ -44,7 +44,7 @@ public class IntakeManipulator implements IManipulator {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0, 500),
+                                new ServoAction(this.intakeServo, 0.1, 500),
 
                         })
                 };

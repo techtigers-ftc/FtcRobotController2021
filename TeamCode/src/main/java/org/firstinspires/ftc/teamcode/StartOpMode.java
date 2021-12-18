@@ -68,7 +68,7 @@ public class StartOpMode extends LinearOpMode {
                 hwManager.rightFront, hwManager.rightBack);
         IManipulator intake = new IntakeManipulator( hwManager.intake, hwManager.intakeMotor);
         IManipulator spinner = new SpinnerManipulator(hwManager.spinnerMotor);
-        IManipulator dropper = new DropperManipulator(hwManager.arm, hwManager.cage);
+        IManipulator dropper = new DropperManipulator(hwManager.leftArm, hwManager.rightArm, hwManager.cage);
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);

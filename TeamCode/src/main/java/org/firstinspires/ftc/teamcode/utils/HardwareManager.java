@@ -12,7 +12,8 @@ public class HardwareManager {
     public final DcMotor rightBack;
     public final DcMotor spinnerMotor;
     public final DcMotor intakeMotor;
-    public final Servo arm;
+    public final Servo leftArm;
+    public final Servo rightArm;
     public final Servo cage;
     public final Servo intake;
 
@@ -25,7 +26,8 @@ public class HardwareManager {
         this.spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
         this.intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
 
-        this.arm = hardwareMap.get(Servo.class, "arm");
+        this.leftArm = hardwareMap.get(Servo.class, "left_arm");
+        this.rightArm = hardwareMap.get(Servo.class, "right_arm");
         this.cage = hardwareMap.get(Servo.class, "cage");
         this.intake = hardwareMap.get(Servo.class, "intake_servo");
 
@@ -39,8 +41,12 @@ public class HardwareManager {
         this.rightFront.setDirection(DcMotor.Direction.FORWARD);
         this.rightBack.setDirection(DcMotor.Direction.FORWARD);
 
-        this.arm.setDirection(Servo.Direction.REVERSE);
+        this.leftArm.setDirection(Servo.Direction.FORWARD);
+        this.rightArm.setDirection(Servo.Direction.REVERSE);
+
         this.cage.setDirection(Servo.Direction.REVERSE);
+
+        this.intake.setDirection(Servo.Direction.FORWARD);
     }
 }
 
