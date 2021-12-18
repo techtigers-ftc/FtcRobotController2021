@@ -1,12 +1,9 @@
 package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 
 /**
  * Is the manipulator for the Slide
@@ -50,8 +47,8 @@ public class DropperManipulator implements IManipulator {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
-                                this.getArmAction(0, 500),
-                                new ServoAction(this.cageServo, 0, 500)
+                                this.getArmAction(0.01, 2000),
+                                new ServoAction(this.cageServo, 0.01, 2000)
                         })
                 };
             case GOTO_1:
@@ -79,9 +76,9 @@ public class DropperManipulator implements IManipulator {
                 return new IServoAction[]{
                         new ServoAction(this.cageServo, 1, 500)
                 };
-
+            default:
+                return new IServoAction[0];
         }
-        return new IServoAction[0];
     }
 
     private ParallelServoAction getArmAction(double expectedServoPos, long duration){
@@ -110,6 +107,7 @@ public class DropperManipulator implements IManipulator {
 
     @Override
     public void manipulate(IController controller) {
+
         if (this.isWaiting) {
             DropperActions dropperAction = controller.getDropperAction();
             if (dropperAction != DropperActions.NONE) {
