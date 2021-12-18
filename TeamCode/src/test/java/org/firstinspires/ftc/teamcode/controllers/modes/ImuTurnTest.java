@@ -9,7 +9,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
-import org.firstinspires.ftc.teamcode.utils.FakeController;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -21,6 +20,8 @@ import org.mockito.Mock;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -68,7 +69,7 @@ public class ImuTurnTest {
         orientation.firstAngle = current;
         turn.update();
 
-        assertEquals(true, turn.isFinished());
+        assertTrue(turn.isFinished());
 
     }
 
@@ -89,10 +90,10 @@ public class ImuTurnTest {
             orientation.firstAngle = angle;
             turn.update();
             if (angle <= 90 + tolerance && angle >= 90 - tolerance){
-                assertEquals(true, turn.isFinished());
+                assertTrue(turn.isFinished());
             }
             else {
-                assertEquals(false, turn.isFinished());
+                assertFalse(turn.isFinished());
             }
         }
 
