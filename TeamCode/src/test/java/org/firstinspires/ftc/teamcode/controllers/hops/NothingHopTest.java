@@ -8,38 +8,38 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-public class NothingModeTest {
-    private void verifyZero(NothingHop mode) {
+public class NothingHopTest {
+    private void verifyZero(NothingHop hop) {
         for (int i = 0; i < 5; i++) {
-            mode.update();
-            assertEquals(0, mode.getDriveDirection());
-            assertEquals(0, mode.getDrivePower());
-            assertEquals(0, mode.getTurnPower());
-            assertEquals(0, mode.getIntakePower());
-            assertEquals(0, mode.getSpinPower());
-            assertFalse(mode.isFinished());
+            hop.update();
+            assertEquals(0, hop.getDriveDirection());
+            assertEquals(0, hop.getDrivePower());
+            assertEquals(0, hop.getTurnPower());
+            assertEquals(0, hop.getIntakePower());
+            assertEquals(0, hop.getSpinPower());
+            assertFalse(hop.isFinished());
         }
     }
 
     @Test
     @DisplayName("Run infinite")
     public void testRunInfinite() {
-        NothingHop mode = new NothingHop();
-        mode.start();
+        NothingHop hop = new NothingHop();
+        hop.start();
 
-        verifyZero(mode);
+        verifyZero(hop);
     }
 
     @Test
     @DisplayName("Run one second")
     public void testRunOneSecond() throws InterruptedException {
-        NothingHop mode = new NothingHop(1000);
-        mode.start();
+        NothingHop hop = new NothingHop(1000);
+        hop.start();
 
-        verifyZero(mode);
+        verifyZero(hop);
         Thread.sleep(1000);
 
-        mode.update();
-        assertTrue(mode.isFinished());
+        hop.update();
+        assertTrue(hop.isFinished());
     }
 }

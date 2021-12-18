@@ -20,17 +20,17 @@ public class DeadReckonDriveTest {
     }
     @Test
     public void testDeadReckonDrive() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(1,10,1000);
-        mode.start();
+        DeadReckonDrive hop = new DeadReckonDrive(1,10,1000);
+        hop.start();
 
 
         for (int i = 0; i < 10; i++) {
 
-            assertEquals(mode.getDriveDirection(), 10);
-            assertEquals(mode.getDrivePower(), 1);
-            assertFalse(mode.isFinished());
+            assertEquals(hop.getDriveDirection(), 10);
+            assertEquals(hop.getDrivePower(), 1);
+            assertFalse(hop.isFinished());
             Thread.sleep(100);
         }
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
     }
 }
