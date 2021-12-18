@@ -36,14 +36,20 @@ public class ManipulatorController implements IController {
         // Otherwise, left bumper is -1, right bumper is 1.
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
-        if (gamepad.b){
-            this.dropperAction = DropperActions.RECEIVE;
-
-        } else if (gamepad.dpad_down){
+        // Set intake action
+        if (gamepad.dpad_down){
             this.intakeActions = IntakeActions.RECEIVE;
 
-        } else if (gamepad.dpad_up){
+        } else if (gamepad.dpad_up) {
             this.intakeActions = IntakeActions.TRANSFER;
+
+        } else {
+            this.intakeActions = IntakeActions.NONE;
+        }
+
+        // Set dropper action
+        if (gamepad.b) {
+            this.dropperAction = DropperActions.RECEIVE;
 
         } else if (gamepad.y){
             this.dropperAction = DropperActions.GOTO_3;
@@ -56,6 +62,7 @@ public class ManipulatorController implements IController {
 
         } else if (gamepad.dpad_right){
             this.dropperAction = DropperActions.DROP;
+
         } else {
             this.dropperAction = DropperActions.NONE;
         }
