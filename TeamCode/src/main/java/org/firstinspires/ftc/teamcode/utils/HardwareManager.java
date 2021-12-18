@@ -39,28 +39,28 @@ public class HardwareManager {
 
         this.telemetry = telemetry;
 
-        this.getLeftFront().setDirection(DcMotor.Direction.REVERSE);
-        this.getLeftBack().setDirection(DcMotor.Direction.REVERSE);
-        this.getRightFront().setDirection(DcMotor.Direction.FORWARD);
-        this.getRightBack().setDirection(DcMotor.Direction.FORWARD);
+        this.leftFront.setDirection(DcMotor.Direction.REVERSE);
+        this.leftBack.setDirection(DcMotor.Direction.REVERSE);
+        this.rightFront.setDirection(DcMotor.Direction.FORWARD);
+        this.rightBack.setDirection(DcMotor.Direction.FORWARD);
 
-        this.getLeftFront().setDirection(DcMotor.Direction.REVERSE);
-        this.getLeftBack().setDirection(DcMotor.Direction.REVERSE);
-        this.getRightFront().setDirection(DcMotor.Direction.FORWARD);
-        this.getRightBack().setDirection(DcMotor.Direction.FORWARD);
+        this.leftFront.setDirection(DcMotor.Direction.REVERSE);
+        this.leftBack.setDirection(DcMotor.Direction.REVERSE);
+        this.rightFront.setDirection(DcMotor.Direction.FORWARD);
+        this.rightBack.setDirection(DcMotor.Direction.FORWARD);
 
-        this.getLeftArm().setDirection(Servo.Direction.FORWARD);
-        this.getRightArm().setDirection(Servo.Direction.REVERSE);
+        this.leftArm.setDirection(Servo.Direction.FORWARD);
+        this.rightArm.setDirection(Servo.Direction.REVERSE);
 
-        this.getCage().setDirection(Servo.Direction.REVERSE);
+        this.cage.setDirection(Servo.Direction.REVERSE);
 
-        this.getIntake().setDirection(Servo.Direction.FORWARD);
+        this.intake.setDirection(Servo.Direction.FORWARD);
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
-        if (instance == null) {
+//        if (instance == null) {
             instance = new HardwareManager(hardwareMap, telemetry);
-        }
+//        }
     }
 
     public static HardwareManager getInstance(){
