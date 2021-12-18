@@ -21,7 +21,7 @@ public class DropperManipulator implements IManipulator {
     IServoAction servoAction;
     boolean isWaiting;
     int curIndex;
-    Telemetry deleteTelemetry;
+    public Telemetry deleteTelemetry;
 
     /**
      * Sets all class variables to the params
@@ -31,7 +31,7 @@ public class DropperManipulator implements IManipulator {
      * @param cageServo servo object for the armServo mount
      */
 
-    public DropperManipulator(Servo leftArmServo, Servo rightArmServo, Servo cageServo, Telemetry deleteTelemetry) {
+    public DropperManipulator(Servo leftArmServo, Servo rightArmServo, Servo cageServo) {
 
         this.leftArmServo = leftArmServo;
         this.rightArmServo = rightArmServo;
@@ -42,7 +42,6 @@ public class DropperManipulator implements IManipulator {
         this.servoAction = null;
         this.isWaiting = true;
         this.curIndex = 0;
-        this.deleteTelemetry = deleteTelemetry;
     }
 
     /**
