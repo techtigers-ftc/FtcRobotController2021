@@ -23,7 +23,7 @@ public class HardwareManager {
         this.rightBack = hardwareMap.get(DcMotor.class, "right_back");
 
         this.spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
-        this.intakeMotor = hardwareMap.get(DcMotor.class, "intake");
+        this.intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
 
         this.arm = hardwareMap.get(Servo.class, "arm");
         this.cage = hardwareMap.get(Servo.class, "cage");
