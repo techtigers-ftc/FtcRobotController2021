@@ -10,11 +10,11 @@ public class DeadReckonDriveTest {
 
     @Test
     public void testStopAfterTimeExpires() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(0,0,1000);
-        mode.start();
-        assertFalse(mode.isFinished());
+        DeadReckonDrive hop = new DeadReckonDrive(0,0,1000);
+        hop.start();
+        assertFalse(hop.isFinished());
         Thread.sleep(1200);
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
 
 
     }

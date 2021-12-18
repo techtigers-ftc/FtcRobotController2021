@@ -4,47 +4,47 @@ import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 
 /**
- * A controller that runs a set of modes given to it
+ * A controller that runs a set of hop Index given to it
  */
 public class AutoController implements IController{
     private double drivePower;
     private double turnPower;
     private double driveDirection;
-    private int modeIndex;
-    private IHop[] modes;
-    private IHop currentMode;
+    private int hopIndexIndex;
+    private IHop[] hops;
+    private IHop currentHop;
 
     /**
-     * Initializes AutoController and expects an array of modes. If the array is empty, then the
+     * Initializes AutoController and expects an array of hop Index. If the array is empty, then the
      * controller does nothing
-     * @param modes The arr
+     * @param hops The arr
      */
-    public AutoController(IHop[] modes) throws IllegalArgumentException{
-        if (modes == null) {
-            throw new IllegalArgumentException("Invalid modes (arg #1)");
+    public AutoController(IHop[] hops) throws IllegalArgumentException{
+        if (hops == null) {
+            throw new IllegalArgumentException("Invalid hops (arg #1)");
         }
-        this.modes = modes;
+        this.hops = hops;
         this.driveDirection = 0;
         this.drivePower = 0;
         this.turnPower = 0;
-        this.modeIndex = -1;
-        this.gotoNextMode();
+        this.hopIndexIndex = -1;
+        this.gotoNextHop();
     }
 
-    private void gotoNextMode() {
-        this.modeIndex++;
-        this.currentMode = this.modes.length == this.modeIndex? new NothingHop() : this.modes[modeIndex];
-        this.currentMode.start();
+    private void gotoNextHop() {
+        this.hopIndexIndex++;
+        this.currentHop = this.hops.length == this.hopIndexIndex? new NothingHop() : this.hops[AutoController.this.hopIndexIndex];
+        this.currentHop.start();
     }
 
     @Override
     public void update() {
-        this.driveDirection = this.currentMode.getDriveDirection();
-        this.drivePower = this.currentMode.getDrivePower();
-        this.turnPower = this.currentMode.getTurnPower();
+        this.driveDirection = this.currentHop.getDriveDirection();
+        this.drivePower = this.currentHop.getDrivePower();
+        this.turnPower = this.currentHop.getTurnPower();
 
-        if (currentMode.isFinished()) {
-            this.gotoNextMode();
+        if (currentHop.isFinished()) {
+            this.gotoNextHop();
         }
     }
 

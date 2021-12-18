@@ -6,23 +6,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 
-public class BaseModeTest {
+public class BaseHopTest {
 
-    private void verifyZero(BaseHop mode) {
+    private void verifyZero(BaseHop hop) {
         for (int i = 0; i < 5; i++) {
-            mode.update();
-            assertEquals(0, mode.getDriveDirection());
-            assertEquals(0, mode.getDrivePower());
-            assertEquals(0, mode.getTurnPower());
-            assertFalse(mode.isFinished());
+            hop.update();
+            assertEquals(0, hop.getDriveDirection());
+            assertEquals(0, hop.getDrivePower());
+            assertEquals(0, hop.getTurnPower());
+            assertFalse(hop.isFinished());
         }
     }
 
     @Test
     @DisplayName("Test Base")
     public void testBaseClass() {
-        BaseHop mode = new BaseHop();
-        mode.start();
-        verifyZero(mode);
+        BaseHop hop = new BaseHop();
+        hop.start();
+        verifyZero(hop);
     }
 }
