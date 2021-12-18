@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 
 /**
  * Is the manipulator for the Slide
@@ -16,12 +17,9 @@ public class DropperManipulator implements IManipulator {
     Servo leftArmServo;
     Servo rightArmServo;
     Servo cageServo;
-    DropperActions currentAction;
-    ElapsedTime timer;
-    IServoAction servoAction;
+    IServoAction[] servoActions;
     boolean isWaiting;
     int curIndex;
-    public Telemetry deleteTelemetry;
 
     /**
      * Sets all class variables to the params
@@ -36,10 +34,7 @@ public class DropperManipulator implements IManipulator {
         this.leftArmServo = leftArmServo;
         this.rightArmServo = rightArmServo;
         this.cageServo = cageServo;
-        this.currentAction = DropperActions.NONE;
-        this.timer = new ElapsedTime();
-        this.timer.reset();
-        this.servoAction = null;
+        this.servoActions = new IServoAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
     }
@@ -47,11 +42,11 @@ public class DropperManipulator implements IManipulator {
     /**
      * Will create an array of servo actions for the action the robot wants to perform
      *
-     * @param controller The controller inputs object
+     * @param action The action used to generate the list of commands for the servo to run.
      * @return The array of servo actions
      */
-    private IServoAction[] createActions(IController controller) {
-        switch (this.currentAction) {
+    private IServoAction[] createActions(DropperActions action) {
+        switch (action) {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
@@ -97,34 +92,32 @@ public class DropperManipulator implements IManipulator {
     }
     /**
      * Will run through all servo actions in an array
-     * @param actions The array of servo actions
      */
-    public void runActions(IServoAction[] actions){
+    public void runActions(){
+        if (this.curIndex >= this.servoActions.length){
+            this.isWaiting = true;
+            return;
+        }
 
-        IServoAction action = actions[this.curIndex];
+        IServoAction action = this.servoActions[this.curIndex];
         if (action.isFinished()){
             this.curIndex++;
-            if (this.curIndex >= actions.length){
-                this.isWaiting = true;
-            }
         }
         else {
-            actions[curIndex].update();
+            this.servoActions[curIndex].update();
         }
     }
 
     @Override
     public void manipulate(IController controller) {
-        DropperActions dropperAction = controller.getDropperAction();
-
         if (this.isWaiting) {
-            if (dropperAction == DropperActions.NONE){
-                return;
+            DropperActions dropperAction = controller.getDropperAction();
+            if (dropperAction != DropperActions.NONE) {
+                this.isWaiting = false;
+                this.curIndex = 0;
+                this.servoActions = this.createActions(dropperAction);
             }
-            this.isWaiting = false;
-            this.currentAction = dropperAction;
-            this.curIndex = 0;
         }
-        this.runActions(this.createActions(controller));
+        this.runActions();
     }
 }
