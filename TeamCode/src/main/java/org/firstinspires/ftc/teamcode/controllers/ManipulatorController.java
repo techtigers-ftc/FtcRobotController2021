@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.Range;
 
 /**
  * Takes inputs from a gamepad and converts them into a standard format that the driver and manipulators can read
@@ -13,7 +14,8 @@ public class ManipulatorController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
-    private DropperActions slideAction;
+    private DropperActions dropperAction;
+    private IntakeActions intakeActions;
 
     /**
      * Sets up the gamepad
@@ -26,37 +28,36 @@ public class ManipulatorController implements IController {
     /**
      * Does all the math and sets class atributes according to the gamepad
      */
-    public void update() {
+    public void update(){
 
         this.intakePower = -gamepad.left_trigger + gamepad.right_trigger;
 
         // If left and right bumpers are pressed or left and right bumpers are not pressed, return 0.
         // Otherwise, left bumper is -1, right bumper is 1.
-        this.spinPower = (gamepad.left_bumper ? -1 : 0) + (gamepad.right_bumper ? 1 : 0);
+        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
-//        if (gamepad.b){
-//            this.slideAction = DropperActions.GOTO_0;
-//
-//        } else if (gamepad.dpad_down){
-//            this.slideAction = DropperActions.MOVE_DOWN;
-//
-//        } else if (gamepad.dpad_up){
-//            this.slideAction = DropperActions.MOVE_UP;
-//    }
+        if (gamepad.b){
+            this.dropperAction = DropperActions.RECEIVE;
 
-         if (gamepad.y){
-            this.slideAction = DropperActions.GOTO_3;
+        } else if (gamepad.dpad_down){
+            this.intakeActions = IntakeActions.RECEIVE;
+
+        } else if (gamepad.dpad_up){
+            this.intakeActions = IntakeActions.TRANSFER;
+
+        } else if (gamepad.y){
+            this.dropperAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){
-            this.slideAction = DropperActions.GOTO_2;
+            this.dropperAction = DropperActions.GOTO_2;
 
         } else if (gamepad.a){
-            this.slideAction = DropperActions.GOTO_1;
+            this.dropperAction = DropperActions.GOTO_1;
 
         } else if (gamepad.dpad_right){
-            this.slideAction = DropperActions.DROP;
+            this.dropperAction = DropperActions.DROP;
         } else {
-            this.slideAction = DropperActions.NONE;
+            this.dropperAction = DropperActions.NONE;
         }
 
     }
@@ -96,7 +97,12 @@ public class ManipulatorController implements IController {
     }
 
     @Override
-    public DropperActions getSlideAction() {
-        return this.slideAction;
+    public DropperActions getDropperAction() {
+        return this.dropperAction;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return this.intakeActions;
     }
 }

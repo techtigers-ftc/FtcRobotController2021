@@ -1,7 +1,4 @@
-package org.firstinspires.ftc.teamcode.utils;
-
-import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+package org.firstinspires.ftc.teamcode.controllers;
 
 public class FakeController implements IController {
     public double driveDirection;
@@ -10,6 +7,7 @@ public class FakeController implements IController {
     public double intakePower;
     public double spinPower;
     public DropperActions dropperActions;
+    public IntakeActions intakeActions;
 
     private FakeController(){
         this.driveDirection = 0;
@@ -18,6 +16,7 @@ public class FakeController implements IController {
         this.intakePower = 0;
         this.spinPower = 0;
         this.dropperActions = null;
+        this.intakeActions = null;
     }
 
     public FakeController(double drivePower, double driveDirection, double turnPower){
@@ -39,9 +38,15 @@ public class FakeController implements IController {
         return controller;
     }
 
-    public static FakeController createControllerForSlide(DropperActions dropperActions){
+    public static FakeController createControllerForDropper(DropperActions dropperActions){
         FakeController controller = new FakeController();
         controller.dropperActions = dropperActions;
+        return controller;
+    }
+
+    public static FakeController createControllerForIntake(IntakeActions intakeActions){
+        FakeController controller = new FakeController();
+        controller.intakeActions = intakeActions;
         return controller;
     }
 
@@ -76,7 +81,12 @@ public class FakeController implements IController {
     }
 
     @Override
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
         return this.dropperActions;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return intakeActions;
     }
 }

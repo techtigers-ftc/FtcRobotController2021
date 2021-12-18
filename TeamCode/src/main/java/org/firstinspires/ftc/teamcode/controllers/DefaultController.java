@@ -48,17 +48,19 @@ public class DefaultController implements IController {
         // Otherwise, left bumper is -1, right bumper is 1.
         this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
-//        if (gamepad.b){
-//            this.slideAction = DropperActions.GOTO_0;
-//
-//        } else if (gamepad.dpad_down){
-//            this.slideAction = DropperActions.MOVE_DOWN;
-//
-//        } else if (gamepad.dpad_up){
-//            this.slideAction = DropperActions.MOVE_UP;
-//
-//        }
-        if (gamepad.y){
+        if (gamepad.b){
+            // TODO: review and fix
+           // this.slideAction = DropperActions.GOTO_0;
+
+        } else if (gamepad.dpad_down){
+            // TODO: review and fix
+           // this.slideAction = DropperActions.MOVE_DOWN;
+
+        } else if (gamepad.dpad_up){
+            // TODO: review and fix
+            //this.slideAction = DropperActions.MOVE_UP;
+
+        } else if (gamepad.y){
             this.slideAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){
@@ -110,7 +112,12 @@ public class DefaultController implements IController {
         return this.spinPower;
     }
 
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
         return this.slideAction;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
+        return null;
     }
 }

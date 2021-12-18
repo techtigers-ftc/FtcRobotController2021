@@ -474,6 +474,7 @@ public class DefaultControllerTest {
                                 1, 0, 1, false, true),
                         new DriverControllerOutputs(1, Math.PI/2,1, 1, 1)
                 ),
+// TODO: review and fix
 //                Arguments.of(
 //                        "Go up",
 //                        DriverGamepadInputs.createForDpad(true, false, false),
@@ -489,6 +490,7 @@ public class DefaultControllerTest {
                         DriverGamepadInputs.createForDpad(false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.DROP)
                 ),
+// TODO: review and fix
 //                Arguments.of(
 //                        "Go to 0",
 //                        DriverGamepadInputs.createForABXY(false, true, false, false),
@@ -524,7 +526,7 @@ public class DefaultControllerTest {
                         DriverGamepadInputs.createForABXY(true, false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 )
-                //,
+                // TODO: review and fix
 //                Arguments.of(
 //                        "Level 0 and 3 pressed at same time",
 //                        DriverGamepadInputs.createForABXY(false, true, false, true),
@@ -576,7 +578,7 @@ public class DefaultControllerTest {
         assertEquals(expected.turnPower,controller.getTurnPower(), delta);
         assertEquals(expected.intakePower, controller.getIntakePower(), delta);
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
-        assertEquals(expected.dropperActions, controller.getSlideAction());
+        assertEquals(expected.dropperActions, controller.getDropperAction());
 
     }
 }

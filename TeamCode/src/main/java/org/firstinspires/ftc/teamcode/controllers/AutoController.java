@@ -74,7 +74,12 @@ public class AutoController implements IController{
     }
 
     @Override
-    public DropperActions getSlideAction() {
+    public DropperActions getDropperAction() {
+        return null;
+    }
+
+    @Override
+    public IntakeActions getIntakeAction() {
         return null;
     }
 }
