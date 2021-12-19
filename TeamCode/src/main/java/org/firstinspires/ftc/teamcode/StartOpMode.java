@@ -30,7 +30,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.controllers.DriverController;
@@ -62,19 +61,21 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 public class StartOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
-        HardwareManager hwManager = new HardwareManager(this.hardwareMap);
+        HardwareManager.initialize(hardwareMap, telemetry);
+        HardwareManager hwManager = HardwareManager.getInstance();
 
-        IDriver driver = new MecanumDriver(hwManager.leftFront, hwManager.leftBack,
-                hwManager.rightFront, hwManager.rightBack);
-        IManipulator intake = new IntakeManipulator( hwManager.intake, hwManager.intakeMotor);
-        IManipulator spinner = new SpinnerManipulator(hwManager.spinnerMotor);
-        IManipulator dropper = new DropperManipulator(hwManager.arm, hwManager.cage);
+        IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
+                hwManager.getRightFront(), hwManager.getRightBack());
+        IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
+        IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
+        IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
 
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
+
 
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
