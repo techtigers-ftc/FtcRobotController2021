@@ -54,7 +54,7 @@ public class HardwareManager {
 
         this.cage.setDirection(Servo.Direction.REVERSE);
 
-        this.intake.setDirection(Servo.Direction.FORWARD);
+        this.intake.setDirection(Servo.Direction.REVERSE);
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
