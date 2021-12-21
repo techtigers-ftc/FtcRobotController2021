@@ -14,6 +14,10 @@ public interface IServoAction {
      * Returns whether the servo has reached its final position
      * @return if the servo has finished going to its position
      */
-
     boolean isFinished();
+
+    /**
+     * Allows the servo to initialize its values before doing any update calculations
+     */
+    void start();
 }
