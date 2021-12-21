@@ -51,8 +51,32 @@ public class ParallelServoActionTest {
 
 
     @Test
-    @DisplayName("Check parallel servo actions")
-    public void testParallelServoAction() throws InterruptedException {
+    @DisplayName("Check parallel servo actions for start call")
+    public void testParallelServoActionStart() throws InterruptedException {
+        Servo servo1 = mock(Servo.class);
+
+        ServoAction action4 = new ServoAction(servo1, 1, 1000);
+        ServoAction action5 = new ServoAction(servo1, 1, 1000);
+        ServoAction action6 = new ServoAction(servo1, 1, 1000);
+
+        ServoAction action1 = mock(ServoAction.class);
+        ServoAction action2 = mock(ServoAction.class);
+        ServoAction action3 = mock(ServoAction.class);
+
+        ParallelServoAction servoAction = new ParallelServoAction(new IServoAction[]{action1, action2, action3});
+        ParallelServoAction servoAction2 = new ParallelServoAction(new IServoAction[]{action4, action5, action6});
+
+        servoAction.start();
+        servoAction2.start();
+
+        verify(action1).start();
+        verify(action2).start();
+        verify(action3).start();
+    }
+
+    @Test
+    @DisplayName("Check parallel servo actions for update call")
+    public void testParallelServoActionUpdate() throws InterruptedException {
         Servo servo1 = mock(Servo.class);
 
         ServoAction action4 = new ServoAction(servo1, 1, 1000);
@@ -78,7 +102,5 @@ public class ParallelServoActionTest {
         servoAction2.update();
         servoAction.update();
         assertTrue(servoAction2.isFinished());
-
-
     }
 }
