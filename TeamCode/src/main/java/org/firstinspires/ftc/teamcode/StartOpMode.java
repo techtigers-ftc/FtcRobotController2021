@@ -89,15 +89,8 @@ public class StartOpMode extends LinearOpMode {
             dropper.manipulate(manipulatorController);
             intake.manipulate(manipulatorController);
 
-
-            telemetry.addData("Left Stick x", gamepad1.left_stick_x);
-            telemetry.addData("Left Stick y", gamepad1.left_stick_y);
-            telemetry.addData("Right Stick x", gamepad1.right_stick_x);
-
-
-            telemetry.addData("Drive direction", driveController.getDriveDirection());
-            telemetry.addData("Drive Power", driveController.getDrivePower());
-            telemetry.addData("Turn Power", driveController.getTurnPower());
+            telemetry.addData("Left Arm", hwManager.getLeftArm().getPosition());
+            telemetry.addData("Right Arm", hwManager.getRightArm().getPosition());
             telemetry.update();
         }
     }

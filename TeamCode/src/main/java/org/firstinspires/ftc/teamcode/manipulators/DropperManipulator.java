@@ -48,34 +48,34 @@ public class DropperManipulator implements IManipulator {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
-                                this.getArmAction(0.01, 2000),
-//                                new ServoAction(this.cageServo, 0.01, 2000)
+                                this.getArmAction(0.01, 1000),
+                                new ServoAction(this.cageServo, 0.01, 1000)
                         })
                 };
             case GOTO_1:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
-                                this.getArmAction(0.25, 2000),
-//                                new ServoAction(this.cageServo, 0.25, 2000)
+                                this.getArmAction(0.25, 1000),
+                                new ServoAction(this.cageServo, 0.25, 1000)
                         })
                 };
             case GOTO_2:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
-                                this.getArmAction(0.5, 2000),
-//                                new ServoAction(this.cageServo, 0.5, 2000)
+                                this.getArmAction(0.4, 1000),
+                                new ServoAction(this.cageServo, 0.4, 1000)
                         })
                 };
             case GOTO_3:
                 return new IServoAction[]{
                         new ParallelServoAction(new IServoAction[]{
-                                this.getArmAction(0.75, 2000),
-//                                new ServoAction(this.cageServo, 0.75, 2000)
+                                this.getArmAction(0.6, 1000),
+                                new ServoAction(this.cageServo, 0.6, 1000)
                         })
                 };
             case DROP:
                 return new IServoAction[]{
-//                        new ServoAction(this.cageServo, 1, 2000)
+                        new ServoAction(this.cageServo, 0.85, 1000)
                 };
             default:
                 return new IServoAction[0];
