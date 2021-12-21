@@ -3,18 +3,22 @@ package org.firstinspires.ftc.teamcode.manipulators;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
 public class ServoAction implements IServoAction {
     private Servo servo;
     private double linkSize;
-    private double currentServoPos;
+    private double initialServoPos;
     private long duration;
     private ElapsedTime time;
     private double currentLink;
+    private double actualDistance;
+    private double expectedServoPos;
 
-    private final double INTERVAL = 100;
+    private final double INTERVAL = 25;
 
     /**
      * Initializes all values as well as throws exeptions for invalid inputs
@@ -35,32 +39,31 @@ public class ServoAction implements IServoAction {
             throw new IllegalArgumentException("Invalid position (arg #2)");
         }
 
+        this.expectedServoPos = expectedServoPos;
         this.servo = servo;
         this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
 
         this.time = new ElapsedTime();
         this.currentLink = 1;
-
-        this.linkSize = expectedServoPos / (this.duration / INTERVAL);
-        this.currentServoPos = this.linkSize;
     }
 
     @Override
-    /**
-     * Updates the values and position of the servo
-     */
+    public void start(){
+        this.time.reset();
+        this.initialServoPos = this.servo.getPosition();
+        this.actualDistance = this.expectedServoPos - this.initialServoPos;
+        this.linkSize = actualDistance / (this.duration / INTERVAL);
+    }
+
+    @Override
     public void update() {
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
-        this.servo.setPosition(this.currentLink * this.linkSize);
+        this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
     }
 
-
     @Override
-    /**
-     * returns if the servo has reached its final position
-     */
     public boolean isFinished() {
         return this.time.milliseconds() >= this.duration;
     }

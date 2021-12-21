@@ -28,6 +28,7 @@ import java.util.stream.Stream;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 
 public class ServoActionTest {
@@ -77,25 +78,32 @@ public class ServoActionTest {
     private static Stream<Arguments> providesParametersForTest() {
 
         return Stream.of(
-                Arguments.of("Servo 0 to 1", 1,1000),
-                Arguments.of("Servo 0 to .5", .5,1000),
-                Arguments.of("Servo 0 to .5", .5,1100),
-                Arguments.of("Servo 0 to .5", 1,1090),
-                Arguments.of("Servo 0 to .5", .5,1934)
-
+                Arguments.of("Servo 0 to 1", 0, 1, 1000),
+                Arguments.of("Servo 0 to .5", 0, .5,1000),
+                Arguments.of("Servo 0 to .5",0, .5,1100),
+                Arguments.of("Servo 0 to .5",0, 1,1090),
+                Arguments.of("Servo 0 to .5",0, .5,1934),
+                Arguments.of("Servo .5 to 1",.5, 1,1000),
+                Arguments.of("Servo .5 to 0",.5, 0,1000),
+                Arguments.of("Servo .3 to 0",.3, 0,1000),
+                Arguments.of("Servo 1 to 0",1, 0,1000),
+                Arguments.of("Servo .5 to .6",.5, .6,1000)
         );
     }
 
     @ParameterizedTest(name = "[{index}] {0}")
     @MethodSource("providesParametersForTest")
-    public void testServoPositions(String title, double targetPos, double time) throws InterruptedException {
+    public void testServoPositions(String title, double initialPos, double targetPos, double time) throws InterruptedException {
         double interval =100;
 
         int stepCount = (int) (time / interval);
-        double servoStep = (targetPos)/stepCount;
+        double servoStep = (targetPos - initialPos)/stepCount;
 
         Servo servo = mock(Servo.class);
+        when(servo.getPosition()).thenReturn(initialPos);
         ServoAction servoAction = new ServoAction(servo, targetPos, (long) time);
+
+        servoAction.start();
 
         for (int index = 0; index < stepCount; index++) {
             servoAction.update();
@@ -111,12 +119,13 @@ public class ServoActionTest {
         verify(servo, times( (int) stepCount)).setPosition(servoPosCaptor.capture());
         List<Double> positions = servoPosCaptor.getAllValues();
 
-        double currentServoPos = servoStep;
+        double currentServoPos = initialPos;
         double delta = 0.01;
 
         for (double pos: positions) {
-            assertEquals(currentServoPos, pos, delta);
             currentServoPos = currentServoPos + servoStep;
+            assertEquals(currentServoPos, pos, delta);
+
         }
 
 
