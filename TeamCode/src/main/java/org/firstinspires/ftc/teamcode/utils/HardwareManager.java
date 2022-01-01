@@ -44,10 +44,6 @@ public class HardwareManager {
         this.rightFront.setDirection(DcMotor.Direction.FORWARD);
         this.rightBack.setDirection(DcMotor.Direction.FORWARD);
 
-        this.leftFront.setDirection(DcMotor.Direction.REVERSE);
-        this.leftBack.setDirection(DcMotor.Direction.REVERSE);
-        this.rightFront.setDirection(DcMotor.Direction.FORWARD);
-        this.rightBack.setDirection(DcMotor.Direction.FORWARD);
 
         this.leftArm.setDirection(Servo.Direction.FORWARD);
         this.rightArm.setDirection(Servo.Direction.REVERSE);

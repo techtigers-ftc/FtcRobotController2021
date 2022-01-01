@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.controllers.modes;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.controllers.DefaultController;
-
 public class DeadReckonDrive extends BaseMode {
 
     ElapsedTime runTime = new ElapsedTime();
