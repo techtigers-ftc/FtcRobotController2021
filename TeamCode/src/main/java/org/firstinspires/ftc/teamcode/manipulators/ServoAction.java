@@ -3,18 +3,23 @@ package org.firstinspires.ftc.teamcode.manipulators;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
 public class ServoAction implements IServoAction {
     private Servo servo;
     private double linkSize;
-    private double currentServoPos;
-    private int duration;
+    private double initialServoPos;
+    private long duration;
     private ElapsedTime time;
     private double currentLink;
+    private double actualDistance;
+    private double expectedServoPos;
+    private boolean isFinished;
 
-    private final double INTERVAL = 100;
+    private final double INTERVAL = 25;
 
     /**
      * Initializes all values as well as throws exeptions for invalid inputs
@@ -23,7 +28,7 @@ public class ServoAction implements IServoAction {
      * @param duration time for the servo to move over
      */
 
-    public ServoAction(Servo servo, double expectedServoPos, double duration) {
+    public ServoAction(Servo servo, double expectedServoPos, long duration) {
 
         if (servo == null) {
             throw new IllegalArgumentException("Invalid servo (arg #1)");
@@ -35,33 +40,37 @@ public class ServoAction implements IServoAction {
             throw new IllegalArgumentException("Invalid position (arg #2)");
         }
 
+        this.expectedServoPos = expectedServoPos;
         this.servo = servo;
         this.duration = (int) (INTERVAL * (int) (duration / INTERVAL));
 
         this.time = new ElapsedTime();
         this.currentLink = 1;
-
-        this.linkSize = expectedServoPos / (this.duration / INTERVAL);
-        this.currentServoPos = this.linkSize;
+        this.isFinished = false;
     }
 
     @Override
-    /**
-     * Updates the values and position of the servo
-     */
+    public void start(){
+        this.time.reset();
+        this.initialServoPos = this.servo.getPosition();
+        this.actualDistance = this.expectedServoPos - this.initialServoPos;
+        this.linkSize = actualDistance / (this.duration / INTERVAL);
+    }
+
+    @Override
     public void update() {
         if (this.time.milliseconds() >= (INTERVAL * this.currentLink)) {
             this.currentLink++;
         }
-        this.servo.setPosition(this.currentLink * this.linkSize);
+        this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
+        this.isFinished = this.time.milliseconds() >= this.duration;
+        if (this.isFinished) {
+            this.servo.setPosition(expectedServoPos);
+        }
     }
 
-
     @Override
-    /**
-     * returns if the servo has reached its final position
-     */
     public boolean isFinished() {
-        return this.time.milliseconds() >= this.duration;
+        return this.isFinished;
     }
 }

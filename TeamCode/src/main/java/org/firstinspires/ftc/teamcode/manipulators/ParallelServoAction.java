@@ -11,7 +11,6 @@ class ParallelServoAction implements IServoAction {
      * @param actions array of actions
      */
     public ParallelServoAction(IServoAction[] actions) {
-
         if (actions == null){
             throw new IllegalArgumentException("Invalid actions (arg #1)");
         }
@@ -24,13 +23,22 @@ class ParallelServoAction implements IServoAction {
         this.actions = actions;
     }
 
+    @Override
+    public void start(){
+        for (IServoAction action: this.actions) {
+            action.start();
+        }
+    }
+
     /**
      * updates all of the values along with the position of the servo
      */
+    @Override
     public void update(){
-
         for (IServoAction action: this.actions) {
-            action.update();
+            if (!action.isFinished()) {
+                action.update();
+            }
         }
     }
 
@@ -38,6 +46,7 @@ class ParallelServoAction implements IServoAction {
      * returns if the servo has reached its final position
      * @return
      */
+    @Override
     public boolean isFinished() {
         boolean result = true;
         for (IServoAction action: this.actions) {

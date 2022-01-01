@@ -4,9 +4,10 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 /**
  * Is the manipulator for the Intake
@@ -16,26 +17,20 @@ import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 public class IntakeManipulator implements IManipulator {
     Servo intakeServo;
     DcMotor intakeMotor;
-    IntakeActions currentAction;
-    ElapsedTime timer;
-    IServoAction servoAction;
     boolean isWaiting;
     int curIndex;
+    IServoAction[] servoActions;
 
     /**
      * Sets all class variables to the params
-     *
-     *
+     * @param intakeServo Servo that controls the intake basket
+     * @param intakeMotor Motor that spins the intake
      */
-
     public IntakeManipulator(Servo intakeServo, DcMotor intakeMotor) {
 
         this.intakeServo = intakeServo;
         this.intakeMotor = intakeMotor;
-        this.currentAction = IntakeActions.NONE;
-        this.timer = new ElapsedTime();
-        this.timer.reset();
-        this.servoAction = null;
+        this.servoActions = new IServoAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
     }
@@ -43,60 +38,71 @@ public class IntakeManipulator implements IManipulator {
     /**
      * Will create an array of servo actions for the action the robot wants to perform
      *
-     * @param controller The controller inputs object
+     * @param action The action used to generate the list of commands for the servo to run.
      * @return The array of servo actions
      */
-    private IServoAction[] createActions(IController controller) {
-        switch (this.currentAction) {
+    private IServoAction[] createActions(IntakeActions action) {
+        switch (action) {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0, 500),
+                                new ServoAction(this.intakeServo, 0.03, 500),
 
                         })
                 };
             case TRANSFER:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0.25, 500),
+                                new ServoAction(this.intakeServo, 0.3, 500),
 
                         })
                 };
+            default:
+                return new IServoAction[0];
         }
-        return new IServoAction[0];
+    }
+
+
+    private void gotoNextAction(){
+        this.curIndex++;
+        if(this.curIndex < this.servoActions.length){
+            this.servoActions[this.curIndex].start();
+        }
     }
 
     /**
      * Will run through all servo actions in an array
-     * @param actions The array of servo actions
      */
-    public void runActions(IServoAction[] actions){
-
-        IServoAction action = actions[this.curIndex];
-        if (action.isFinished()){
-            this.curIndex++;
-            if (this.curIndex >= actions.length){
-                this.isWaiting = true;
-            }
+    private void runActions(){
+        if(this.curIndex >= this.servoActions.length) {
+            this.isWaiting = true;
+            return;
         }
-        else {
-            actions[curIndex].update();
+
+        IServoAction action = this.servoActions[this.curIndex];
+        if (action.isFinished()){
+            this.gotoNextAction();
+        } else {
+            this.servoActions[this.curIndex].update();
         }
     }
 
     @Override
     public void manipulate(IController controller) {
-        IntakeActions intakeAction = controller.getIntakeAction();
-        intakeMotor.setPower(controller.getIntakePower());
-
+        this.intakeMotor.setPower(controller.getIntakePower());
         if (this.isWaiting) {
-            if (intakeAction == IntakeActions.NONE){
-                return;
+            IntakeActions intakeActions = controller.getIntakeAction();
+            HardwareManager.getInstance().getTelemetry().addData("Intake Action", intakeActions);
+
+            if (intakeActions != IntakeActions.NONE) {
+                this.isWaiting = false;
+                this.curIndex = -1;
+                this.servoActions = this.createActions(intakeActions);
+                this.gotoNextAction();
             }
-            this.isWaiting = false;
-            this.currentAction = intakeAction;
-            this.curIndex = 0;
         }
-        this.runActions(this.createActions(controller));
+
+
+        this.runActions();
     }
 }

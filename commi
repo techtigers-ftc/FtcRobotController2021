@@ -1,0 +1,1161 @@
+{
+  "commit": "a14eb4d81d8c2facfe9530cdaba6a32b506fb91c",
+  "abbreviated_commit": "a14eb4d",
+  "tree": "289ab577ad4c267959fb7e0c50be5d756ba8e379",
+  "abbreviated_tree": "289ab57",
+  "parent": "dc0dea9bdc7c59db0b29ccff55540015154d7bdf",
+  "abbreviated_parent": "dc0dea9",
+  "refs": "HEAD -> servo-value-updating",
+  "encoding": "",
+  "subject": "Allowing multiple initializations of HardwareManager",
+  "sanitized_subject_line": "Allowing-multiple-initializations-of-HardwareManager",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 18:30:53 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 18:30:53 -0500"
+  }
+},
+{
+  "commit": "dc0dea9bdc7c59db0b29ccff55540015154d7bdf",
+  "abbreviated_commit": "dc0dea9",
+  "tree": "fca8b04055fa52adb6f339f5e89e0192d2de086c",
+  "abbreviated_tree": "fca8b04",
+  "parent": "742112321ad2560b598cf4c3a3865697736f79ee",
+  "abbreviated_parent": "7421123",
+  "refs": "",
+  "encoding": "",
+  "subject": "Modified values on dropper",
+  "sanitized_subject_line": "Modified-values-on-dropper",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 18:30:18 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 18:30:18 -0500"
+  }
+},
+{
+  "commit": "742112321ad2560b598cf4c3a3865697736f79ee",
+  "abbreviated_commit": "7421123",
+  "tree": "a9e90c578fa72e450648bcca89e0c7362dcf18e6",
+  "abbreviated_tree": "a9e90c5",
+  "parent": "85c3ce19ec008bae95fb0b941dbfa0245d5e8ea8",
+  "abbreviated_parent": "85c3ce1",
+  "refs": "origin/servo-tests, servo-tests",
+  "encoding": "",
+  "subject": "Updated logic on DropperManipulator to match IntakeManipulator",
+  "sanitized_subject_line": "Updated-logic-on-DropperManipulator-to-match-IntakeManipulator",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 17:28:55 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 17:28:55 -0500"
+  }
+},
+{
+  "commit": "85c3ce19ec008bae95fb0b941dbfa0245d5e8ea8",
+  "abbreviated_commit": "85c3ce1",
+  "tree": "8255d44d4af560c7a34305e96c128530a5871de6",
+  "abbreviated_tree": "8255d44",
+  "parent": "9ce6046c0a19e02fd93596aad58a1e5a91cd0d53",
+  "abbreviated_parent": "9ce6046",
+  "refs": "",
+  "encoding": "",
+  "subject": "Converted HardwareManager to Singleton",
+  "sanitized_subject_line": "Converted-HardwareManager-to-Singleton",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 17:18:15 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 17:18:15 -0500"
+  }
+},
+{
+  "commit": "9ce6046c0a19e02fd93596aad58a1e5a91cd0d53",
+  "abbreviated_commit": "9ce6046",
+  "tree": "e35333c30ee6a42b96542bf6b7923f2a734de66d",
+  "abbreviated_tree": "e35333c",
+  "parent": "223ceea1f3270cbb8a578c69d14aa972b3fd5429",
+  "abbreviated_parent": "223ceea",
+  "refs": "",
+  "encoding": "",
+  "subject": "Working on DropperManipulator, bug with isWaiting",
+  "sanitized_subject_line": "Working-on-DropperManipulator-bug-with-isWaiting",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 16:35:48 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 16:35:48 -0500"
+  }
+},
+{
+  "commit": "223ceea1f3270cbb8a578c69d14aa972b3fd5429",
+  "abbreviated_commit": "223ceea",
+  "tree": "75c3fda0751c61bf734312292f434464344c820c",
+  "abbreviated_tree": "75c3fda",
+  "parent": "6999f2e47ddbb986af9a616f241db24482d3c7ae",
+  "abbreviated_parent": "6999f2e",
+  "refs": "",
+  "encoding": "",
+  "subject": "Fixed bug with intake action not being set to None",
+  "sanitized_subject_line": "Fixed-bug-with-intake-action-not-being-set-to-None",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 15:06:16 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 15:09:35 -0500"
+  }
+},
+{
+  "commit": "6999f2e47ddbb986af9a616f241db24482d3c7ae",
+  "abbreviated_commit": "6999f2e",
+  "tree": "6cd367fa460f1d87cccebf45e08b5913b0a5e736",
+  "abbreviated_tree": "6cd367f",
+  "parent": "bd65b9a7ab40c0fae9c9a52fb16fb47ea6db8cc7",
+  "abbreviated_parent": "bd65b9a",
+  "refs": "",
+  "encoding": "",
+  "subject": "Optimized code logic for IntakeManipulator",
+  "sanitized_subject_line": "Optimized-code-logic-for-IntakeManipulator",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 15:05:40 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 15:05:40 -0500"
+  }
+},
+{
+  "commit": "bd65b9a7ab40c0fae9c9a52fb16fb47ea6db8cc7",
+  "abbreviated_commit": "bd65b9a",
+  "tree": "7e836e300aaebb8b49dd84eda6a85c7ec4c067da",
+  "abbreviated_tree": "7e836e3",
+  "parent": "a0b8ecf890ecb9d0776d6dba910fbc6b2b4a8d1d",
+  "abbreviated_parent": "a0b8ecf",
+  "refs": "",
+  "encoding": "",
+  "subject": "Changed name of intake motor to intake_motor",
+  "sanitized_subject_line": "Changed-name-of-intake-motor-to-intake_motor",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 14:17:19 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 14:17:19 -0500"
+  }
+},
+{
+  "commit": "a0b8ecf890ecb9d0776d6dba910fbc6b2b4a8d1d",
+  "abbreviated_commit": "a0b8ecf",
+  "tree": "8b3acdb3aed38e2333db8dd7205c34ae8d065b8c",
+  "abbreviated_tree": "8b3acdb",
+  "parent": "9014b7de611b613f5fdd87210890520e28f469b5",
+  "abbreviated_parent": "9014b7d",
+  "refs": "",
+  "encoding": "",
+  "subject": "Removed bad import",
+  "sanitized_subject_line": "Removed-bad-import",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 14:16:54 -0500"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Sat, 18 Dec 2021 14:16:54 -0500"
+  }
+},
+{
+  "commit": "9014b7de611b613f5fdd87210890520e28f469b5",
+  "abbreviated_commit": "9014b7d",
+  "tree": "92c9098105bf0e408919843c978a04c6418e1654",
+  "abbreviated_tree": "92c9098",
+  "parent": "7c19aa1c81f5fba018e332dccd07f7d33958a127",
+  "abbreviated_parent": "7c19aa1",
+  "refs": "origin/main, origin/HEAD, main",
+  "encoding": "",
+  "subject": "Intake manipulator (#70)",
+  "sanitized_subject_line": "Intake-manipulator-70",
+  "body": "* Changed name of Slide to Dropper
+
+* Deleted SlideActionsTest
+
+* Ignored .DS_Store files
+
+* Added functions to make dropper work and updated tests
+
+* Moved FakeController back to controllers
+
+* Added HardwareManager and changed StartOpMode to implement
+
+* Created ServoAction
+
+* Created base actions in Dropper Manipulator
+
+* rename package name
+
+* Commented out code to fix build
+
+* Implemented unit tests for servo actions
+
+* Implemented unit tests for DropperManipulator and ParallelServoAction
+
+* All tests done, all TODOs have been reviewed, also removed some print statements
+
+* All tests done, all TODOs have been reviewed, also removed some print statements
+
+* Implemented Intake manipulator and corresponding tests
+
+* Comments and fixed bugs
+
+* Changing slide to dropper
+
+* restored changes lost from merge
+
+* hardware map changed to fit convention
+
+* IController comments updated
+
+* IntakeManipulator fixed
+
+* changed test names
+
+Co-authored-by: Rishi Ponnapalli <rishiponnapalli13@gmail.com>
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Tue, 14 Dec 2021 19:29:36 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Tue, 14 Dec 2021 19:29:36 -0500"
+  }
+},
+{
+  "commit": "7c19aa1c81f5fba018e332dccd07f7d33958a127",
+  "abbreviated_commit": "7c19aa1",
+  "tree": "562f008142b6907514766a464b806a1cad9fe6b7",
+  "abbreviated_tree": "562f008",
+  "parent": "52ff1ff2eccd12f593561345f72b376ec2eb1ac6",
+  "abbreviated_parent": "52ff1ff",
+  "refs": "",
+  "encoding": "",
+  "subject": "Testing op (#66)",
+  "sanitized_subject_line": "Testing-op-66",
+  "body": "* created testing op
+
+* removed redundant initialization",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "windigo216",
+    "email": "59296165+windigo216@users.noreply.github.com",
+    "date": "Sat, 11 Dec 2021 17:58:22 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sat, 11 Dec 2021 17:58:22 -0500"
+  }
+},
+{
+  "commit": "52ff1ff2eccd12f593561345f72b376ec2eb1ac6",
+  "abbreviated_commit": "52ff1ff",
+  "tree": "d5c5388310b6437f17fbaf45bbf5eca0b5064596",
+  "abbreviated_tree": "d5c5388",
+  "parent": "921d6fa9f612854273ac8065cc3e5f001907643a",
+  "abbreviated_parent": "921d6fa",
+  "refs": "",
+  "encoding": "",
+  "subject": "Imu modes (#64)",
+  "sanitized_subject_line": "Imu-modes-64",
+  "body": "* half baked pid
+
+* untested imu turn done
+
+* Imu Turn done
+
+* revert to original mecanum driver
+
+* merge main into this
+
+* completed requested changes
+
+* completed requested changes
+
+* more test cases
+
+* comments
+
+* comments
+
+* Parameterized tests for IMU turn
+
+* Parameterized tests for IMU turn
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Fri, 10 Dec 2021 16:05:16 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 10 Dec 2021 16:05:16 -0500"
+  }
+},
+{
+  "commit": "921d6fa9f612854273ac8065cc3e5f001907643a",
+  "abbreviated_commit": "921d6fa",
+  "tree": "36fc3ed90ca13d681fbca7f19e600e11a0d4128b",
+  "abbreviated_tree": "36fc3ed",
+  "parent": "4328065b82b2fbb0ed3c27daae58cf880e0b4e41",
+  "abbreviated_parent": "4328065",
+  "refs": "",
+  "encoding": "",
+  "subject": "Implement hardware init (#63)",
+  "sanitized_subject_line": "Implement-hardware-init-63",
+  "body": "* Changed name of Slide to Dropper
+
+* Deleted SlideActionsTest
+
+* Ignored .DS_Store files
+
+* Added functions to make dropper work and updated tests
+
+* Added HardwareManager and changed StartOpMode to implement
+
+* Added Imu",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Fri, 3 Dec 2021 17:34:11 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 3 Dec 2021 17:34:11 -0500"
+  }
+},
+{
+  "commit": "4328065b82b2fbb0ed3c27daae58cf880e0b4e41",
+  "abbreviated_commit": "4328065",
+  "tree": "5f8727d4841d012a836c974486f1aeb8ce2ceea6",
+  "abbreviated_tree": "5f8727d",
+  "parent": "8715e2dea1fa775885488f83e26d7b7d182468f4",
+  "abbreviated_parent": "8715e2d",
+  "refs": "",
+  "encoding": "",
+  "subject": "Slide up and down bug (#55)",
+  "sanitized_subject_line": "Slide-up-and-down-bug-55",
+  "body": "* Added a None action to show when the slide has no actions
+
+* Added support for no action on slide",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Wed, 17 Nov 2021 17:20:06 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Wed, 17 Nov 2021 17:20:06 -0500"
+  }
+},
+{
+  "commit": "8715e2dea1fa775885488f83e26d7b7d182468f4",
+  "abbreviated_commit": "8715e2d",
+  "tree": "035d4f43f46c0aa628be5c7d4e5b911f7baa5d2f",
+  "abbreviated_tree": "035d4f4",
+  "parent": "b5f2e2f466ebbdd88a68561ea0e0892a4933fff9",
+  "abbreviated_parent": "b5f2e2f",
+  "refs": "",
+  "encoding": "",
+  "subject": "Created support for 2 gamepads to control the robot (#52)",
+  "sanitized_subject_line": "Created-support-for-2-gamepads-to-control-the-robot-52",
+  "body": "Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sun, 14 Nov 2021 11:44:23 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 14 Nov 2021 11:44:23 -0500"
+  }
+},
+{
+  "commit": "b5f2e2f466ebbdd88a68561ea0e0892a4933fff9",
+  "abbreviated_commit": "b5f2e2f",
+  "tree": "e97450800f0e3685ef6e53726d7f84a48c509b6b",
+  "abbreviated_tree": "e974508",
+  "parent": "47efbe1fd42cd09d1d4378e3685a6f2f06aa298e",
+  "abbreviated_parent": "47efbe1",
+  "refs": "",
+  "encoding": "",
+  "subject": "Slide manipulator (#51)",
+  "sanitized_subject_line": "Slide-manipulator-51",
+  "body": "* slide manipulator half done, working on tests
+
+* Slide Manipulator done, No drop only the move up and move down
+
+* fixed intake spelling, removed nothing in enum
+
+* Comments added to Slide manipulator
+
+* murdered accidental import
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sun, 14 Nov 2021 09:37:15 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 14 Nov 2021 09:37:15 -0500"
+  }
+},
+{
+  "commit": "47efbe1fd42cd09d1d4378e3685a6f2f06aa298e",
+  "abbreviated_commit": "47efbe1",
+  "tree": "0dc4f16ed87bc5fe9f6109ab390fa8cae8b40a53",
+  "abbreviated_tree": "0dc4f16",
+  "parent": "e66783267cfce1c8a0e6e4cf836402ac9267f5fe",
+  "abbreviated_parent": "e667832",
+  "refs": "",
+  "encoding": "",
+  "subject": "Slide (#50)",
+  "sanitized_subject_line": "Slide-50",
+  "body": "* half done slide implementation for the controller
+
+* Controller tests for the slide, also made the tests for the slide enum
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sat, 13 Nov 2021 18:15:08 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sat, 13 Nov 2021 18:15:08 -0500"
+  }
+},
+{
+  "commit": "e66783267cfce1c8a0e6e4cf836402ac9267f5fe",
+  "abbreviated_commit": "e667832",
+  "tree": "46a5e30fec7df023b66a002f273bc0a750c32c7c",
+  "abbreviated_tree": "46a5e30",
+  "parent": "fd95d4ace2c222c62149a8265fa5e33b60e80a36",
+  "abbreviated_parent": "fd95d4a",
+  "refs": "",
+  "encoding": "",
+  "subject": "Intake and spinner modes (#45)",
+  "sanitized_subject_line": "Intake-and-spinner-modes-45",
+  "body": "* Created Intake and Spinner modes
+
+* Fixed bugs in tests",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Fri, 12 Nov 2021 16:49:16 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 12 Nov 2021 16:49:16 -0500"
+  }
+},
+{
+  "commit": "fd95d4ace2c222c62149a8265fa5e33b60e80a36",
+  "abbreviated_commit": "fd95d4a",
+  "tree": "8773ae53455a3f1d28c234e7278e75f33b67aa03",
+  "abbreviated_tree": "8773ae5",
+  "parent": "5fa49063c229476a3f6855f52312a7a542b83064",
+  "abbreviated_parent": "5fa4906",
+  "refs": "",
+  "encoding": "",
+  "subject": "Fixed TurnPower bug (#44)",
+  "sanitized_subject_line": "Fixed-TurnPower-bug-44",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Mon, 8 Nov 2021 10:06:26 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Mon, 8 Nov 2021 10:06:26 -0500"
+  }
+},
+{
+  "commit": "5fa49063c229476a3f6855f52312a7a542b83064",
+  "abbreviated_commit": "5fa4906",
+  "tree": "c2d7cca3f9cb4ba8c0aebbf99e53b865b950588f",
+  "abbreviated_tree": "c2d7cca",
+  "parent": "ffcb371c7937f582cb71bf4b3f4ff22d9bd829f7",
+  "abbreviated_parent": "ffcb371",
+  "refs": "",
+  "encoding": "",
+  "subject": "Ducky spinner (#31)",
+  "sanitized_subject_line": "Ducky-spinner-31",
+  "body": "* Created implementation of IManipulator for the ducky spinner on the robot. StartOpMode also updated to support manipulator
+
+* Created implementation of IManipulator for the ducky spinner on the robot. StartOpMode also updated to support manipulator
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>
+
+Made ducky spinner manipulator",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sun, 7 Nov 2021 10:06:08 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 7 Nov 2021 10:06:08 -0500"
+  }
+},
+{
+  "commit": "ffcb371c7937f582cb71bf4b3f4ff22d9bd829f7",
+  "abbreviated_commit": "ffcb371",
+  "tree": "3f4c2a7690836fac592d1bb026f1ac136b7b98c7",
+  "abbreviated_tree": "3f4c2a7",
+  "parent": "0c52a987f4b3f7c4624ca0de3e7b32a6c539ef46",
+  "abbreviated_parent": "0c52a98",
+  "refs": "",
+  "encoding": "",
+  "subject": "Basic modes (#30)",
+  "sanitized_subject_line": "Basic-modes-30",
+  "body": "* half done modes, dead reckon drive, no tests
+
+* created dead reckon turn and drive + added them to an autoOpmode
+
+* added different drives to instructions
+
+* Fixed tests + deleted + deleted copyrights
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>\
+
+Created Basic Mode",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sun, 7 Nov 2021 09:42:34 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 7 Nov 2021 09:42:34 -0500"
+  }
+},
+{
+  "commit": "0c52a987f4b3f7c4624ca0de3e7b32a6c539ef46",
+  "abbreviated_commit": "0c52a98",
+  "tree": "d2fba4c19bea483e8c08caa4e397dc41cf4fad73",
+  "abbreviated_tree": "d2fba4c",
+  "parent": "29d305bc3c7ca087d69fb3648473899ded5c8503",
+  "abbreviated_parent": "29d305b",
+  "refs": "",
+  "encoding": "",
+  "subject": "Deleted commented lines (#29)",
+  "sanitized_subject_line": "Deleted-commented-lines-29",
+  "body": "* Deleted README
+
+* fresh repo
+
+* Added mockito to gradle files
+
+* Removed new line
+
+* Implemented intakePower and spinPower into IController and IMode
+
+* Fixed spelling mistake
+
+* Implemented intake and spin power into DefaultController
+
+* Got rid of commented lines
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Sun, 7 Nov 2021 09:13:15 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 7 Nov 2021 09:13:15 -0500"
+  }
+},
+{
+  "commit": "29d305bc3c7ca087d69fb3648473899ded5c8503",
+  "abbreviated_commit": "29d305b",
+  "tree": "d2fba4c19bea483e8c08caa4e397dc41cf4fad73",
+  "abbreviated_tree": "d2fba4c",
+  "parent": "6924533c65d92e00092ed1b45bf8d33291cab44c",
+  "abbreviated_parent": "6924533",
+  "refs": "",
+  "encoding": "",
+  "subject": "Issue 13 (#28)",
+  "sanitized_subject_line": "Issue-13-28",
+  "body": "* Deleted README
+
+* fresh repo
+
+* Added mockito to gradle files
+
+* Removed new line
+
+* Implemented intakePower and spinPower into IController and IMode
+
+* Fixed spelling mistake
+
+* Implemented intake and spin power into DefaultController
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Sun, 7 Nov 2021 09:10:17 -0500"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 7 Nov 2021 09:10:17 -0500"
+  }
+},
+{
+  "commit": "6924533c65d92e00092ed1b45bf8d33291cab44c",
+  "abbreviated_commit": "6924533",
+  "tree": "af637214423235be98852f44e3646f63d5692874",
+  "abbreviated_tree": "af63721",
+  "parent": "bd5f642297d463a53e4735b932033092542176b0",
+  "abbreviated_parent": "bd5f642",
+  "refs": "",
+  "encoding": "",
+  "subject": "Closes #10 Intake manipulator  (#22)",
+  "sanitized_subject_line": "Closes-10-Intake-manipulator-22",
+  "body": "* refactor fake controller, move to utils package
+
+* IManipuator interface and IntakeSpinner implementation done!
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>
+
+Made Intake and Manipulator",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sat, 6 Nov 2021 17:36:02 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sat, 6 Nov 2021 17:36:02 -0400"
+  }
+},
+{
+  "commit": "bd5f642297d463a53e4735b932033092542176b0",
+  "abbreviated_commit": "bd5f642",
+  "tree": "e4873f572cf3cda012d5dc4deff33ee26b390239",
+  "abbreviated_tree": "e4873f5",
+  "parent": "111bde4e070c827c38cb3cb0301f0b04dcec60c9",
+  "abbreviated_parent": "111bde4",
+  "refs": "",
+  "encoding": "",
+  "subject": "Fixed inverted driving problem (#21)",
+  "sanitized_subject_line": "Fixed-inverted-driving-problem-21",
+  "body": "* Fixed inverted driving problem
+
+* removed dcmotor simple import
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Sun, 31 Oct 2021 12:01:10 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 31 Oct 2021 12:01:10 -0400"
+  }
+},
+{
+  "commit": "111bde4e070c827c38cb3cb0301f0b04dcec60c9",
+  "abbreviated_commit": "111bde4",
+  "tree": "6f6b70ef368f6a561f927e45c941d924841e47ab",
+  "abbreviated_tree": "6f6b70e",
+  "parent": "482440de2f08027c914435e9c8decdfde73a7d63",
+  "abbreviated_parent": "482440d",
+  "refs": "",
+  "encoding": "",
+  "subject": "Added intake and spin power (#19)",
+  "sanitized_subject_line": "Added-intake-and-spin-power-19",
+  "body": "* Deleted README
+
+* fresh repo
+
+* Added mockito to gradle files
+
+* Removed new line
+
+* Implemented intakePower and spinPower into IController and IMode
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Sun, 31 Oct 2021 11:42:31 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sun, 31 Oct 2021 11:42:31 -0400"
+  }
+},
+{
+  "commit": "482440de2f08027c914435e9c8decdfde73a7d63",
+  "abbreviated_commit": "482440d",
+  "tree": "6d1a370cc1a1ae448c77954d850244d3f43b180e",
+  "abbreviated_tree": "6d1a370",
+  "parent": "0cc5203c307f9b306a6bd5766d301770a73d27e8",
+  "abbreviated_parent": "0cc5203",
+  "refs": "",
+  "encoding": "",
+  "subject": "Auto controller (#9)",
+  "sanitized_subject_line": "Auto-controller-9",
+  "body": "* Implemented AutoController and basic IMode
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Fri, 29 Oct 2021 18:47:43 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 29 Oct 2021 18:47:43 -0400"
+  }
+},
+{
+  "commit": "0cc5203c307f9b306a6bd5766d301770a73d27e8",
+  "abbreviated_commit": "0cc5203",
+  "tree": "26c3b5d78cddc43041df366d31c7c5ce320359ca",
+  "abbreviated_tree": "26c3b5d",
+  "parent": "6d11a875a69d86ee41bace4a1ac3549183ffa7fc",
+  "abbreviated_parent": "6d11a87",
+  "refs": "",
+  "encoding": "",
+  "subject": "Issue 07 (#8)",
+  "sanitized_subject_line": "Issue-07-8",
+  "body": "* Deleted README
+
+* fresh repo
+
+* Added mockito to gradle files
+
+* Removed new line
+
+* Fixed issue 7
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Sat, 23 Oct 2021 17:46:42 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sat, 23 Oct 2021 17:46:42 -0400"
+  }
+},
+{
+  "commit": "6d11a875a69d86ee41bace4a1ac3549183ffa7fc",
+  "abbreviated_commit": "6d11a87",
+  "tree": "3bb7d633372e0145e7ea9af75af8ef56158659db",
+  "abbreviated_tree": "3bb7d63",
+  "parent": "2252c9a5a62ade3c8a00216129ac3245d8522820",
+  "abbreviated_parent": "2252c9a",
+  "refs": "",
+  "encoding": "",
+  "subject": "Fix controller logic from really weird stuff to slightly less weird stuff (#6)",
+  "sanitized_subject_line": "Fix-controller-logic-from-really-weird-stuff-to-slightly-less-weird-stuff-6",
+  "body": "Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Fri, 22 Oct 2021 19:23:53 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 22 Oct 2021 19:23:53 -0400"
+  }
+},
+{
+  "commit": "2252c9a5a62ade3c8a00216129ac3245d8522820",
+  "abbreviated_commit": "2252c9a",
+  "tree": "0c0dc471dc8b3e31f9c08f3198745700dc882cb4",
+  "abbreviated_tree": "0c0dc47",
+  "parent": "aac9eb27a1d14fe284e8ba6f93600705287b51e2",
+  "abbreviated_parent": "aac9eb2",
+  "refs": "",
+  "encoding": "",
+  "subject": "Merge Changes",
+  "sanitized_subject_line": "Merge-Changes",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "rishabh-tole",
+    "email": "68649037+rishabhtole@gmail.com",
+    "date": "Fri, 22 Oct 2021 17:51:45 -0400"
+  },
+  "commiter": {
+    "name": "rishabh-tole",
+    "email": "68649037+rishabhtole@gmail.com",
+    "date": "Fri, 22 Oct 2021 17:51:45 -0400"
+  }
+},
+{
+  "commit": "aac9eb27a1d14fe284e8ba6f93600705287b51e2",
+  "abbreviated_commit": "aac9eb2",
+  "tree": "7c1ea7099d3c925e418b10e17edabd0effc6d38e",
+  "abbreviated_tree": "7c1ea70",
+  "parent": "e083826f2774c5623806b6094c0d5ccccd3a8f5a",
+  "abbreviated_parent": "e083826",
+  "refs": "",
+  "encoding": "",
+  "subject": "Driver (#4)",
+  "sanitized_subject_line": "Driver-4",
+  "body": "Implemented Driver package
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Fri, 22 Oct 2021 17:19:03 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 22 Oct 2021 17:19:03 -0400"
+  }
+},
+{
+  "commit": "e083826f2774c5623806b6094c0d5ccccd3a8f5a",
+  "abbreviated_commit": "e083826",
+  "tree": "56b201b2f81a1a34b038db1620192dd7ddafdd75",
+  "abbreviated_tree": "56b201b",
+  "parent": "a5da867c518235db2f0570717141cee10f058552",
+  "abbreviated_parent": "a5da867",
+  "refs": "",
+  "encoding": "",
+  "subject": "Controller (#3)",
+  "sanitized_subject_line": "Controller-3",
+  "body": "Started Implementation of controller package
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "RishabhT",
+    "email": "68649037+rishabh-tole@users.noreply.github.com",
+    "date": "Fri, 22 Oct 2021 17:01:22 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 22 Oct 2021 17:01:22 -0400"
+  }
+},
+{
+  "commit": "a5da867c518235db2f0570717141cee10f058552",
+  "abbreviated_commit": "a5da867",
+  "tree": "3872a8d9906e028b93499e65e77c6ebd2cccfafc",
+  "abbreviated_tree": "3872a8d",
+  "parent": "34c860fd74e7ecba39ff49ff09d0e04c45850489",
+  "abbreviated_parent": "34c860f",
+  "refs": "",
+  "encoding": "",
+  "subject": "Include Mockito library in project (#2)",
+  "sanitized_subject_line": "Include-Mockito-library-in-project-2",
+  "body": "* Deleted README
+
+* Added mockito to gradle files
+
+Checked by Rishabh
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Sat, 9 Oct 2021 11:09:13 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Sat, 9 Oct 2021 11:09:13 -0400"
+  }
+},
+{
+  "commit": "34c860fd74e7ecba39ff49ff09d0e04c45850489",
+  "abbreviated_commit": "34c860f",
+  "tree": "f7c01b0aeb76170b274427bd4081492479d5dc19",
+  "abbreviated_tree": "f7c01b0",
+  "parent": "0e67dc0a2c38cf40bb8b5059bdee65b3d2d0b978",
+  "abbreviated_parent": "0e67dc0",
+  "refs": "",
+  "encoding": "",
+  "subject": "Mockito Deleted Readme",
+  "sanitized_subject_line": "Mockito-Deleted-Readme",
+  "body": "* Deleted README
+
+* fresh repo
+
+Co-authored-by: rishabh-tole <68649037+rishabhtole@gmail.com>",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "greenbear26",
+    "email": "68875836+greenbear26@users.noreply.github.com",
+    "date": "Fri, 8 Oct 2021 17:28:12 -0400"
+  },
+  "commiter": {
+    "name": "GitHub",
+    "email": "noreply@github.com",
+    "date": "Fri, 8 Oct 2021 17:28:12 -0400"
+  }
+},
+{
+  "commit": "0e67dc0a2c38cf40bb8b5059bdee65b3d2d0b978",
+  "abbreviated_commit": "0e67dc0",
+  "tree": "1d066e65cae15757c93f81896035c68a81e0c379",
+  "abbreviated_tree": "1d066e6",
+  "parent": "58b6669a6c883e0607e77a389d96a960bac1e370",
+  "abbreviated_parent": "58b6669",
+  "refs": "",
+  "encoding": "",
+  "subject": "Includes Andriod Studio file",
+  "sanitized_subject_line": "Includes-Andriod-Studio-file",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Wed, 6 Oct 2021 19:27:31 -0400"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Wed, 6 Oct 2021 19:27:31 -0400"
+  }
+},
+{
+  "commit": "58b6669a6c883e0607e77a389d96a960bac1e370",
+  "abbreviated_commit": "58b6669",
+  "tree": "b448cf00e904d88a2a7aa36d22250cb71dd5f66f",
+  "abbreviated_tree": "b448cf0",
+  "parent": "",
+  "abbreviated_parent": "",
+  "refs": "",
+  "encoding": "",
+  "subject": "Initial Commit",
+  "sanitized_subject_line": "Initial-Commit",
+  "body": "",
+  "commit_notes": "",
+  "verification_flag": "N",
+  "signer": "",
+  "signer_key": "",
+  "author": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Tue, 28 Sep 2021 17:46:10 -0400"
+  },
+  "commiter": {
+    "name": "Rishi Ponnapalli",
+    "email": "rishiponnapalli13@gmail.com",
+    "date": "Tue, 28 Sep 2021 17:46:10 -0400"
+  }
+},
