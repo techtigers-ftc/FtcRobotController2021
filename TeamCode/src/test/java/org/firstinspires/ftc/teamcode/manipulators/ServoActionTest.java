@@ -95,7 +95,7 @@ public class ServoActionTest {
         double servoStep = (targetPos)/stepCount;
 
         Servo servo = mock(Servo.class);
-        ServoAction servoAction = new ServoAction(servo, targetPos, (long) time);
+        ServoAction servoAction = new ServoAction(servo, targetPos, time);
 
         for (int index = 0; index < stepCount; index++) {
             servoAction.update();

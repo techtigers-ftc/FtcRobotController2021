@@ -10,7 +10,7 @@ public class ServoAction implements IServoAction {
     private Servo servo;
     private double linkSize;
     private double currentServoPos;
-    private long duration;
+    private int duration;
     private ElapsedTime time;
     private double currentLink;
 
@@ -23,7 +23,7 @@ public class ServoAction implements IServoAction {
      * @param duration time for the servo to move over
      */
 
-    public ServoAction(Servo servo, double expectedServoPos, long duration) {
+    public ServoAction(Servo servo, double expectedServoPos, double duration) {
 
         if (servo == null) {
             throw new IllegalArgumentException("Invalid servo (arg #1)");

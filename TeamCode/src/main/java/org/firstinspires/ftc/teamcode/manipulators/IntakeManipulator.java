@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 
@@ -15,20 +16,26 @@ import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 public class IntakeManipulator implements IManipulator {
     Servo intakeServo;
     DcMotor intakeMotor;
+    IntakeActions currentAction;
+    ElapsedTime timer;
+    IServoAction servoAction;
     boolean isWaiting;
     int curIndex;
-    IServoAction[] servoActions;
 
     /**
      * Sets all class variables to the params
-     * @param intakeServo Servo that controls the intake basket
-     * @param intakeMotor Motor that spins the intake
+     *
+     *
      */
+
     public IntakeManipulator(Servo intakeServo, DcMotor intakeMotor) {
 
         this.intakeServo = intakeServo;
         this.intakeMotor = intakeMotor;
-        this.servoActions = new IServoAction[0];
+        this.currentAction = IntakeActions.NONE;
+        this.timer = new ElapsedTime();
+        this.timer.reset();
+        this.servoAction = null;
         this.isWaiting = true;
         this.curIndex = 0;
     }
@@ -36,15 +43,15 @@ public class IntakeManipulator implements IManipulator {
     /**
      * Will create an array of servo actions for the action the robot wants to perform
      *
-     * @param action The action used to generate the list of commands for the servo to run.
+     * @param controller The controller inputs object
      * @return The array of servo actions
      */
-    private IServoAction[] createActions(IntakeActions action) {
-        switch (action) {
+    private IServoAction[] createActions(IController controller) {
+        switch (this.currentAction) {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0.1, 500),
+                                new ServoAction(this.intakeServo, 0, 500),
 
                         })
                 };
@@ -55,42 +62,41 @@ public class IntakeManipulator implements IManipulator {
 
                         })
                 };
-            default:
-                return new IServoAction[0];
         }
+        return new IServoAction[0];
     }
 
     /**
      * Will run through all servo actions in an array
+     * @param actions The array of servo actions
      */
-    private void runActions(){
+    public void runActions(IServoAction[] actions){
 
-        if (this.curIndex >= this.servoActions.length){
-            this.isWaiting = true;
-            return;
-        }
-
-        IServoAction action = this.servoActions[this.curIndex];
+        IServoAction action = actions[this.curIndex];
         if (action.isFinished()){
             this.curIndex++;
+            if (this.curIndex >= actions.length){
+                this.isWaiting = true;
+            }
         }
         else {
-            this.servoActions[curIndex].update();
+            actions[curIndex].update();
         }
     }
 
     @Override
     public void manipulate(IController controller) {
-        this.intakeMotor.setPower(controller.getIntakePower());
+        IntakeActions intakeAction = controller.getIntakeAction();
+        intakeMotor.setPower(controller.getIntakePower());
 
         if (this.isWaiting) {
-            IntakeActions intakeAction = controller.getIntakeAction();
-            if (intakeAction != IntakeActions.NONE) {
-                this.isWaiting = false;
-                this.curIndex = 0;
-                this.servoActions = this.createActions(intakeAction);
+            if (intakeAction == IntakeActions.NONE){
+                return;
             }
+            this.isWaiting = false;
+            this.currentAction = intakeAction;
+            this.curIndex = 0;
         }
-        this.runActions();
+        this.runActions(this.createActions(controller));
     }
 }

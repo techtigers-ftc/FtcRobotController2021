@@ -31,18 +31,16 @@ public class DropperTest {
     @MethodSource("providesParametersForDropper")
     public void testDropper(String title, DropperActions dropperActions, double armPos, double cagePos) throws InterruptedException {
         FakeController controller = FakeController.createControllerForDropper(dropperActions);
-        Servo leftArm = mock(Servo.class);
-        Servo rightArm = mock(Servo.class);
+        Servo arm = mock(Servo.class);
         Servo cage = mock(Servo.class);
 
-        IManipulator dropper = new DropperManipulator(leftArm, rightArm, cage);
+        IManipulator dropper = new DropperManipulator(arm, cage);
         dropper.manipulate(controller);
         Thread.sleep(1010);
 
         double delta = 0.001;
         if (dropperActions != DropperActions.DROP){
-            verify(leftArm).setPosition(AdditionalMatchers.eq(armPos, delta));
-            verify(rightArm).setPosition(AdditionalMatchers.eq(armPos, delta));
+            verify(arm).setPosition(AdditionalMatchers.eq(armPos, delta));
         }
 
         verify(cage).setPosition(AdditionalMatchers.eq(cagePos, delta));

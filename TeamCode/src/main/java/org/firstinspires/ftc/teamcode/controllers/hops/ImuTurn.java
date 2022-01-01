@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -14,7 +14,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * robot orient itself towards a target angle.
  */
 
-public class ImuTurn extends BaseMode {
+public class ImuTurn extends BaseHop {
 
 
     private Pid pid;
