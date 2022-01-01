@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.Test;
 

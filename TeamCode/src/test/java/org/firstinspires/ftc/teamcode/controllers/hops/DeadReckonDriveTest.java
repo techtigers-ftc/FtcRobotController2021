@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,27 +10,27 @@ public class DeadReckonDriveTest {
 
     @Test
     public void testStopAfterTimeExpires() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(0,0,1000);
-        mode.start();
-        assertTrue(!mode.isFinished());
+        DeadReckonDrive hop = new DeadReckonDrive(0,0,1000);
+        hop.start();
+        assertFalse(hop.isFinished());
         Thread.sleep(1200);
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
 
 
     }
     @Test
     public void testDeadReckonDrive() throws InterruptedException {
-        DeadReckonDrive mode = new DeadReckonDrive(1,10,1000);
-        mode.start();
+        DeadReckonDrive hop = new DeadReckonDrive(1,10,1000);
+        hop.start();
 
 
         for (int i = 0; i < 10; i++) {
 
-            assertEquals(mode.getDriveDirection(), 10);
-            assertEquals(mode.getDrivePower(), 1);
-            assertTrue(!mode.isFinished());
+            assertEquals(hop.getDriveDirection(), 10);
+            assertEquals(hop.getDrivePower(), 1);
+            assertFalse(hop.isFinished());
             Thread.sleep(100);
         }
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
     }
 }

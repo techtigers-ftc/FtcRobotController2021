@@ -1,16 +1,20 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-public class RunSpinner extends BaseMode {
+public class DeadReckonTurn extends BaseHop {
 
     ElapsedTime runTime = new ElapsedTime();
+    private double turnPower;
     private long time;
-    private double spinPower;
 
-    public RunSpinner(double spinPower , long time){
+
+    public DeadReckonTurn(double turnPower , long time){
+
+        this.turnPower = turnPower;
         this.time = time;
-        this.spinPower = spinPower;
+
+
     }
 
     /**
@@ -31,21 +35,14 @@ public class RunSpinner extends BaseMode {
         return runTime.milliseconds() >= this.time;
     }
 
-    /**
-     * Allows the mode to update internal parameters
-     */
-    @Override
-    public void update() {
-
-    }
 
     /**
-     * Returns the target direction of the robot in radians. this is for strafing only
+     * Returns the target power at which the robot will turn.
      *
-     * @return target direction in raidans
+     * @return target power of turn. Range -1 to 1
      */
     @Override
-    public double getSpinPower() {
-        return this.spinPower;
+    public double getTurnPower() {
+        return this.turnPower;
     }
 }

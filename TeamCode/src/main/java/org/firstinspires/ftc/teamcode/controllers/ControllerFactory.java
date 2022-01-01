@@ -17,6 +17,13 @@ public class ControllerFactory {
      */
     public static IController getController(String controller, Gamepad gamepad) throws Exception {
 
+        if (controller == "DefaultController"){
+            IController controllerObj = new DefaultController(gamepad);
+            return controllerObj;
+        }
+
+        else;
+
         throw new Exception("please pass a valid controller");
     }
 }
