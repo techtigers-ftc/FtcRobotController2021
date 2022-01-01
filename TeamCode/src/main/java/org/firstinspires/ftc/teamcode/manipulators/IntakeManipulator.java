@@ -45,14 +45,14 @@ public class IntakeManipulator implements IManipulator {
             case RECEIVE:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0.03, 2000),
+                                new ServoAction(this.intakeServo, 0.03, 500),
 
                         })
                 };
             case TRANSFER:
                 return new IServoAction[]{
                         new ParallelServoAction(new ServoAction[]{
-                                new ServoAction(this.intakeServo, 0.3, 2000),
+                                new ServoAction(this.intakeServo, 0.3, 500),
 
                         })
                 };
@@ -85,7 +85,7 @@ public class IntakeManipulator implements IManipulator {
             this.servoActions[this.curIndex].update();
         }
     }
-// Rick Chubb baaaaaaaaa
+
     @Override
     public void manipulate(IController controller) {
         this.intakeMotor.setPower(controller.getIntakePower());
