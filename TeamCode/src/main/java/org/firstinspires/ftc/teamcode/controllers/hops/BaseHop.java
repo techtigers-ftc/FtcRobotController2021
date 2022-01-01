@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.controllers.hops;
 
 public class BaseHop implements IHop {
     /**
-     * Allows mode to initialize itself
+     * Allows hop to initialize itself
      */
     @Override
     public void start() {
@@ -10,7 +10,7 @@ public class BaseHop implements IHop {
     }
 
     /**
-     * Tells you if mode has finished executing
+     * Tells you if hop has finished executing
      *
      * @return True if finished, false otherwise
      */
@@ -20,7 +20,7 @@ public class BaseHop implements IHop {
     }
 
     /**
-     * Allows the mode to update internal parameters
+     * Allows the hop to update internal parameters
      */
     @Override
     public void update() {

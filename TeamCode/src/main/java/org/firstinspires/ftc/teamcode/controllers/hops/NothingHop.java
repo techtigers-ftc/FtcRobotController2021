@@ -3,15 +3,15 @@ package org.firstinspires.ftc.teamcode.controllers.hops;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 /**
- * A mode that does nothing for a period of time or forever.
+ * A hop that does nothing for a period of time or forever.
  */
 public class NothingHop extends BaseHop {
     private long waitTime;
     private ElapsedTime runTime;
 
     /**
-     * Initializes a NothingMode that finishes after a given amount of time
-     * @param waitTime The amount of time the mode will run
+     * Initializes a NothingHop that finishes after a given amount of time
+     * @param waitTime The amount of time the hop will run
      */
     public NothingHop(long waitTime) {
         this.waitTime = waitTime;
@@ -19,7 +19,7 @@ public class NothingHop extends BaseHop {
     }
 
     /**
-     * Initializes a NothingMode that will never end
+     * Initializes a NothingHop that will never end
      */
     public NothingHop() {
         this(-1);

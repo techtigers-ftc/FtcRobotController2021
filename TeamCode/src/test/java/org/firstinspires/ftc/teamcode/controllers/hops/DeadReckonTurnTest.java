@@ -25,7 +25,7 @@ public class DeadReckonTurnTest {
 
         for (int i = 0; i < 10; i++) {
             assertEquals(hop.getTurnPower(), 1);
-            assertFalse(    hop.isFinished());
+            assertFalse(hop.isFinished());
             Thread.sleep(100);
 
         }
