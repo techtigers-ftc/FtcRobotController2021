@@ -63,7 +63,8 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 public class StartOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
-        HardwareManager hwManager = new HardwareManager(this.hardwareMap, telemetry);
+        HardwareManager.initialize(hardwareMap, telemetry);
+        HardwareManager hwManager = HardwareManager.getInstance();
 
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
