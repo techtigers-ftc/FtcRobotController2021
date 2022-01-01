@@ -21,7 +21,7 @@ public class HardwareManager {
 
     private static HardwareManager instance;
 
-    private HardwareManager(){}
+    public HardwareManager(){}
 
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry){
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");

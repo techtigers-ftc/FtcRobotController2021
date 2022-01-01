@@ -3,6 +3,8 @@ package org.firstinspires.ftc.teamcode.controllers;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
 /**
  * Takes inputs from a gamepad and converts them into a standard format that the driver and manipulators can read
  */
@@ -44,15 +46,6 @@ public class ManipulatorController implements IController {
 
         } else if (gamepad.dpad_up){
             this.intakeActions = IntakeActions.TRANSFER;
-//            this.dropperAction = DropperActions.RECEIVE;
-
-        } else {
-            this.intakeActions = IntakeActions.NONE;
-        }
-
-        // Set dropper action
-        if (gamepad.b) {
-            this.dropperAction = DropperActions.RECEIVE;
 
         } else if (gamepad.y){
             this.dropperAction = DropperActions.GOTO_3;
@@ -68,7 +61,9 @@ public class ManipulatorController implements IController {
         } else {
             this.dropperAction = DropperActions.NONE;
         }
-
+        HardwareManager.getInstance().getTelemetry().addData("Timer: ", Math.random());
+        HardwareManager.getInstance().getTelemetry().addData("Controller Intake Action", this.intakeActions);
+        HardwareManager.getInstance().getTelemetry().addData("Dpad Down?", this.gamepad.dpad_down);
     }
 
     /**

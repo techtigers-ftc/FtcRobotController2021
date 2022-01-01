@@ -4,8 +4,10 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 /**
  * Is the manipulator for the Intake
@@ -90,6 +92,8 @@ public class IntakeManipulator implements IManipulator {
         this.intakeMotor.setPower(controller.getIntakePower());
         if (this.isWaiting) {
             IntakeActions intakeActions = controller.getIntakeAction();
+            HardwareManager.getInstance().getTelemetry().addData("Intake Action", intakeActions);
+
             if (intakeActions != IntakeActions.NONE) {
                 this.isWaiting = false;
                 this.curIndex = -1;
@@ -97,6 +101,8 @@ public class IntakeManipulator implements IManipulator {
                 this.gotoNextAction();
             }
         }
+
+
         this.runActions();
     }
 }
