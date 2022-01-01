@@ -17,6 +17,7 @@ public class ServoAction implements IServoAction {
     private double currentLink;
     private double actualDistance;
     private double expectedServoPos;
+    private boolean isFinished;
 
     private final double INTERVAL = 25;
 
@@ -45,6 +46,7 @@ public class ServoAction implements IServoAction {
 
         this.time = new ElapsedTime();
         this.currentLink = 1;
+        this.isFinished = false;
     }
 
     @Override
@@ -61,10 +63,14 @@ public class ServoAction implements IServoAction {
             this.currentLink++;
         }
         this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
+        this.isFinished = this.time.milliseconds() >= this.duration;
+        if (this.isFinished) {
+            this.servo.setPosition(expectedServoPos);
+        }
     }
 
     @Override
     public boolean isFinished() {
-        return this.time.milliseconds() >= this.duration;
+        return this.isFinished;
     }
 }
