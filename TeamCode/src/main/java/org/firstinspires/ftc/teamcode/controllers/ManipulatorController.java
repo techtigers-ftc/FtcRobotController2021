@@ -66,10 +66,6 @@ public class ManipulatorController implements IController {
             this.intakeActions = IntakeActions.NONE;
         }
 
-
-        HardwareManager.getInstance().getTelemetry().addData("Timer: ", Math.random());
-        HardwareManager.getInstance().getTelemetry().addData("Controller Intake Action", this.intakeActions);
-        HardwareManager.getInstance().getTelemetry().addData("Dpad Down?", this.gamepad.dpad_down);
     }
 
     /**
