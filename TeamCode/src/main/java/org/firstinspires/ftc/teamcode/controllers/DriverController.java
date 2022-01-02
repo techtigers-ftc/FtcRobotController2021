@@ -14,7 +14,7 @@ public class DriverController implements IController {
     private double turnPower;
     private double intakePower;
     private double spinPower;
-    private DropperActions slideAction;
+    private DropperActions dropperActions;
 
     /**
      * Sets up the gamepad
@@ -30,10 +30,10 @@ public class DriverController implements IController {
     public void update(){
 
 
-        // sets direction to the angle formed in the triangle made by the x and y of the stiks
+        // sets direction to the angle formed in the triangle made by the x and y of the sticks
         //Inverted from y/x to x/y so that the 0 points forward as it would face to the right in y/x
         double y = -1*(gamepad.left_stick_y);
-        double actualDir = -Math.atan2(y,gamepad.left_stick_x);
+        double actualDir = Math.atan2(y,-gamepad.left_stick_x);
         this.driveDirection = (actualDir+ Math.PI*2)%(Math.PI*2);
 
         //power is the hypotenuse of the triangle made by the x and y of the left stick
