@@ -93,6 +93,8 @@ public class StartOpMode extends LinearOpMode {
             telemetry.addData("Left Arm", hwManager.getLeftArm().getPosition());
             telemetry.addData("Right Arm", hwManager.getRightArm().getPosition());
             telemetry.addData("Cage", hwManager.getCage().getPosition());
+
+            telemetry.addData("Right Dpad", gamepad2);
             telemetry.update();
         }
     }

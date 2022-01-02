@@ -90,10 +90,9 @@ public class IntakeManipulator implements IManipulator {
     @Override
     public void manipulate(IController controller) {
         this.intakeMotor.setPower(controller.getIntakePower());
+
         if (this.isWaiting) {
             IntakeActions intakeActions = controller.getIntakeAction();
-            HardwareManager.getInstance().getTelemetry().addData("Intake Action", intakeActions);
-
             if (intakeActions != IntakeActions.NONE) {
                 this.isWaiting = false;
                 this.curIndex = -1;
