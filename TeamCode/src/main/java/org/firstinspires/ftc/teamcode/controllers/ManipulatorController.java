@@ -41,13 +41,6 @@ public class ManipulatorController implements IController {
         if (gamepad.b){
             this.dropperAction = DropperActions.RECEIVE;
 
-        } else if (gamepad.dpad_down){
-            this.intakeActions = IntakeActions.RECEIVE;
-
-        } else if (gamepad.dpad_up){
-            this.intakeActions = IntakeActions.TRANSFER;
-//            this.dropperAction = DropperActions.RECEIVE;
-
         } else if (gamepad.y){
             this.dropperAction = DropperActions.GOTO_3;
 
@@ -62,6 +55,18 @@ public class ManipulatorController implements IController {
         } else {
             this.dropperAction = DropperActions.NONE;
         }
+
+        if (gamepad.dpad_down){
+            this.intakeActions = IntakeActions.RECEIVE;
+
+        } else if (gamepad.dpad_up) {
+            this.intakeActions = IntakeActions.TRANSFER;
+            
+        } else {
+            this.intakeActions = IntakeActions.NONE;
+        }
+
+
         HardwareManager.getInstance().getTelemetry().addData("Timer: ", Math.random());
         HardwareManager.getInstance().getTelemetry().addData("Controller Intake Action", this.intakeActions);
         HardwareManager.getInstance().getTelemetry().addData("Dpad Down?", this.gamepad.dpad_down);
