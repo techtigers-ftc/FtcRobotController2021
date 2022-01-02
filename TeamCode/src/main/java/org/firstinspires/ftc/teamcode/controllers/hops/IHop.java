@@ -1,22 +1,22 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 /**
  * Interface for a step passed to the controller
  */
-public interface IMode {
+public interface IHop {
     /**
-     * Allows mode to initialize itself
+     * Allows hop to initialize itself
      */
     void start();
 
     /**
-     * Tells you if mode has finished executing
+     * Tells you if hop has finished executing
      * @return True if finished, false otherwise
      */
     boolean isFinished();
 
     /**
-     * Allows the mode to update internal parameters
+     * Allows the hop to update internal parameters
      */
     void update();
 

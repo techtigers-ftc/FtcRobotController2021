@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.controllers.modes;
+package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -10,26 +10,26 @@ public class DeadReckonTurnTest {
 
     @Test
     public void testStopAfterTimeExpires() throws InterruptedException {
-        DeadReckonTurn mode = new DeadReckonTurn(1,1000);
-        mode.start();
-        assertTrue(!mode.isFinished());
+        DeadReckonTurn hop = new DeadReckonTurn(1,1000);
+        hop.start();
+        assertFalse(hop.isFinished());
         Thread.sleep(1200);
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
 
 
     }
     @Test
     public void testDeadReckonTurnTest() throws InterruptedException {
-        DeadReckonTurn mode = new DeadReckonTurn(1,1000);
-        mode.start();
+        DeadReckonTurn hop = new DeadReckonTurn(1,1000);
+        hop.start();
 
         for (int i = 0; i < 10; i++) {
-            assertEquals(mode.getTurnPower(), 1);
-            assertTrue(!mode.isFinished());
+            assertEquals(hop.getTurnPower(), 1);
+            assertFalse(hop.isFinished());
             Thread.sleep(100);
 
         }
-        assertTrue(mode.isFinished());
+        assertTrue(hop.isFinished());
 
 
     }

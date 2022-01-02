@@ -1,8 +1,8 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
-import org.firstinspires.ftc.teamcode.controllers.modes.IMode;
+import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 
-public class FakeMode implements IMode {
+public class FakeHop implements IHop {
     public double driveDirection = 0;
     public double drivePower = 0;
     public double turnPower = 0;
