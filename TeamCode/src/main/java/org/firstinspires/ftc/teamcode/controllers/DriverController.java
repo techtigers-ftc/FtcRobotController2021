@@ -33,7 +33,7 @@ public class DriverController implements IController {
         // sets direction to the angle formed in the triangle made by the x and y of the stiks
         //Inverted from y/x to x/y so that the 0 points forward as it would face to the right in y/x
         double y = -1*(gamepad.left_stick_y);
-        double actualDir = Math.atan2(y,gamepad.left_stick_x);
+        double actualDir = -Math.atan2(y,gamepad.left_stick_x);
         this.driveDirection = (actualDir+ Math.PI*2)%(Math.PI*2);
 
         //power is the hypotenuse of the triangle made by the x and y of the left stick
@@ -78,12 +78,13 @@ public class DriverController implements IController {
         return 0;
     }
 
+    @Override
     public DropperActions getDropperAction() {
         return DropperActions.NONE;
     }
 
     @Override
     public IntakeActions getIntakeAction() {
-        return null;
+        return IntakeActions.NONE;
     }
 }
