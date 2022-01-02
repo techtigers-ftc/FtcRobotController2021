@@ -68,12 +68,17 @@ public class StartOpMode extends LinearOpMode {
 
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        IManipulator intake = new IntakeManipulator( hwManager.getIntake(), hwManager.getIntakeMotor());
+        IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
+
+        hwManager.getIntake().setPosition(0.03);
+        hwManager.getLeftArm().setPosition(0.03);
+        hwManager.getRightArm().setPosition(0.03);
+        hwManager.getCage().setPosition(0.09);
 
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
