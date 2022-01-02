@@ -76,8 +76,12 @@ public class DropperManipulator implements IManipulator {
                         })
                 };
             case DROP:
+                double expectedPos = this.cageServo.getPosition() + 0.4;
+                if (expectedPos> 1 || expectedPos < 0){
+                    expectedPos =1;
+                }
                 return new IServoAction[]{
-                        new ServoAction(this.cageServo, this.cageServo.getPosition() + 0.4, 500)
+                        new ServoAction(this.cageServo, expectedPos, 500)
                 };
             default:
                 return new IServoAction[0];
