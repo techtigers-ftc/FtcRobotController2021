@@ -240,17 +240,17 @@ public class DriverControllerTest {
                 Arguments.of(
                         "No inputs",
                         DriverGamepadInputs.createNoInputs(),
-                        new DriverControllerOutputs(0, 0, 0)
+                        new DriverControllerOutputs(0, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Strafe Left",
                         DriverGamepadInputs.createForLeftStick(-1, 0),
-                        new DriverControllerOutputs(1, Math.PI, 0)
+                        new DriverControllerOutputs(1, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right",
                         DriverGamepadInputs.createForLeftStick(1, 0),
-                        new DriverControllerOutputs(1, 0, 0)
+                        new DriverControllerOutputs(1, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse",
@@ -265,34 +265,34 @@ public class DriverControllerTest {
                 Arguments.of(
                         "Strafe Right Diagonal",
                         DriverGamepadInputs.createForLeftStick(1, -1),
-                        new DriverControllerOutputs(1, Math.PI/4, 0)
+                        new DriverControllerOutputs(1, Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal",
                         DriverGamepadInputs.createForLeftStick(-1, -1),
-                        new DriverControllerOutputs(1, Math.PI*3/4, 0)
+                        new DriverControllerOutputs(1, Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse",
                         DriverGamepadInputs.createForLeftStick(1, 1),
-                        new DriverControllerOutputs(1, Math.PI*7/4, 0)
+                        new DriverControllerOutputs(1, Math.PI*5/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse",
                         DriverGamepadInputs.createForLeftStick(-1, 1),
-                        new DriverControllerOutputs(1, Math.PI*5/4, 0)
+                        new DriverControllerOutputs(1, Math.PI*7/4, 0)
                 ),
 
 
                 Arguments.of(
                         "Strafe Left 50%",
                         DriverGamepadInputs.createForLeftStick(-0.5, 0),
-                        new DriverControllerOutputs(.5, Math.PI, 0)
+                        new DriverControllerOutputs(.5, 0, 0)
                 ),
                 Arguments.of(
                         "Strafe Right 50%",
                         DriverGamepadInputs.createForLeftStick(0.5, 0),
-                        new DriverControllerOutputs(.5, 0, 0)
+                        new DriverControllerOutputs(.5, Math.PI, 0)
                 ),
                 Arguments.of(
                         "Drive Reverse 50%",
@@ -307,42 +307,42 @@ public class DriverControllerTest {
                 Arguments.of(
                         "Strafe Right Diagonal 50%",
                         DriverGamepadInputs.createForLeftStick(0.5, -0.5),
-                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal 50%",
                         DriverGamepadInputs.createForLeftStick(-0.5, -0.5),
-                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*3/4, 0)
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Right Diagonal Reverse 50%",
                         DriverGamepadInputs.createForLeftStick(0.5, 0.5),
-                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
                 ),
                 Arguments.of(
                         "Strafe Left Diagonal Reverse 50%",
                         DriverGamepadInputs.createForLeftStick(-0.5, 0.5),
-                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*5/4, 0)
+                        new DriverControllerOutputs(.5*Math.sqrt(2), Math.PI*7/4, 0)
                 ),
                 Arguments.of(
                         "Turn Right 50%",
                         DriverGamepadInputs.createForRightStick(0.5),
-                        new DriverControllerOutputs(0, 0,.5)
+                        new DriverControllerOutputs(0, Math.PI,.5)
                 ),
                 Arguments.of(
                         "Turn Left 50%",
                         DriverGamepadInputs.createForRightStick(-0.5),
-                        new DriverControllerOutputs(0, 0,-.5)
+                        new DriverControllerOutputs(0, Math.PI,-.5)
                 ),
                 Arguments.of(
                         "Turn Right 100%",
                         DriverGamepadInputs.createForRightStick(1),
-                        new DriverControllerOutputs(0, 0,1)
+                        new DriverControllerOutputs(0, Math.PI,1)
                 ),
                 Arguments.of(
                         "Turn Left 100%",
                         DriverGamepadInputs.createForRightStick(-1),
-                        new DriverControllerOutputs(0, 0,-1)
+                        new DriverControllerOutputs(0, Math.PI,-1)
                 )
         );
     }
