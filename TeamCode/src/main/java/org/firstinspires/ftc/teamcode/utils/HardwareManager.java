@@ -6,6 +6,10 @@ import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
+/**
+ * Is a manager for all of our physical devices that we connect to the robot
+ */
+
 public class HardwareManager {
     private DcMotor leftFront;
     private DcMotor rightFront;
@@ -22,6 +26,12 @@ public class HardwareManager {
     private static HardwareManager instance;
 
     public HardwareManager(){}
+
+    /**
+     * Initializes
+     * @param hardwareMap
+     * @param telemetry
+     */
 
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry){
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");

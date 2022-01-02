@@ -64,6 +64,7 @@ public class ServoAction implements IServoAction {
         }
         this.servo.setPosition(this.initialServoPos + (this.currentLink * this.linkSize));
         this.isFinished = this.time.milliseconds() >= this.duration;
+
         if (this.isFinished) {
             this.servo.setPosition(expectedServoPos);
         }
