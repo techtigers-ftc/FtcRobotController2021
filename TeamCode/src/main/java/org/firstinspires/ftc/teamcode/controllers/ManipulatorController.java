@@ -46,6 +46,7 @@ public class ManipulatorController implements IController {
 
         } else if (gamepad.dpad_up){
             this.intakeActions = IntakeActions.TRANSFER;
+//            this.dropperAction = DropperActions.RECEIVE;
 
         } else if (gamepad.y){
             this.dropperAction = DropperActions.GOTO_3;
