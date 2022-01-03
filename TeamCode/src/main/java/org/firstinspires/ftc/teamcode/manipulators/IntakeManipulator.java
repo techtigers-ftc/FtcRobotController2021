@@ -6,6 +6,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.IAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.MotorAction;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelAction;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
@@ -47,15 +48,16 @@ public class IntakeManipulator implements IManipulator {
                 return new IAction[]{
                         new ParallelAction(new ServoAction[]{
                                 new ServoAction(this.intakeServo, 0.03, 500),
-
-                        })
+                        }),
+                        new MotorAction(this.intakeMotor, -1, 2000)
                 };
             case TRANSFER:
                 return new IAction[]{
                         new ParallelAction(new ServoAction[]{
                                 new ServoAction(this.intakeServo, 0.3, 500),
 
-                        })
+                        }),
+                        new MotorAction(this.intakeMotor, 1, 1000)
                 };
             default:
                 return new IAction[0];
