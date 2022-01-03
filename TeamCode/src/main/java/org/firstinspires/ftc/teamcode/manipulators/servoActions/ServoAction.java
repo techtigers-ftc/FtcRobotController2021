@@ -6,7 +6,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 /**
  * allows a servo to reach a final position in a set ammout of time
  */
-public class ServoAction implements IServoAction {
+public class ServoAction implements IAction {
     private Servo servo;
     private double linkSize;
     private double initialServoPos;

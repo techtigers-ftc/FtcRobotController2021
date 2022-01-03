@@ -2,8 +2,6 @@ package org.firstinspires.ftc.teamcode.manipulators.servoActions;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.teamcode.manipulators.servoActions.IServoAction;
-import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,13 +12,13 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
-public class ParallelServoActionTest {
+public class ParallelActionTest {
 
     @Test
     @DisplayName("Null servo list test")
     public void testConstructor() {
         Exception exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            new ParallelServoAction(null);
+            new ParallelAction(null);
         });
 
         String expectedMessage = "Invalid actions (arg #1)";
@@ -33,7 +31,7 @@ public class ParallelServoActionTest {
     @DisplayName("Null servo in list test")
     public void testArrayOfNulls() {
         Exception exception = Assertions.assertThrows(IllegalArgumentException.class, () -> {
-            new ParallelServoAction(new IServoAction[]{null, null, null});
+            new ParallelAction(new IAction[]{null, null, null});
         });
 
         String expectedMessage = "Invalid";
@@ -56,8 +54,8 @@ public class ParallelServoActionTest {
         ServoAction action2 = mock(ServoAction.class);
         ServoAction action3 = mock(ServoAction.class);
 
-        ParallelServoAction servoAction = new ParallelServoAction(new IServoAction[]{action1, action2, action3});
-        ParallelServoAction servoAction2 = new ParallelServoAction(new IServoAction[]{action4, action5, action6});
+        ParallelAction servoAction = new ParallelAction(new IAction[]{action1, action2, action3});
+        ParallelAction servoAction2 = new ParallelAction(new IAction[]{action4, action5, action6});
 
         servoAction.start();
         servoAction2.start();
@@ -80,8 +78,8 @@ public class ParallelServoActionTest {
         ServoAction action2 = mock(ServoAction.class);
         ServoAction action3 = mock(ServoAction.class);
 
-        ParallelServoAction servoAction = new ParallelServoAction(new IServoAction[]{action1, action2, action3});
-        ParallelServoAction servoAction2 = new ParallelServoAction(new IServoAction[]{action4, action5, action6});
+        ParallelAction servoAction = new ParallelAction(new IAction[]{action1, action2, action3});
+        ParallelAction servoAction2 = new ParallelAction(new IAction[]{action4, action5, action6});
 
         servoAction.update();
         servoAction2.update();
