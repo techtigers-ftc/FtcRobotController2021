@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.manipulators;
+package org.firstinspires.ftc.teamcode.manipulators.servoActions;
 
 /**
  * Interface for a servo action

@@ -1,9 +1,11 @@
-package org.firstinspires.ftc.teamcode.manipulators;
+package org.firstinspires.ftc.teamcode.manipulators.servoActions;
+
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.IServoAction;
 
 /**
  * Allows multiple servo actions to be performed at once
  */
-class ParallelServoAction implements IServoAction {
+public class ParallelServoAction implements IServoAction {
     private IServoAction[] actions;
 
     /**

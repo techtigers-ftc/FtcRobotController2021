@@ -2,12 +2,12 @@ package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.IServoAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelServoAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
 /**
  * Is the manipulator for the Intake

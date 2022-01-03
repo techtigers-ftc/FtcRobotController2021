@@ -2,11 +2,11 @@ package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.IServoAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelServoAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
 /**
  * Is the manipulator for the Slide

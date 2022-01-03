@@ -1,9 +1,7 @@
-package org.firstinspires.ftc.teamcode.manipulators;
+package org.firstinspires.ftc.teamcode.manipulators.servoActions;
 
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 /**
  * allows a servo to reach a final position in a set ammout of time
