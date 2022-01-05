@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 
 /**
  * Is a manager for all of our physical devices that we connect to the robot
@@ -22,6 +24,7 @@ public class HardwareManager {
     private Servo cage;
     private Servo intake;
     private Telemetry telemetry;
+    private WebcamName cameraName;
 
     private static HardwareManager instance;
 
@@ -61,6 +64,8 @@ public class HardwareManager {
         this.cage.setDirection(Servo.Direction.REVERSE);
 
         this.intake.setDirection(Servo.Direction.REVERSE);
+
+        this.cameraName = hardwareMap.get(WebcamName.class, "cam");
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
@@ -119,5 +124,7 @@ public class HardwareManager {
     public Telemetry getTelemetry() {
         return telemetry;
     }
+
+    public WebcamName getWebcammName() {return cameraName;}
 }
 
