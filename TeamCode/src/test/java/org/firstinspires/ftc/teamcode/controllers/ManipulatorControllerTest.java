@@ -278,39 +278,9 @@ public class ManipulatorControllerTest {
                         new DriverControllerOutputs(0, 0,0, 0.5, 0)
                 ),
                 Arguments.of(
-                        "Spin Forward",
-                        DriverGamepadInputs.createForBumpers(false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 1)
-                ),
-                Arguments.of(
-                        "Spin Backward",
-                        DriverGamepadInputs.createForBumpers(true, false),
-                        new DriverControllerOutputs(0, 0,0, 0, -1)
-                ),
-                Arguments.of(
                         "Both Bumpers",
                         DriverGamepadInputs.createForBumpers(true, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0)
-                ),
-                Arguments.of(
-                        "Spin Forward Intake Forward 100%",
-                        DriverGamepadInputs.createForTriggersAndBumpers(0, 1, false, true),
-                        new DriverControllerOutputs(0, 0,0, 1, 1)
-                ),
-                Arguments.of(
-                        "Spin Forward Intake Forward 50%",
-                        DriverGamepadInputs.createForTriggersAndBumpers(0, 0.5, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0.5, 1)
-                ),
-                Arguments.of(
-                        "Spin Reverse Intake Forward 100%",
-                        DriverGamepadInputs.createForTriggersAndBumpers(0, 1, true, false),
-                        new DriverControllerOutputs(0, 0,0, 1, -1)
-                ),
-                Arguments.of(
-                        "Spin Reverse Intake Forward 50%",
-                        DriverGamepadInputs.createForTriggersAndBumpers(0, 0.5, true, false),
-                        new DriverControllerOutputs(0, 0,0, 0.5, -1)
                 ),
                 Arguments.of(
                         "Drop block",

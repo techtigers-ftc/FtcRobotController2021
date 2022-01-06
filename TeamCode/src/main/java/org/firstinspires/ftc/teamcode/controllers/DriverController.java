@@ -42,6 +42,8 @@ public class DriverController implements IController {
         //this is the speed of the orientation turn, just plain right stick x
         this.turnPower = gamepad.right_stick_x;
 
+        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+
     }
 
     /**
@@ -75,7 +77,7 @@ public class DriverController implements IController {
 
     @Override
     public double getSpinPower() {
-        return 0;
+        return this.spinPower;
     }
 
     @Override
