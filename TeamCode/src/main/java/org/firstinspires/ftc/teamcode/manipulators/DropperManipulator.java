@@ -2,11 +2,11 @@ package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.IAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
 /**
  * Is the manipulator for the Slide
@@ -17,7 +17,7 @@ public class DropperManipulator implements IManipulator {
     Servo leftArmServo;
     Servo rightArmServo;
     Servo cageServo;
-    IServoAction[] servoActions;
+    IAction[] servoActions;
     boolean isWaiting;
     int curIndex;
 
@@ -34,7 +34,7 @@ public class DropperManipulator implements IManipulator {
         this.leftArmServo = leftArmServo;
         this.rightArmServo = rightArmServo;
         this.cageServo = cageServo;
-        this.servoActions = new IServoAction[0];
+        this.servoActions = new IAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
     }
@@ -45,32 +45,32 @@ public class DropperManipulator implements IManipulator {
      * @param action The action used to generate the list of commands for the servo to run.
      * @return The array of servo actions
      */
-    private IServoAction[] createActions(DropperActions action) {
+    private IAction[] createActions(DropperActions action) {
         switch (action) {
             case RECEIVE:
-                return new IServoAction[]{
-                        new ParallelServoAction(new IServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new IAction[]{
                                 this.getArmAction(0.03, 500),
                                 new ServoAction(this.cageServo, 0.09, 500)
                         })
                 };
             case GOTO_1:
-                return new IServoAction[]{
-                        new ParallelServoAction(new IServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new IAction[]{
                                 this.getArmAction(0.1, 500),
                                 new ServoAction(this.cageServo, 0.25, 500)
                         })
                 };
             case GOTO_2:
-                return new IServoAction[]{
-                        new ParallelServoAction(new IServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new IAction[]{
                                 this.getArmAction(0.3, 500),
                                 new ServoAction(this.cageServo, 0.4, 500)
                         })
                 };
             case GOTO_3:
-                return new IServoAction[]{
-                        new ParallelServoAction(new IServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new IAction[]{
                                 this.getArmAction(0.45, 500),
                                 new ServoAction(this.cageServo, 0.5, 500)
                         })
@@ -80,16 +80,16 @@ public class DropperManipulator implements IManipulator {
                 if (expectedPos> 1 || expectedPos < 0){
                     expectedPos =1;
                 }
-                return new IServoAction[]{
+                return new IAction[]{
                         new ServoAction(this.cageServo, expectedPos, 500)
                 };
             default:
-                return new IServoAction[0];
+                return new IAction[0];
         }
     }
 
-    private ParallelServoAction getArmAction(double expectedServoPos, long duration){
-        return new ParallelServoAction(new IServoAction[]{
+    private ParallelAction getArmAction(double expectedServoPos, long duration){
+        return new ParallelAction(new IAction[]{
                 new ServoAction(this.leftArmServo, expectedServoPos, duration),
                 new ServoAction(this.rightArmServo, expectedServoPos, duration)
         });
@@ -110,7 +110,7 @@ public class DropperManipulator implements IManipulator {
             return;
         }
 
-        IServoAction action = this.servoActions[this.curIndex];
+        IAction action = this.servoActions[this.curIndex];
         if (action.isFinished()){
             this.gotoNextAction();
         } else {

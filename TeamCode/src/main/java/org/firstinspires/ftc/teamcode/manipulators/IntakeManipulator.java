@@ -2,12 +2,13 @@ package org.firstinspires.ftc.teamcode.manipulators;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.IAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.MotorAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
 /**
  * Is the manipulator for the Intake
@@ -19,7 +20,7 @@ public class IntakeManipulator implements IManipulator {
     DcMotor intakeMotor;
     boolean isWaiting;
     int curIndex;
-    IServoAction[] servoActions;
+    IAction[] servoActions;
 
     /**
      * Sets all class variables to the params
@@ -30,7 +31,7 @@ public class IntakeManipulator implements IManipulator {
 
         this.intakeServo = intakeServo;
         this.intakeMotor = intakeMotor;
-        this.servoActions = new IServoAction[0];
+        this.servoActions = new IAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
     }
@@ -41,24 +42,25 @@ public class IntakeManipulator implements IManipulator {
      * @param action The action used to generate the list of commands for the servo to run.
      * @return The array of servo actions
      */
-    private IServoAction[] createActions(IntakeActions action) {
+    private IAction[] createActions(IntakeActions action) {
         switch (action) {
             case RECEIVE:
-                return new IServoAction[]{
-                        new ParallelServoAction(new ServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new ServoAction[]{
                                 new ServoAction(this.intakeServo, 0.03, 500),
-
-                        })
+                        }),
+                        new MotorAction(this.intakeMotor, -1, 2000)
                 };
             case TRANSFER:
-                return new IServoAction[]{
-                        new ParallelServoAction(new ServoAction[]{
+                return new IAction[]{
+                        new ParallelAction(new ServoAction[]{
                                 new ServoAction(this.intakeServo, 0.3, 500),
 
-                        })
+                        }),
+                        new MotorAction(this.intakeMotor, 1, 1000)
                 };
             default:
-                return new IServoAction[0];
+                return new IAction[0];
         }
     }
 
@@ -79,7 +81,7 @@ public class IntakeManipulator implements IManipulator {
             return;
         }
 
-        IServoAction action = this.servoActions[this.curIndex];
+        IAction action = this.servoActions[this.curIndex];
         if (action.isFinished()){
             this.gotoNextAction();
         } else {

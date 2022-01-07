@@ -1,21 +1,21 @@
-package org.firstinspires.ftc.teamcode.manipulators;
+package org.firstinspires.ftc.teamcode.manipulators.servoActions;
 
 /**
  * Allows multiple servo actions to be performed at once
  */
-class ParallelServoAction implements IServoAction {
-    private IServoAction[] actions;
+public class ParallelAction implements IAction {
+    private IAction[] actions;
 
     /**
      * Initializes all of the values
      * @param actions array of actions
      */
-    public ParallelServoAction(IServoAction[] actions) {
+    public ParallelAction(IAction[] actions) {
         if (actions == null){
             throw new IllegalArgumentException("Invalid actions (arg #1)");
         }
 
-        for (IServoAction action:actions) {
+        for (IAction action:actions) {
             if (action == null){
                 throw new IllegalArgumentException("Invalid");
             }
@@ -25,7 +25,7 @@ class ParallelServoAction implements IServoAction {
 
     @Override
     public void start(){
-        for (IServoAction action: this.actions) {
+        for (IAction action: this.actions) {
             action.start();
         }
     }
@@ -35,7 +35,7 @@ class ParallelServoAction implements IServoAction {
      */
     @Override
     public void update(){
-        for (IServoAction action: this.actions) {
+        for (IAction action: this.actions) {
             if (!action.isFinished()) {
                 action.update();
             }
@@ -43,13 +43,13 @@ class ParallelServoAction implements IServoAction {
     }
 
     /**
-     * returns if the servo has reached its final position
-     * @return
+     * Returns if the servo has reached its final position
+     * @return true if finished, false if not finished
      */
     @Override
     public boolean isFinished() {
         boolean result = true;
-        for (IServoAction action: this.actions) {
+        for (IAction action: this.actions) {
             result = result && action.isFinished();
         }
 
