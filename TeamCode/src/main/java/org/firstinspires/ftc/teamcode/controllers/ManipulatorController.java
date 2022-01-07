@@ -36,7 +36,6 @@ public class ManipulatorController implements IController {
 
         // If left and right bumpers are pressed or left and right bumpers are not pressed, return 0.
         // Otherwise, left bumper is -1, right bumper is 1.
-        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
 
         // Default Both Actions to none
         this.dropperAction = DropperActions.NONE;
@@ -57,6 +56,13 @@ public class ManipulatorController implements IController {
 
         } else if (gamepad.dpad_right) {
             this.dropperAction = DropperActions.DROP;
+
+        } else if(gamepad.left_bumper){
+            this.dropperAction = DropperActions.GOTO_SHIPPING;
+
+        } else if(gamepad.right_bumper){
+            this.dropperAction = DropperActions.DROP_ELEMENT;
+
         }
 
         // Set Intake Actions ONLY
@@ -103,7 +109,7 @@ public class ManipulatorController implements IController {
 
     @Override
     public double getSpinPower() {
-        return this.spinPower;
+        return 0;
     }
 
     @Override

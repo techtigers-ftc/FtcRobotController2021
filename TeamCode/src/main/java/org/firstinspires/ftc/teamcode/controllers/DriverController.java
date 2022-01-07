@@ -51,6 +51,8 @@ public class DriverController implements IController {
             gear = gear%numOfGears + 1;
         }
 
+        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+
     }
 
     /**
@@ -84,7 +86,7 @@ public class DriverController implements IController {
 
     @Override
     public double getSpinPower() {
-        return 0;
+        return this.spinPower;
     }
 
     @Override

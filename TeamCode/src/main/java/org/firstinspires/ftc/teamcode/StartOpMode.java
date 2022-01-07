@@ -91,7 +91,7 @@ public class StartOpMode extends LinearOpMode {
             manipulatorController.update();
             driver.drive(driveController);
 
-            spinner.manipulate(manipulatorController);
+            spinner.manipulate(driveController);
             dropper.manipulate(manipulatorController);
             intake.manipulate(manipulatorController);
 
