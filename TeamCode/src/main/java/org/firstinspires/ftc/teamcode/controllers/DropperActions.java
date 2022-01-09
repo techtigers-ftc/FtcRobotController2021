@@ -27,9 +27,20 @@ public enum DropperActions {
     GOTO_3,
 
     /**
+     * Go to Custom shipping element level
+     */
+    GOTO_SHIPPING,
+
+    /**
      * Go to level 3
      */
     DROP,
+
+    /**
+     * Move dropper to drop the custom shipping element
+     */
+
+    DROP_ELEMENT,
 
     /**
      * Move slide to receive
