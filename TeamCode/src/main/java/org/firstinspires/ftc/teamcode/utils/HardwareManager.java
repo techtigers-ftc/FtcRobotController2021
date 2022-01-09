@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.utils;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -25,6 +26,7 @@ public class HardwareManager {
     private Servo intake;
     private Telemetry telemetry;
     private WebcamName cameraName;
+    private BNO055IMU imu;
 
     private static HardwareManager instance;
 
@@ -49,6 +51,8 @@ public class HardwareManager {
         this.rightArm = hardwareMap.get(Servo.class, "right_arm");
         this.cage = hardwareMap.get(Servo.class, "cage");
         this.intake = hardwareMap.get(Servo.class, "intake_servo");
+
+        this.imu = hardwareMap.get(BNO055IMU.class, "imu");
 
         this.telemetry = telemetry;
 
@@ -126,5 +130,7 @@ public class HardwareManager {
     }
 
     public WebcamName getWebcammName() {return cameraName;}
+
+    public BNO055IMU getImu() {return imu;}
 }
 

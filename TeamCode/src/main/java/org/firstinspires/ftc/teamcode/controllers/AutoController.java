@@ -1,7 +1,11 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
+import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
  * A controller that runs a set of hop Index given to it
@@ -29,6 +33,29 @@ public class AutoController implements IController{
         this.turnPower = 0;
         this.hopIndexIndex = -1;
         this.gotoNextHop();
+    }
+
+    public static AutoController createController(HardwareManager hwManager, int level){
+        if (level == 1){
+            return new AutoController(new IHop[] {
+                    new ImuTurn(hwManager.getImu(), new Pid(10,0,1), 90, 1)
+
+            });
+        }
+
+        else if (level == 2){
+            return new AutoController(new IHop[] {
+                    new NothingHop(1000)
+            });
+        }
+
+        else if (level == 3){
+            return new AutoController(new IHop[] {
+                    new NothingHop(1000)
+            });
+        }
+
+        else return new AutoController(null);
     }
 
     private void gotoNextHop() {

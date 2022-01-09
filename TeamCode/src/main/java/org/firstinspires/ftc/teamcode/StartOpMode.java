@@ -32,6 +32,10 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
+import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.robotcore.external.tfod.Recognition;
 import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
@@ -76,20 +80,19 @@ public class StartOpMode extends LinearOpMode {
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
-        TensorFlowObjectDetector tfod = new TensorFlowObjectDetector(hwManager.getWebcammName(), hardwareMap);
 
         hwManager.getIntake().setPosition(0.03);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
 
-        List<Recognition> recogs =  tfod.update();
 
-        for (Recognition recog : recogs){
-            telemetry.addData("-----------", null);
-            telemetry.addData("Name: ", recog.getLabel());
-            telemetry.addData("-----------", null);
-        }
+
+        Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+        double f = imuOrientation.firstAngle;
+        double s = imuOrientation.firstAngle;
+        double t = imuOrientation.firstAngle;
+        telemetry.addData(f + " : " + s + " : " + t + " : ", null);
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();
 
