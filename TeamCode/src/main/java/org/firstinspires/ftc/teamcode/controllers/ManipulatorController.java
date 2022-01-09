@@ -43,10 +43,7 @@ public class ManipulatorController implements IController {
         this.intakeActions = IntakeActions.NONE;
 
         // Set Dropper Actions ONLY
-        if (gamepad.b){
-            this.dropperAction = DropperActions.RECEIVE;
-
-        } else if (gamepad.y){
+        if (gamepad.y){
             this.dropperAction = DropperActions.GOTO_3;
 
         } else if (gamepad.x){
@@ -55,7 +52,7 @@ public class ManipulatorController implements IController {
         } else if (gamepad.a){
             this.dropperAction = DropperActions.GOTO_1;
 
-        } else if (gamepad.dpad_right) {
+        } else if (gamepad.b) {
             this.dropperAction = DropperActions.DROP;
         }
 
