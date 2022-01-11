@@ -23,6 +23,9 @@ public class ManipulatorController implements IController {
      * Sets up the gamepad
      */
     public ManipulatorController(Gamepad gamepad){
+        if (gamepad == null){
+            throw new NullPointerException("Invalid Gamepad (arg 1)");
+        }
 
         this.gamepad = gamepad;
     }
