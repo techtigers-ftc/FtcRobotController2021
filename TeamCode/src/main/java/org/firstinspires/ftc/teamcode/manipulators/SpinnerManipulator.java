@@ -12,7 +12,7 @@ public class SpinnerManipulator implements IManipulator {
 
     public SpinnerManipulator(DcMotor spinner){
         if (spinner == null){
-            throw new NullPointerException("Invalid Spinner (arg 1)");
+            throw new IllegalArgumentException("Invalid Spinner (arg 1)");
         }
 
         this.spinnerMotor = spinner;

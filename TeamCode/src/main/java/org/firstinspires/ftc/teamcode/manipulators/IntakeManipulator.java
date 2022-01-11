@@ -29,11 +29,11 @@ public class IntakeManipulator implements IManipulator {
      */
     public IntakeManipulator(Servo intakeServo, DcMotor intakeMotor) {
         if (intakeServo == null){
-            throw new NullPointerException("Invalid Intake Servo (arg 1)");
+            throw new IllegalArgumentException("Invalid Intake Servo (arg 1)");
         }
 
         if (intakeMotor == null){
-            throw new NullPointerException("Invalid Intake Motor (arg 2)");
+            throw new IllegalArgumentException("Invalid Intake Motor (arg 2)");
         }
 
         this.intakeServo = intakeServo;

@@ -23,7 +23,7 @@ public class DriverController implements IController {
      */
     public DriverController(Gamepad gamepad){
         if (gamepad == null){
-            throw new NullPointerException("Invalid Gamepad (arg 1)");
+            throw new IllegalArgumentException("Invalid Gamepad (arg 1)");
         }
 
         this.gamepad = gamepad;
