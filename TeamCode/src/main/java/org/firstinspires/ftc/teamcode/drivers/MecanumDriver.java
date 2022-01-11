@@ -23,6 +23,22 @@ public class MecanumDriver implements IDriver {
      * @param rightBack The right back motor
      */
     public MecanumDriver(DcMotor leftFront, DcMotor leftBack, DcMotor rightFront, DcMotor rightBack) {
+        if (leftFront == null){
+            throw new NullPointerException("Invalid Left Front Motor (arg 1)");
+        }
+
+        if (leftBack == null){
+            throw new NullPointerException("Invalid Left Back Motor (arg 2)");
+        }
+
+        if (rightFront == null){
+            throw new NullPointerException("Invalid Right Front Motor (arg 3)");
+        }
+
+        if (rightBack == null){
+            throw new NullPointerException("Invalid Right Back Motor (arg 4)");
+        }
+
         this.leftFrontDrive = leftFront;
         this.leftBackDrive = leftBack;
         this.rightFrontDrive = rightFront;
