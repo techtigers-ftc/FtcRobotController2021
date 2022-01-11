@@ -28,6 +28,13 @@ public class IntakeManipulator implements IManipulator {
      * @param intakeMotor Motor that spins the intake
      */
     public IntakeManipulator(Servo intakeServo, DcMotor intakeMotor) {
+        if (intakeServo == null){
+            throw new NullPointerException("Invalid Intake Servo (arg 1)");
+        }
+
+        if (intakeMotor == null){
+            throw new NullPointerException("Invalid Intake Motor (arg 2)");
+        }
 
         this.intakeServo = intakeServo;
         this.intakeMotor = intakeMotor;

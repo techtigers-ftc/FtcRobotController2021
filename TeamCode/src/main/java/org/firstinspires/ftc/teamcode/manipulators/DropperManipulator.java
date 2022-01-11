@@ -30,6 +30,17 @@ public class DropperManipulator implements IManipulator {
      */
 
     public DropperManipulator(Servo leftArmServo, Servo rightArmServo, Servo cageServo) {
+        if (leftArmServo == null){
+            throw new NullPointerException("Invalid Left Arm Servo (arg 1)");
+        }
+
+        if (rightArmServo == null){
+            throw new NullPointerException("Invalid Right Arm Servo (arg 2)");
+        }
+
+        if (cageServo == null){
+            throw new NullPointerException("Invalid Cage Servo (arg 3)");
+        }
 
         this.leftArmServo = leftArmServo;
         this.rightArmServo = rightArmServo;
