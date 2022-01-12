@@ -20,6 +20,7 @@ public class DropperManipulator implements IManipulator {
     IAction[] servoActions;
     boolean isWaiting;
     int curIndex;
+    DropperActions dropperAction;
 
     /**
      * Sets all class variables to the params
@@ -48,6 +49,7 @@ public class DropperManipulator implements IManipulator {
         this.servoActions = new IAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
+        this.dropperAction = DropperActions.NONE;
     }
 
     /**
@@ -89,9 +91,12 @@ public class DropperManipulator implements IManipulator {
 
             case GOTO_SHIPPING:
                 return new IAction[]{
+                        new ServoAction(this.cageServo, 0.49, 500),
+//                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, 0.09, 500),
                         new ParallelAction(new IAction[]{
                                 this.getArmAction(0.6, 1000),
-                                new ServoAction(this.cageServo, .7, 1000)
+                                new ServoAction(this.cageServo, 0.7, 1000)
                         })
                 };
             case DROP_ELEMENT:
@@ -104,10 +109,12 @@ public class DropperManipulator implements IManipulator {
             case DROP:
                 double expectedPos = this.cageServo.getPosition() + 0.4;
                 if (expectedPos> 1 || expectedPos < 0){
-                    expectedPos =1;
+                    expectedPos = 1;
                 }
                 return new IAction[]{
-                        new ServoAction(this.cageServo, expectedPos, 500)
+                        new ServoAction(this.cageServo, expectedPos, 500),
+                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, expectedPos - 0.4, 500),
                 };
             default:
                 return new IAction[0];
@@ -146,14 +153,15 @@ public class DropperManipulator implements IManipulator {
 
     @Override
     public void manipulate(IController controller) {
-
         if (this.isWaiting) {
-            DropperActions dropperAction = controller.getDropperAction();
-            if (dropperAction != DropperActions.NONE) {
+            this.dropperAction = controller.getDropperAction();
+            if (this.dropperAction != DropperActions.NONE) {
                 this.isWaiting = false;
                 this.curIndex = -1;
-                this.servoActions = this.createActions(dropperAction);
+                this.servoActions = this.createActions(this.dropperAction);
                 this.gotoNextAction();
+            } else {
+                d
             }
         }
         this.runActions();
