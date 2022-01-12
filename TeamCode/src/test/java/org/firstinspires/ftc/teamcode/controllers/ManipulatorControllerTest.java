@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -9,6 +11,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
 class ManipulatorGamepadInputs {
@@ -278,16 +281,10 @@ public class ManipulatorControllerTest {
                         new DriverControllerOutputs(0, 0,0, 0.5, 0)
                 ),
                 Arguments.of(
-                        "Both Bumpers",
-                        DriverGamepadInputs.createForBumpers(true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0)
-                ),
-                Arguments.of(
                         "Drop block",
-                        DriverGamepadInputs.createForDpad(false, false, true),
+                        DriverGamepadInputs.createForABXY(false, true, false, false),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.DROP)
                 ),
-
                 Arguments.of(
                         "Go to 1",
                         DriverGamepadInputs.createForABXY(true, false, false, false),
@@ -318,16 +315,10 @@ public class ManipulatorControllerTest {
                         DriverGamepadInputs.createForABXY(true, false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
-
-                Arguments.of(
-                        "Level 0 and 3 pressed at same time",
-                        DriverGamepadInputs.createForABXY(false, true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.RECEIVE)
-                ),
                 Arguments.of(
                         "All 4 buttons pressed at same time",
                         DriverGamepadInputs.createForABXY(true, true, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.RECEIVE)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Nothing pressed",
@@ -367,5 +358,13 @@ public class ManipulatorControllerTest {
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
         assertEquals(expected.dropperActions, controller.getDropperAction());
 
+    }
+
+    @Test
+    @DisplayName("Null Gamepad")
+    public void testNullGamepad() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            ManipulatorController controller = new ManipulatorController(null);
+        });
     }
 }

@@ -9,7 +9,7 @@ public class DeadReckonTurn extends BaseHop {
     private long time;
 
 
-    public DeadReckonTurn(double turnPower , long time){
+    public DeadReckonTurn(double turnPower, long time){
 
         this.turnPower = turnPower;
         this.time = time;
