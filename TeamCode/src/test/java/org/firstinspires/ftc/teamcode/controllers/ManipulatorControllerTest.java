@@ -281,16 +281,10 @@ public class ManipulatorControllerTest {
                         new DriverControllerOutputs(0, 0,0, 0.5, 0)
                 ),
                 Arguments.of(
-                        "Both Bumpers",
-                        DriverGamepadInputs.createForBumpers(true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0)
-                ),
-                Arguments.of(
                         "Drop block",
-                        DriverGamepadInputs.createForDpad(false, false, true),
+                        DriverGamepadInputs.createForABXY(false, true, false, false),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.DROP)
                 ),
-
                 Arguments.of(
                         "Go to 1",
                         DriverGamepadInputs.createForABXY(true, false, false, false),
@@ -321,16 +315,10 @@ public class ManipulatorControllerTest {
                         DriverGamepadInputs.createForABXY(true, false, false, true),
                         new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
-
-                Arguments.of(
-                        "Level 0 and 3 pressed at same time",
-                        DriverGamepadInputs.createForABXY(false, true, false, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.RECEIVE)
-                ),
                 Arguments.of(
                         "All 4 buttons pressed at same time",
                         DriverGamepadInputs.createForABXY(true, true, true, true),
-                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.RECEIVE)
+                        new DriverControllerOutputs(0, 0,0, 0, 0, DropperActions.GOTO_3)
                 ),
                 Arguments.of(
                         "Nothing pressed",

@@ -24,7 +24,7 @@ public class GearTest {
             if (i%2 == 0){
                 assertEquals(1, driverController.getDrivePower());
             }else {
-                assertEquals(.5, driverController.getDrivePower());
+                assertEquals(.25, driverController.getDrivePower());
             }
             gamepad.b = false;
         }
