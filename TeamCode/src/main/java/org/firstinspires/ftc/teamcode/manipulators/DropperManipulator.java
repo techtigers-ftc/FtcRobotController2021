@@ -20,7 +20,6 @@ public class DropperManipulator implements IManipulator {
     IAction[] servoActions;
     boolean isWaiting;
     int curIndex;
-    DropperActions dropperAction;
 
     /**
      * Sets all class variables to the params
@@ -49,7 +48,6 @@ public class DropperManipulator implements IManipulator {
         this.servoActions = new IAction[0];
         this.isWaiting = true;
         this.curIndex = 0;
-        this.dropperAction = DropperActions.NONE;
     }
 
     /**
@@ -154,14 +152,12 @@ public class DropperManipulator implements IManipulator {
     @Override
     public void manipulate(IController controller) {
         if (this.isWaiting) {
-            this.dropperAction = controller.getDropperAction();
-            if (this.dropperAction != DropperActions.NONE) {
+            DropperActions dropperAction = controller.getDropperAction();
+            if (dropperAction != DropperActions.NONE) {
                 this.isWaiting = false;
                 this.curIndex = -1;
-                this.servoActions = this.createActions(this.dropperAction);
+                this.servoActions = this.createActions(dropperAction);
                 this.gotoNextAction();
-            } else {
-                d
             }
         }
         this.runActions();
