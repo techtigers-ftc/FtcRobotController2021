@@ -89,9 +89,12 @@ public class DropperManipulator implements IManipulator {
 
             case GOTO_SHIPPING:
                 return new IAction[]{
+                        new ServoAction(this.cageServo, 0.49, 500),
+//                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, 0.09, 500),
                         new ParallelAction(new IAction[]{
-                                this.getArmAction(0.6, 1000),
-                                new ServoAction(this.cageServo, .7, 1000)
+                                this.getArmAction(0.45, 1000),
+                                new ServoAction(this.cageServo, 0.5, 1000)
                         })
                 };
             case DROP_ELEMENT:
@@ -104,10 +107,12 @@ public class DropperManipulator implements IManipulator {
             case DROP:
                 double expectedPos = this.cageServo.getPosition() + 0.4;
                 if (expectedPos> 1 || expectedPos < 0){
-                    expectedPos =1;
+                    expectedPos = 1;
                 }
                 return new IAction[]{
-                        new ServoAction(this.cageServo, expectedPos, 500)
+                        new ServoAction(this.cageServo, expectedPos, 500),
+                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, expectedPos - 0.4, 500),
                 };
             default:
                 return new IAction[0];
@@ -146,7 +151,6 @@ public class DropperManipulator implements IManipulator {
 
     @Override
     public void manipulate(IController controller) {
-
         if (this.isWaiting) {
             DropperActions dropperAction = controller.getDropperAction();
             if (dropperAction != DropperActions.NONE) {
