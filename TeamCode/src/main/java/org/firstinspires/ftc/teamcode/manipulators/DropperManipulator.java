@@ -30,6 +30,17 @@ public class DropperManipulator implements IManipulator {
      */
 
     public DropperManipulator(Servo leftArmServo, Servo rightArmServo, Servo cageServo) {
+        if (leftArmServo == null){
+            throw new IllegalArgumentException("Invalid Left Arm Servo (arg 1)");
+        }
+
+        if (rightArmServo == null){
+            throw new IllegalArgumentException("Invalid Right Arm Servo (arg 2)");
+        }
+
+        if (cageServo == null){
+            throw new IllegalArgumentException("Invalid Cage Servo (arg 3)");
+        }
 
         this.leftArmServo = leftArmServo;
         this.rightArmServo = rightArmServo;
@@ -75,13 +86,33 @@ public class DropperManipulator implements IManipulator {
                                 new ServoAction(this.cageServo, 0.5, 500)
                         })
                 };
+
+            case GOTO_SHIPPING:
+                return new IAction[]{
+                        new ServoAction(this.cageServo, 0.49, 500),
+//                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, 0.09, 500),
+                        new ParallelAction(new IAction[]{
+                                this.getArmAction(0.45, 1000),
+                                new ServoAction(this.cageServo, 0.5, 1000)
+                        })
+                };
+            case DROP_ELEMENT:
+                return new IAction[]{
+                        new ParallelAction(new IAction[]{
+                                this.getArmAction(0.465, 500),
+                                new ServoAction(this.cageServo, 0.75, 500)
+                        })
+                };
             case DROP:
                 double expectedPos = this.cageServo.getPosition() + 0.4;
                 if (expectedPos> 1 || expectedPos < 0){
-                    expectedPos =1;
+                    expectedPos = 1;
                 }
                 return new IAction[]{
-                        new ServoAction(this.cageServo, expectedPos, 500)
+                        new ServoAction(this.cageServo, expectedPos, 500),
+                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, expectedPos - 0.4, 500),
                 };
             default:
                 return new IAction[0];
@@ -120,7 +151,6 @@ public class DropperManipulator implements IManipulator {
 
     @Override
     public void manipulate(IController controller) {
-
         if (this.isWaiting) {
             DropperActions dropperAction = controller.getDropperAction();
             if (dropperAction != DropperActions.NONE) {

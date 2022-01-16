@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.controllers;
 
 import com.qualcomm.robotcore.hardware.Gamepad;
 
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -9,6 +11,7 @@ import org.junit.jupiter.params.provider.MethodSource;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 
 class DriverGamepadInputs {
@@ -377,5 +380,13 @@ public class DriverControllerTest {
         assertEquals(expected.spinPower,controller.getSpinPower(), delta);
         assertEquals(expected.dropperActions, controller.getDropperAction());
 
+    }
+
+    @Test
+    @DisplayName("Null Gamepad")
+    public void testNullGamepad() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            DriverController controller = new DriverController(null);
+        });
     }
 }

@@ -2,7 +2,10 @@ package org.firstinspires.ftc.teamcode.drivers;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.FakeController;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -10,6 +13,7 @@ import org.mockito.AdditionalMatchers;
 
 import java.util.stream.Stream;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 
@@ -194,5 +198,25 @@ public class MecanumDriverTest {
         verify(this.leftBack).setPower(AdditionalMatchers.eq(expectedPower.leftBack, delta));
         verify(this.rightFront).setPower(AdditionalMatchers.eq(expectedPower.rightFront, delta));
         verify(this.rightBack).setPower(AdditionalMatchers.eq(expectedPower.rightBack, delta));
+    }
+
+    @Test
+    @DisplayName("Null Motors")
+    public void testNullMotors() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            MecanumDriver driver = new MecanumDriver( null, this.leftBack, this.rightFront, this.rightBack);
+        });
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            MecanumDriver driver = new MecanumDriver( this.leftFront, null, this.rightFront, this.rightBack);
+        });
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            MecanumDriver driver = new MecanumDriver( this.leftFront, this.leftBack, null, this.rightBack);
+        });
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            MecanumDriver driver = new MecanumDriver( this.leftFront, this.leftBack, this.rightFront, null);
+        });
     }
 }

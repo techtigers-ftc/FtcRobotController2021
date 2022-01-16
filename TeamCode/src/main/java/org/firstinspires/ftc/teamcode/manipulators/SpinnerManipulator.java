@@ -11,11 +11,15 @@ public class SpinnerManipulator implements IManipulator {
     private DcMotor spinnerMotor;
 
     public SpinnerManipulator(DcMotor spinner){
+        if (spinner == null){
+            throw new IllegalArgumentException("Invalid Spinner (arg 1)");
+        }
+
         this.spinnerMotor = spinner;
     }
 
     /**
-     * takes inputs from Controller and sets the power to the ducky spinner
+     * Takes inputs from Controller and sets the power to the ducky spinner
      * @param controller Controller object that has inputs to the manipulators
      */
     @Override

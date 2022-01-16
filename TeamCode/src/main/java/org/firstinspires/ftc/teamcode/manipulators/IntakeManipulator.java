@@ -28,6 +28,13 @@ public class IntakeManipulator implements IManipulator {
      * @param intakeMotor Motor that spins the intake
      */
     public IntakeManipulator(Servo intakeServo, DcMotor intakeMotor) {
+        if (intakeServo == null){
+            throw new IllegalArgumentException("Invalid Intake Servo (arg 1)");
+        }
+
+        if (intakeMotor == null){
+            throw new IllegalArgumentException("Invalid Intake Motor (arg 2)");
+        }
 
         this.intakeServo = intakeServo;
         this.intakeMotor = intakeMotor;
@@ -53,8 +60,9 @@ public class IntakeManipulator implements IManipulator {
                 };
             case TRANSFER:
                 return new IAction[]{
-                        new ParallelAction(new ServoAction[]{
+                        new ParallelAction(new IAction[]{
                                 new ServoAction(this.intakeServo, 0.3, 500),
+                                new MotorAction(this.intakeMotor, -1, 100)
 
                         }),
                         new MotorAction(this.intakeMotor, 1, 1000)
