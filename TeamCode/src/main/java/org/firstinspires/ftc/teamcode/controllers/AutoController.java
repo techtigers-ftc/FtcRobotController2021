@@ -38,7 +38,7 @@ public class AutoController implements IController{
     public static AutoController createController(HardwareManager hwManager, int level){
         if (level == 1){
             return new AutoController(new IHop[] {
-                    new ImuTurn(hwManager.getImu(), new Pid(10,0,1), 90, 1)
+                    new NothingHop(1000)
 
             });
         }

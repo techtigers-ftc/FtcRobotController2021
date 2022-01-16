@@ -88,13 +88,7 @@ public class StartOpMode extends LinearOpMode {
 
 
 
-        Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-        double f = imuOrientation.firstAngle;
-        double s = imuOrientation.firstAngle;
-        double t = imuOrientation.firstAngle;
-        telemetry.addData(f + " : " + s + " : " + t + " : ", null);
-        telemetry.addData("Waiting for ", "Start");
-        telemetry.update();
+
 
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
@@ -113,6 +107,13 @@ public class StartOpMode extends LinearOpMode {
             telemetry.addData("Cage", hwManager.getCage().getPosition());
 
             telemetry.addData("Right Dpad", gamepad2);
+            Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+            double f = imuOrientation.firstAngle;
+            double s = imuOrientation.firstAngle;
+            double t = imuOrientation.firstAngle;
+            telemetry.addData(f + " : " + s + " : " + t + " : ", null);
+            telemetry.addData("Waiting for ", "Start");
+            telemetry.update();
             telemetry.update();
         }
     }
