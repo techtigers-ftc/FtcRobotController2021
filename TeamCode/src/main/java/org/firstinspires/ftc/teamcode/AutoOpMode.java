@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -56,7 +57,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Autonomous Opmode", group="Linear Opmode")
+@Autonomous(name="Autonomous Opmode", group="Linear Opmode")
 public class AutoOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
