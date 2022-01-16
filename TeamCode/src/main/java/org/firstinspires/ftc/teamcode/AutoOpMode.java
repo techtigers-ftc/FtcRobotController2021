@@ -67,7 +67,7 @@ import java.util.List;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Auto Opmode", group="Linear Opmode")
+@TeleOp(name="Autonomous Opmode", group="Linear Opmode")
 public class AutoOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
@@ -99,16 +99,8 @@ public class AutoOpMode extends LinearOpMode {
             spinner.manipulate(controller);
             dropper.manipulate(controller);
             intake.manipulate(controller);
-            Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-            double f = imuOrientation.firstAngle;
-            double s = imuOrientation.firstAngle;
-            double t = imuOrientation.firstAngle;
-            telemetry.addData(f + " : " + s + " : " + t + " : ", null);
-            telemetry.addData("Left Arm", hwManager.getLeftArm().getPosition());
-            telemetry.addData("Right Arm", hwManager.getRightArm().getPosition());
-            telemetry.addData("Cage", hwManager.getCage().getPosition());
 
-            telemetry.addData("Right Dpad", gamepad2);
+            telemetry.addData("Level", barcodeDetector.getLevel());
             telemetry.update();
         }
     }

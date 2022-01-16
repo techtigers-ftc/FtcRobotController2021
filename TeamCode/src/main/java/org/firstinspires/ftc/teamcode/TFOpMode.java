@@ -52,7 +52,7 @@ import java.util.List;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="TFOpmode", group="Linear Opmode")
+@TeleOp(name="TFOpmode TESTING", group="Linear Opmode")
 public class TFOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
