@@ -47,7 +47,7 @@ public class DriverController implements IController {
         this.drivePower = Range.clip(Math.hypot(gamepad.left_stick_x, gamepad.left_stick_y), -1,1);
 
         //this is the speed of the orientation turn, just plain right stick x
-        this.turnPower = gamepad.right_stick_x;
+        this.turnPower = (y < 0)? -gamepad.right_stick_x : gamepad.right_stick_x;
 
         int numOfGears = gears.length;
         if (gamepad.b){
