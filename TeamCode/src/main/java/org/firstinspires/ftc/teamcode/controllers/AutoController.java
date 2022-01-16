@@ -38,20 +38,20 @@ public class AutoController implements IController{
     public static AutoController createController(HardwareManager hwManager, int level){
         if (level == 1){
             return new AutoController(new IHop[] {
-                    new NothingHop(1000)
+
 
             });
         }
 
         else if (level == 2){
             return new AutoController(new IHop[] {
-                    new NothingHop(1000)
+
             });
         }
 
         else if (level == 3){
             return new AutoController(new IHop[] {
-                    new NothingHop(1000)
+
             });
         }
 
