@@ -58,8 +58,8 @@ public class TFOpMode extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
-        telemetry.addData("cam", hwManager.getWebcammName());
-        TensorFlowObjectDetector tfod = new TensorFlowObjectDetector(hwManager.getWebcammName(), hardwareMap);
+        telemetry.addData("cam", hwManager.getWebcamName());
+        TensorFlowObjectDetector tfod = new TensorFlowObjectDetector(hwManager.getWebcamName(), hardwareMap);
 
         telemetry.addData("Waiting for ", "Start");
         telemetry.update();

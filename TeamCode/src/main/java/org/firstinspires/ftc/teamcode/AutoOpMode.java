@@ -32,15 +32,7 @@ package org.firstinspires.ftc.teamcode;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
-import org.firstinspires.ftc.robotcore.external.tfod.Recognition;
 import org.firstinspires.ftc.teamcode.controllers.AutoController;
-import org.firstinspires.ftc.teamcode.controllers.DriverController;
-import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
@@ -49,9 +41,6 @@ import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.TensorFlowObjectDetector;
-
-import java.util.List;
 
 
 /**
@@ -79,7 +68,7 @@ public class AutoOpMode extends LinearOpMode {
         IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcammName(), hardwareMap);
+        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
 
         hwManager.getIntake().setPosition(0.03);
         hwManager.getLeftArm().setPosition(0.03);

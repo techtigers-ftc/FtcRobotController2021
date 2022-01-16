@@ -129,7 +129,7 @@ public class HardwareManager {
         return telemetry;
     }
 
-    public WebcamName getWebcammName() {return cameraName;}
+    public WebcamName getWebcamName() {return cameraName;}
 
     public BNO055IMU getImu() {return imu;}
 }
