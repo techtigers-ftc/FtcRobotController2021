@@ -13,6 +13,8 @@ public class AutoController implements IController{
     private int hopIndexIndex;
     private IHop[] hops;
     private IHop currentHop;
+    private DropperActions dropperActions;
+    private IntakeActions intakeActions;
 
     /**
      * Initializes AutoController and expects an array of hop Index. If the array is empty, then the
@@ -42,6 +44,8 @@ public class AutoController implements IController{
         this.driveDirection = this.currentHop.getDriveDirection();
         this.drivePower = this.currentHop.getDrivePower();
         this.turnPower = this.currentHop.getTurnPower();
+        this.dropperActions = currentHop.getDropperActions();
+        this.intakeActions = currentHop.getIntakeActions();
 
         if (currentHop.isFinished()) {
             this.gotoNextHop();
@@ -75,11 +79,11 @@ public class AutoController implements IController{
 
     @Override
     public DropperActions getDropperAction() {
-        return null;
+        return this.dropperActions;
     }
 
     @Override
     public IntakeActions getIntakeAction() {
-        return null;
+        return this.intakeActions;
     }
 }
