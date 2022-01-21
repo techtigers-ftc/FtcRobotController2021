@@ -82,12 +82,12 @@ public class BaseHop implements IHop {
 
     @Override
     public DropperActions getDropperActions() {
-        return null;
+        return DropperActions.NONE;
     }
 
     @Override
     public IntakeActions getIntakeActions() {
-        return null;
+        return IntakeActions.NONE;
     }
 }
 

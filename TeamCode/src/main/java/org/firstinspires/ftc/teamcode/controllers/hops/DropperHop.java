@@ -9,9 +9,9 @@ public class DropperHop extends BaseHop{
     DropperActions dropperActions;
     int time;
 
-    public DropperHop(DropperActions actions, int time){
+    public DropperHop(DropperActions actions){
         this.dropperActions = actions;
-        this.time = time;
+        this.time = 500;
     }
 
     @Override
