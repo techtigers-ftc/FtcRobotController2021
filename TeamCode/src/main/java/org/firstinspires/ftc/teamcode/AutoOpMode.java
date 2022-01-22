@@ -29,10 +29,15 @@
 
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
+import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.controllers.AutoController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
@@ -61,6 +66,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 public class AutoOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
+        BNO055IMU imu;
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
@@ -69,28 +75,38 @@ public class AutoOpMode extends LinearOpMode {
         IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+//        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
 
         hwManager.getIntake().setPosition(0.03);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
 
+        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
+        parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
+        parameters.accelUnit = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
+        parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
+        parameters.loggingEnabled = true;
+        parameters.loggingTag = "IMU";
+        imu = hardwareMap.get(BNO055IMU.class, "imu");
+        imu.initialize(parameters);
 
         waitForStart();
 
-        barcodeDetector.scanBarcode();
+//        barcodeDetector.scanBarcode();
         AutoController controller = AutoController.createController(hwManager, 1);
 
         while (opModeIsActive()) {
+            controller.update();
 
             driver.drive(controller);
-
             spinner.manipulate(controller);
             dropper.manipulate(controller);
             intake.manipulate(controller);
 
-            telemetry.addData("Level", barcodeDetector.getLevel());
+//            telemetry.addData("Level", barcodeDetector.getLevel());
+            Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+            telemetry.addData("IMU", imuOrientation.firstAngle + " : " + imuOrientation.secondAngle + " : " + imuOrientation.thirdAngle);
             telemetry.update();
         }
     }

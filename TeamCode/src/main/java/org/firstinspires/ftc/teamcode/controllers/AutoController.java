@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
+import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
+import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
@@ -14,6 +17,8 @@ public class AutoController implements IController{
     private double drivePower;
     private double turnPower;
     private double driveDirection;
+    private double spinPower;
+    private double intakePower;
     private int hopIndexIndex;
     private IHop[] hops;
     private IHop currentHop;
@@ -40,7 +45,11 @@ public class AutoController implements IController{
     public static AutoController createController(HardwareManager hwManager, int level){
         if (level == 1){
             return new AutoController(new IHop[] {
-
+//                    new DeadReckonDrive(0.5, 0, 2000),
+//                    new RunSpinner(0.5, 1000)
+                    new DeadReckonTurn(1,1000),
+                    new ImuTurn(hwManager.getImu(), new Pid(100, 0, 1), 90, 1),
+                    new DeadReckonTurn(-1,1000)
 
             });
         }
@@ -71,6 +80,10 @@ public class AutoController implements IController{
         this.driveDirection = this.currentHop.getDriveDirection();
         this.drivePower = this.currentHop.getDrivePower();
         this.turnPower = this.currentHop.getTurnPower();
+
+        this.spinPower = this.currentHop.getSpinPower();
+        this.intakePower = this.currentHop.getIntakePower();
+
         this.dropperActions = this.currentHop.getDropperActions();
         this.intakeActions = this.currentHop.getIntakeActions();
 
@@ -96,12 +109,12 @@ public class AutoController implements IController{
 
     @Override
     public double getIntakePower() {
-        return 0;
+        return this.intakePower;
     }
 
     @Override
     public double getSpinPower() {
-        return 0;
+        return this.spinPower;
     }
 
     @Override

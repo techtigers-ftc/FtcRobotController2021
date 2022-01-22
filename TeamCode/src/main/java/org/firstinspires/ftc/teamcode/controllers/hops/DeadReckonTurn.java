@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
 public class DeadReckonTurn extends BaseHop {
 
     ElapsedTime runTime = new ElapsedTime();
@@ -13,6 +15,8 @@ public class DeadReckonTurn extends BaseHop {
 
         this.turnPower = turnPower;
         this.time = time;
+        HardwareManager.getInstance().getTelemetry().addData("Turn Power: ", this.turnPower);
+
 
 
     }

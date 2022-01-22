@@ -7,6 +7,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
@@ -55,6 +56,9 @@ public class ImuTurn extends BaseHop {
         double error = imuOrientation.firstAngle - targetAngle;
         this.turnPower = pid.computeDriveAngle(error);
         this.isFinished = Math.abs(error) <= tolerance;
+        HardwareManager.getInstance().getTelemetry().addData("Turn Power: ", this.turnPower);
+        HardwareManager.getInstance().getTelemetry().addData("Errpr: ", error);
+        HardwareManager.getInstance().getTelemetry().update();
     }
 
     /**
