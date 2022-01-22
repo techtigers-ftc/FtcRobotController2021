@@ -44,8 +44,8 @@ public class AutoController implements IController{
         this.driveDirection = this.currentHop.getDriveDirection();
         this.drivePower = this.currentHop.getDrivePower();
         this.turnPower = this.currentHop.getTurnPower();
-        this.dropperActions = currentHop.getDropperActions();
-        this.intakeActions = currentHop.getIntakeActions();
+        this.dropperActions = this.currentHop.getDropperActions();
+        this.intakeActions = this.currentHop.getIntakeActions();
 
         if (currentHop.isFinished()) {
             this.gotoNextHop();
