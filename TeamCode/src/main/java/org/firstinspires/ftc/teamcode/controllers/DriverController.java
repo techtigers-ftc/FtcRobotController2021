@@ -17,6 +17,7 @@ public class DriverController implements IController {
     private DropperActions dropperActions;
     private int gear;
     private double[] gears;
+    private boolean bPressed;
 
     /**
      * Sets up the gamepad
@@ -28,7 +29,8 @@ public class DriverController implements IController {
 
         this.gamepad = gamepad;
         this.gear = 1;
-        this.gears = new double[] {1, 0.25};
+        this.gears = new double[] {1, 0.4};
+        this.bPressed = false;
     }
 
     /**
@@ -49,12 +51,15 @@ public class DriverController implements IController {
         //this is the speed of the orientation turn, just plain right stick x
         this.turnPower = (y < 0)? -gamepad.right_stick_x : gamepad.right_stick_x;
 
-        int numOfGears = gears.length;
-        if (gamepad.b){
+        if (gamepad.b && !bPressed){
+            int numOfGears = gears.length;
             gear = gear%numOfGears + 1;
+            bPressed = true;
+        } else if (bPressed && !gamepad.b){
+            bPressed = false;
         }
 
-        this.spinPower = (gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0);
+        this.spinPower = 0.5 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
 
     }
 

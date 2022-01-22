@@ -111,7 +111,7 @@ public class DropperManipulator implements IManipulator {
                 }
                 return new IAction[]{
                         new ServoAction(this.cageServo, expectedPos, 500),
-                        new ServoAction(this.cageServo, expectedPos, 2000),
+                        new ServoAction(this.cageServo, expectedPos, 1000),
                         new ServoAction(this.cageServo, expectedPos - 0.4, 500),
                 };
             default:
