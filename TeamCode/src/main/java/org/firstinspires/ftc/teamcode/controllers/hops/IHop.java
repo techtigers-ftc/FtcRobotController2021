@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.controllers.hops;
 
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+
 /**
  * Interface for a step passed to the controller
  */
@@ -49,4 +52,8 @@ public interface IHop {
      * @return target power of spinner. Range -1 to 1
      */
     double getSpinPower();
+
+    DropperActions getDropperActions();
+
+    IntakeActions getIntakeActions();
 }

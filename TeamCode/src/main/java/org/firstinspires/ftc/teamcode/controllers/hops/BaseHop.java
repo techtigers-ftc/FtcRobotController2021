@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.controllers.hops;
 
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+
 public class BaseHop implements IHop {
     /**
      * Allows hop to initialize itself
@@ -75,6 +78,16 @@ public class BaseHop implements IHop {
     @Override
     public double getSpinPower() {
         return 0;
+    }
+
+    @Override
+    public DropperActions getDropperActions() {
+        return DropperActions.NONE;
+    }
+
+    @Override
+    public IntakeActions getIntakeActions() {
+        return IntakeActions.NONE;
     }
 }
 

@@ -48,4 +48,14 @@ public class FakeHop implements IHop {
     public double getSpinPower() {
         return 0;
     }
+
+    @Override
+    public DropperActions getDropperActions() {
+        return DropperActions.NONE;
+    }
+
+    @Override
+    public IntakeActions getIntakeActions() {
+        return IntakeActions.NONE;
+    }
 }
