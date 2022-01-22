@@ -1,0 +1,78 @@
+package org.firstinspires.ftc.teamcode.utils;
+
+import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.robotcore.external.tfod.Recognition;
+import org.firstinspires.ftc.teamcode.utils.TensorFlowObjectDetector;
+
+import java.util.List;
+
+public class BarcodeDetector{
+
+    int level;
+    WebcamName webcamName;
+    HardwareMap hardwareMap;
+    TensorFlowObjectDetector tfod;
+    final int COUNT = 20;
+    final double THRESHHOLD = .6;
+
+    public BarcodeDetector(WebcamName webcamName, HardwareMap hardwareMap){
+        this.level = -1;
+        this.hardwareMap = hardwareMap;
+        this.webcamName = webcamName;
+    }
+
+    public void scanBarcode() throws InterruptedException {
+        tfod = new TensorFlowObjectDetector(webcamName, hardwareMap);
+        int aCount = 0;
+        int bCount = 0;
+
+        for (int i = 0; i < COUNT ; i++) {
+            int[] result = scan(tfod);
+            aCount = aCount + result[0];
+            bCount = bCount + result[1];
+            Thread.sleep(100);
+        }
+
+        double aPct = aCount/COUNT;
+        double bPct = bCount/COUNT;
+
+
+        if (aPct > THRESHHOLD ){
+            if(bPct > THRESHHOLD){
+                this.level = 3;
+            }
+            else {
+                this.level = 2;
+            }
+        }
+        else {
+            this.level = 1;
+        }
+    }
+
+    private int[] scan(TensorFlowObjectDetector tfod){
+        int[] results = new int[]{0,0};
+
+        List<Recognition> recogs = tfod.update();
+
+        if (recogs != null) {
+            for (Recognition recog : recogs) {
+                if (recog.getLeft() < 200){
+                    results[0] = results[0] +1;
+
+                }
+                if (recog.getLeft() > 200){
+                    results[1] = results[1]+ 1;
+
+                }
+            }
+        }
+        return results;
+    }
+
+    public int getLevel(){
+        return level;
+    }
+}

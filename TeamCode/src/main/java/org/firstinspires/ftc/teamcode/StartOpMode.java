@@ -30,10 +30,13 @@
 package org.firstinspires.ftc.teamcode;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
+import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
+import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.robotcore.external.tfod.Recognition;
 import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
@@ -44,6 +47,9 @@ import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.TensorFlowObjectDetector;
+
+import java.util.List;
 
 
 /**
@@ -80,8 +86,9 @@ public class StartOpMode extends LinearOpMode {
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
 
-        telemetry.addData("Waiting for ", "Start");
-        telemetry.update();
+
+
+
 
         // Wait for the game to start (driver presses PLAY)
         waitForStart();
@@ -100,6 +107,13 @@ public class StartOpMode extends LinearOpMode {
             telemetry.addData("Cage", hwManager.getCage().getPosition());
 
             telemetry.addData("Right Dpad", gamepad2);
+            Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+            double f = imuOrientation.firstAngle;
+            double s = imuOrientation.firstAngle;
+            double t = imuOrientation.firstAngle;
+            telemetry.addData(f + " : " + s + " : " + t + " : ", null);
+            telemetry.addData("Waiting for ", "Start");
+            telemetry.update();
             telemetry.update();
         }
     }
