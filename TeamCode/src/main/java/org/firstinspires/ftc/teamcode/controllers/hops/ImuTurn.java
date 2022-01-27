@@ -44,6 +44,7 @@ public class ImuTurn extends BaseHop {
         this.isFinished = false;
         this.runtime = new ElapsedTime();
         this.runtime.reset();
+        HardwareManager.getInstance().getTelemetry().addData("this has run", null);
     }
 
 
@@ -52,13 +53,10 @@ public class ImuTurn extends BaseHop {
      */
     @Override
     public void update(){
-        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-        double error = imuOrientation.firstAngle - targetAngle;
+       Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+       double error = imuOrientation.firstAngle - targetAngle;
         this.turnPower = pid.computeDriveAngle(error);
         this.isFinished = Math.abs(error) <= tolerance;
-        HardwareManager.getInstance().getTelemetry().addData("Turn Power: ", this.turnPower);
-        HardwareManager.getInstance().getTelemetry().addData("Errpr: ", error);
-        HardwareManager.getInstance().getTelemetry().update();
     }
 
     /**

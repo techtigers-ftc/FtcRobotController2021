@@ -77,7 +77,7 @@ public class AutoOpMode extends LinearOpMode {
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 //        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
 
-        hwManager.getIntake().setPosition(0.03);
+        hwManager.getIntake().setPosition(0.3);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
