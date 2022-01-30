@@ -75,7 +75,7 @@ public class AutoOpMode extends LinearOpMode {
         IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
-//        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
 
         hwManager.getIntake().setPosition(0.3);
         hwManager.getLeftArm().setPosition(0.03);
@@ -93,8 +93,8 @@ public class AutoOpMode extends LinearOpMode {
 
         waitForStart();
 
-//        barcodeDetector.scanBarcode();
-        AutoController controller = AutoController.createController(hwManager, 1);
+        barcodeDetector.scanBarcode();
+        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel());
 
         while (opModeIsActive()) {
             controller.update();

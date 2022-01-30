@@ -59,11 +59,11 @@ public class BarcodeDetector{
 
         if (recogs != null) {
             for (Recognition recog : recogs) {
-                if (recog.getLeft() < 200){
+                if (recog.getLeft() < 200 && recog.getLabel() == "Marker"){
                     results[0] = results[0] +1;
 
                 }
-                if (recog.getLeft() > 200){
+                if (recog.getLeft() > 200 && recog.getLabel() == "Marker"){
                     results[1] = results[1]+ 1;
 
                 }

@@ -45,39 +45,36 @@ public class AutoController implements IController{
     }
 
     public static AutoController createController(HardwareManager hwManager, int level){
-        if (level == 1){
-            return new AutoController(new IHop[] {
-                    new DeadReckonDrive(0.5, -Math.PI/2, 100),
-                    new DeadReckonDrive(0.5, 0, 1250),
-                    new DeadReckonDrive(0.25, 0, 500),
-                    new RunSpinner(0.5, 3000),
-                    new DeadReckonDrive(0.5, Math.PI, 2200),
-                    new DropperHop(DropperActions.GOTO_1),
-                    new DeadReckonDrive(0.5, -Math.PI/2, 550),
-                    new DropperHop(DropperActions.DROP),
-                    new DeadReckonDrive(0.5, Math.PI, 300),
-                    new DeadReckonTurn(-1, 350),
-                    new DeadReckonDrive(0.5, Math.PI, 700),
-
-//                    new ImuTurn(hwManager.getImu(), new Pid(0.005,0,5), 90, 1)
-
-
-            });
+        DropperActions dropperLevel = null;
+        if (level == 1) {
+            dropperLevel = DropperActions.GOTO_1;
+        } else if (level == 2) {
+            dropperLevel = DropperActions.GOTO_2;
+        } else if (level == 3) {
+            dropperLevel = DropperActions.GOTO_3;
         }
 
-        else if (level == 2){
-            return new AutoController(new IHop[] {
-
-            });
+        if (dropperLevel == null) {
+            return new AutoController(new IHop[] {null});
         }
 
-        else if (level == 3){
-            return new AutoController(new IHop[] {
+        return new AutoController(new IHop[]{
+                new DeadReckonDrive(0.5, -Math.PI / 2, 100),
+                new DeadReckonDrive(0.5, 0, 1250),
+                new DeadReckonDrive(0.25, 0, 500),
+                new RunSpinner(0.5, 3000),
+                new DeadReckonDrive(0.5, Math.PI, 2200),
+                new DropperHop(dropperLevel),
+                new DeadReckonDrive(0.5, -Math.PI / 2, 550),
+                new DropperHop(DropperActions.DROP),
+                new DeadReckonDrive(0.5, Math.PI / 2, 300),
+                new DeadReckonTurn(1, 350),
+                new DeadReckonDrive(0.5, 0, 1000),
+                new DeadReckonDrive(1, Math.PI / 2, 700),
 
-            });
-        }
+                //                    new ImuTurn(hwManager.getImu(), new Pid(0.005,0,5), 90, 1
 
-        else return new AutoController(null);
+        });
     }
 
     private void gotoNextHop() {
