@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode;
 
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -52,7 +53,7 @@ import java.util.List;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="TFOpmode TESTING", group="Linear Opmode")
+@Autonomous(name="TFOpmode TESTING", group="Linear Opmode")
 public class TFOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {

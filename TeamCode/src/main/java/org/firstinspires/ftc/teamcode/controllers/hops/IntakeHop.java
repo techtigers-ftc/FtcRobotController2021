@@ -12,7 +12,12 @@ public class IntakeHop extends BaseHop{
 
     public IntakeHop(IntakeActions actions){
         this.intakeActions = actions;
-        this.time = 500;
+        this.time = 1500;
+    }
+
+    public IntakeHop(IntakeActions actions, int time){
+        this.intakeActions = actions;
+        this.time = time;
     }
 
     @Override

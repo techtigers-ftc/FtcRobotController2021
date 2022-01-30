@@ -21,10 +21,10 @@ public class BarcodeDetector{
         this.level = -1;
         this.hardwareMap = hardwareMap;
         this.webcamName = webcamName;
+        this.tfod = new TensorFlowObjectDetector(webcamName, hardwareMap);
     }
 
     public void scanBarcode() throws InterruptedException {
-        tfod = new TensorFlowObjectDetector(webcamName, hardwareMap);
         int aCount = 0;
         int bCount = 0;
 
@@ -63,7 +63,7 @@ public class BarcodeDetector{
                     results[0] = results[0] +1;
 
                 }
-                if (recog.getLeft() > 200 && recog.getLabel() == "Marker"){
+                if (recog.getLeft() > 200 && recog.getLabel() == "Marker"){ //  && recog.getLabel() == "Marker"
                     results[1] = results[1]+ 1;
 
                 }
@@ -73,6 +73,6 @@ public class BarcodeDetector{
     }
 
     public int getLevel(){
-        return level;
+        return this.level;
     }
 }

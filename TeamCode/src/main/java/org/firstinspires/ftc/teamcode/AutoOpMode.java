@@ -66,7 +66,6 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 public class AutoOpMode extends LinearOpMode {
     @Override
     public void runOpMode() throws InterruptedException {
-        BNO055IMU imu;
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
@@ -82,15 +81,6 @@ public class AutoOpMode extends LinearOpMode {
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
 
-        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-        parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
-        parameters.accelUnit = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
-        parameters.calibrationDataFile = "AdafruitIMUCalibration.json";
-        parameters.loggingEnabled = true;
-        parameters.loggingTag = "IMU";
-        imu = hardwareMap.get(BNO055IMU.class, "imu");
-        imu.initialize(parameters);
-
         waitForStart();
 
         barcodeDetector.scanBarcode();
@@ -104,9 +94,10 @@ public class AutoOpMode extends LinearOpMode {
             dropper.manipulate(controller);
             intake.manipulate(controller);
 
-//            telemetry.addData("Level", barcodeDetector.getLevel());
+            telemetry.addData("Level", barcodeDetector.getLevel());
             Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
             telemetry.addData("IMU", imuOrientation.firstAngle + " : " + imuOrientation.secondAngle + " : " + imuOrientation.thirdAngle);
+
             telemetry.update();
         }
     }

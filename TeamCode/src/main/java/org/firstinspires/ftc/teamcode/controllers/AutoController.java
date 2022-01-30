@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -59,21 +60,53 @@ public class AutoController implements IController{
         }
 
         return new AutoController(new IHop[]{
-                new DeadReckonDrive(0.5, -Math.PI / 2, 100),
+                new DeadReckonDrive(0.5, -Math.PI/2, 100),
                 new DeadReckonDrive(0.5, 0, 1250),
                 new DeadReckonDrive(0.25, 0, 500),
                 new RunSpinner(0.5, 3000),
-                new DeadReckonDrive(0.5, Math.PI, 2200),
-                new DropperHop(dropperLevel),
-                new DeadReckonDrive(0.5, -Math.PI / 2, 550),
+                new ParallelHop(new IHop[]{
+                        new DeadReckonDrive(0.5, Math.PI, 2500),
+                        new DropperHop(dropperLevel)
+                }),
+                new DeadReckonDrive(0.5, -Math.PI/2, 700),
                 new DropperHop(DropperActions.DROP),
-                new DeadReckonDrive(0.5, Math.PI / 2, 300),
+                new DeadReckonDrive(0.5, Math.PI/2, 300),
                 new DeadReckonTurn(1, 350),
-                new DeadReckonDrive(0.5, 0, 1000),
-                new DeadReckonDrive(1, Math.PI / 2, 700),
 
-                //                    new ImuTurn(hwManager.getImu(), new Pid(0.005,0,5), 90, 1
+                new DeadReckonDrive(0.5, 0, 1200),
 
+                new ParallelHop(new IHop[] {
+                        new DeadReckonDrive(1, 9*Math.PI/20, 800),
+                        new DropperHop(DropperActions.RECEIVE),
+                        new IntakeHop(IntakeActions.RECEIVE, 800),
+                }),
+                new DeadReckonDrive(0.5, Math.PI/2, 1700),
+                new ParallelHop(new IHop[] {
+                        new DeadReckonDrive(0.5, -Math.PI/2, 300),
+                        new IntakeHop(IntakeActions.TRANSFER, 500),
+                }),
+                new DeadReckonDrive(0.5, 0, 800),
+
+                new ParallelHop(new IHop[] {
+                        new DeadReckonDrive(1, -9*Math.PI/20, 1200),
+                        new DropperHop(DropperActions.GOTO_3),
+                }),
+                new DeadReckonDrive(0.5, Math.PI, 700),
+                new DeadReckonTurn(-1, 450),
+                new DeadReckonDrive(0.5, -Math.PI/2, 300),
+                new DropperHop(DropperActions.DROP),
+
+                new DeadReckonDrive(0.5, Math.PI/2, 250),
+                new DeadReckonTurn(1, 350),
+
+                new DeadReckonDrive(0.5, 0, 1200),
+
+                new ParallelHop(new IHop[] {
+                        new DeadReckonDrive(1, 9*Math.PI/20, 1100),
+                        new DropperHop(DropperActions.RECEIVE),
+                        new IntakeHop(IntakeActions.RECEIVE, 2500),
+                }),
+                new IntakeHop(IntakeActions.TRANSFER),
         });
     }
 
