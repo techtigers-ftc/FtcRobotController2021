@@ -81,21 +81,22 @@ public class AutoController implements IController{
                         new DropperHop(DropperActions.RECEIVE),
                         new IntakeHop(IntakeActions.RECEIVE, 800),
                 }),
-                new DeadReckonDrive(0.5, Math.PI/2, 900), // originally 1700
+                new DeadReckonDrive(0.5, Math.PI/2, 600), // originally 1700
+                new DeadReckonDrive(0.25, Math.PI/2, 800), // originally 1700
 
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
                 new ParallelHop(new IHop[] {
                         new IntakeHop(IntakeActions.TRANSFER, 800),
                         new DeadReckonDrive(0.5, 0, 800),
                 }),
-                new DeadReckonDrive(1, -9*Math.PI/20, 1400),
+                new DeadReckonDrive(0.5, -9*Math.PI/20, 2600),
 
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(0.5, Math.PI, 700),
                         new DropperHop(DropperActions.GOTO_3),
                 }),
 
-                new DeadReckonTurn(-1, 350),
+                new DeadReckonTurn(-0.5, 900),
                 new DeadReckonDrive(0.5, -Math.PI/2, 100),
                 new DropperHop(DropperActions.DROP),
                 new DeadReckonDrive(0, -Math.PI/2, 500),
@@ -106,9 +107,9 @@ public class AutoController implements IController{
                 new DeadReckonDrive(0.5, 0, 1200),
 
                 new ParallelHop(new IHop[] {
-                        new DeadReckonDrive(0.5, 9*Math.PI/20, 2150),
+                        new DeadReckonDrive(0.5, 9*Math.PI/20, 2700),
                         new DropperHop(DropperActions.RECEIVE),
-                        new IntakeHop(IntakeActions.RECEIVE, 2500),
+                        new IntakeHop(IntakeActions.RECEIVE, 2700),
                 }),
                 new IntakeHop(IntakeActions.TRANSFER),
         });
