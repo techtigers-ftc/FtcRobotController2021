@@ -4,14 +4,11 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
-import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
  * A controller that runs a set of hop Index given to it
@@ -85,10 +82,8 @@ public class AutoController implements IController{
                 new DeadReckonDrive(0.25, Math.PI/2, 800), // originally 1700
 
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
-                new ParallelHop(new IHop[] {
-                        new IntakeHop(IntakeActions.TRANSFER, 800),
-                        new DeadReckonDrive(0.5, 0, 800),
-                }),
+                new DeadReckonDrive(0.5, 0, 800),
+
                 new DeadReckonDrive(0.5, -9*Math.PI/20, 2600),
 
                 new ParallelHop(new IHop[]{
@@ -111,7 +106,6 @@ public class AutoController implements IController{
                         new DropperHop(DropperActions.RECEIVE),
                         new IntakeHop(IntakeActions.RECEIVE, 2700),
                 }),
-                new IntakeHop(IntakeActions.TRANSFER),
         });
     }
 
