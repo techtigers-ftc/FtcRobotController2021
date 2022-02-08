@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.IAction;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.MotorAction;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.ParallelAction;
+import org.firstinspires.ftc.teamcode.manipulators.servoActions.RunUntilDistanceAction;
 import org.firstinspires.ftc.teamcode.manipulators.servoActions.ServoAction;
 
 /**
@@ -56,16 +57,19 @@ public class IntakeManipulator implements IManipulator {
                         new ParallelAction(new ServoAction[]{
                                 new ServoAction(this.intakeServo, 0.03, 500),
                         }),
-                        new MotorAction(this.intakeMotor, -1, 2000)
-                };
-            case TRANSFER:
-                return new IAction[]{
+//                        new MotorAction(this.intakeMotor, -1, 2000)
+                        new RunUntilDistanceAction(this.intakeMotor, -1, 1.5),
+
                         new ParallelAction(new IAction[]{
                                 new ServoAction(this.intakeServo, 0.3, 500),
                                 new MotorAction(this.intakeMotor, -1, 100)
 
                         }),
                         new MotorAction(this.intakeMotor, 1, 1000)
+                };
+            case TRANSFER:
+                return new IAction[]{
+
                 };
             default:
                 return new IAction[0];

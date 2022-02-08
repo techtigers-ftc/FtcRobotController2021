@@ -2,7 +2,9 @@ package org.firstinspires.ftc.teamcode.utils;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.hardware.bosch.JustLoggingAccelerationIntegrator;
+import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
@@ -28,15 +30,16 @@ public class HardwareManager {
     private Telemetry telemetry;
     private WebcamName cameraName;
     private BNO055IMU imu;
+    private DistanceSensor color;
 
     private static HardwareManager instance;
 
     public HardwareManager(){}
 
     /**
-     * Initializes
-     * @param hardwareMap
-     * @param telemetry
+     * Initializes hardware
+     * @param hardwareMap The Hardware map to the robot's ports
+     * @param telemetry The telemetry for debugging
      */
 
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry){
@@ -52,6 +55,8 @@ public class HardwareManager {
         this.rightArm = hardwareMap.get(Servo.class, "right_arm");
         this.cage = hardwareMap.get(Servo.class, "cage");
         this.intake = hardwareMap.get(Servo.class, "intake_servo");
+
+        this.color = hardwareMap.get(DistanceSensor.class, "color");
 
 //        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
 //        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
@@ -150,5 +155,7 @@ public class HardwareManager {
     public WebcamName getWebcamName() {return cameraName;}
 
     public BNO055IMU getImu() {return imu;}
+
+    public DistanceSensor getColorSensor() {return color;}
 }
 
