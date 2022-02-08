@@ -4,11 +4,13 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 /**
  * A controller that runs a set of hop Index given to it
@@ -42,7 +44,7 @@ public class AutoController implements IController{
         this.gotoNextHop();
     }
 
-    public static AutoController createController(HardwareManager hwManager, int level){
+    public static AutoController createController(HardwareManager hwManager, int level, boolean isTesting){
         DropperActions dropperLevel = null;
         if (level == 1) {
             dropperLevel = DropperActions.GOTO_1;
@@ -54,6 +56,12 @@ public class AutoController implements IController{
 
         if (dropperLevel == null) {
             return new AutoController(new IHop[] {null});
+        }
+
+        if (isTesting == true){
+            return  new AutoController(new IHop[]{
+                new ImuTurn(hwManager.getImu(), new Pid(1,0,0), 0,1)
+            });
         }
 
         return new AutoController(new IHop[]{

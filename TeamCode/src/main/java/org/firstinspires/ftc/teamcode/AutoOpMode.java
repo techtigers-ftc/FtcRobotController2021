@@ -85,7 +85,7 @@ public class AutoOpMode extends LinearOpMode {
         waitForStart();
 
         barcodeDetector.scanBarcode();
-        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel());
+        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel(), false);
 
         while (opModeIsActive()) {
             controller.update();
