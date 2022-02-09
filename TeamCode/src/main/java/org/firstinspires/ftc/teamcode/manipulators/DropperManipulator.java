@@ -61,8 +61,8 @@ public class DropperManipulator implements IManipulator {
             case RECEIVE:
                 return new IAction[]{
                         new ParallelAction(new IAction[]{
-                                this.getArmAction(0.03, 500),
-                                new ServoAction(this.cageServo, 0.09, 500)
+                                this.getArmAction(0.05, 500),
+                                new ServoAction(this.cageServo, 0.11, 500)
                         })
                 };
             case GOTO_1:

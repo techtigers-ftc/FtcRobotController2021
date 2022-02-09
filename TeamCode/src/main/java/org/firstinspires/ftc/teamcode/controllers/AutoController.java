@@ -60,7 +60,8 @@ public class AutoController implements IController{
 
         if (isTesting == true){
             return  new AutoController(new IHop[]{
-                new ImuTurn(hwManager.getImu(), new Pid(1,0,0), 0,1)
+                new ImuTurn(hwManager.getImu(), new Pid(0.02,0, 1.1), 90,2),
+                    new ImuTurn(hwManager.getImu(), new Pid(10,0, 0), 90,1)
             });
         }
 
