@@ -59,10 +59,6 @@ public class ManipulatorController implements IController {
 
         } else if(gamepad.left_bumper){
             this.dropperAction = DropperActions.GOTO_SHIPPING;
-
-        } else if(gamepad.right_bumper){
-            this.dropperAction = DropperActions.DROP_ELEMENT;
-
         }
 
         // Set Intake Actions ONLY

@@ -85,15 +85,15 @@ public class AutoOpMode extends LinearOpMode {
         waitForStart();
 
         barcodeDetector.scanBarcode();
-        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel(), false);
+//        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel(), false);
 
         while (opModeIsActive()) {
-            controller.update();
-
-            driver.drive(controller);
-            spinner.manipulate(controller);
-            dropper.manipulate(controller);
-            intake.manipulate(controller);
+//            controller.update();
+//
+//            driver.drive(controller);
+//            spinner.manipulate(controller);
+//            dropper.manipulate(controller);
+//            intake.manipulate(controller);
 
             telemetry.addData("Level", barcodeDetector.getLevel());
             Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);

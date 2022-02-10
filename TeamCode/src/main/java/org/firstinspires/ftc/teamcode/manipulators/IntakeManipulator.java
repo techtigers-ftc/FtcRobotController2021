@@ -69,7 +69,7 @@ public class IntakeManipulator implements IManipulator {
                 };
             case TRANSFER:
                 return new IAction[]{
-
+                        new ServoAction(this.intakeServo, 0.3, 500)
                 };
             default:
                 return new IAction[0];

@@ -81,10 +81,10 @@ public class StartOpMode extends LinearOpMode {
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
 
-        hwManager.getIntake().setPosition(0.03);
+        hwManager.getIntake().setPosition(0.04);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
-        hwManager.getCage().setPosition(0.09);
+        hwManager.getCage().setPosition(0.17);
 
 
 
