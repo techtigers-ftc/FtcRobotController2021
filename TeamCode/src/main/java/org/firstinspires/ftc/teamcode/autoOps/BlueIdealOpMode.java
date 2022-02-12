@@ -84,7 +84,9 @@ public class BlueIdealOpMode extends BaseOpMode {
                         new DeadReckonDrive(1, 9*Math.PI/20, 800),
                         new DropperHop(DropperActions.RECEIVE),
                         new IntakeHop(IntakeActions.RECEIVE, 800),
-                })
+                }),
+                new DeadReckonDrive(0.5, Math.PI/2, 600),
+                new DeadReckonDrive(0.25, Math.PI/2, 800)
         };
     }
 }
