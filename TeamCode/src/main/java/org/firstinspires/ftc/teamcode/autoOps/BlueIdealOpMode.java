@@ -64,7 +64,7 @@ public class BlueIdealOpMode extends BaseOpMode {
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
-                new DeadReckonDrive(0.5, -Math.PI/2, 100),
+                new DeadReckonDrive(0.5, -Math.PI/2, 200),
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
                 new DeadReckonDrive(multiplier * 0.25, 0, 600),
                 new RunSpinner(multiplier * 0.5, 3000),
@@ -73,20 +73,19 @@ public class BlueIdealOpMode extends BaseOpMode {
                         new DropperHop(dropperLevel)
                 }),
 //                new DeadReckonDrive(0.5, Math.PI/2, 1000),
-                new DeadReckonDrive(multiplier * 0.5, -Math.PI/2, 600),
-                new DropperHop(DropperActions.DROP),
-                new DeadReckonDrive(multiplier * 0.5, Math.PI/2, 300),
-                new DeadReckonTurn(multiplier * 1, 350), // replace with imu drive
+                new DeadReckonDrive(multiplier * 0.5, -Math.PI/2, 300),
+                new DropperHop(DropperActions.DROP, 2000),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI/2, 250),
+                new DeadReckonTurn(multiplier, 350), // replace with imu turn
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 1500),
 
                 new ParallelHop(new IHop[] {
-                        new DeadReckonDrive(1, 9*Math.PI/20, 800),
-                        new DropperHop(DropperActions.RECEIVE),
-                        new IntakeHop(IntakeActions.RECEIVE, 800),
+                        new DeadReckonDrive(1, 9*Math.PI/20, 600),
+                        new DropperHop(DropperActions.RECEIVE, 600),
+                        new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
-                new DeadReckonDrive(0.5, Math.PI/2, 600),
-                new DeadReckonDrive(0.25, Math.PI/2, 800)
+                new DeadReckonDrive(0.25, Math.PI/2, 1700)
         };
     }
 }
