@@ -83,7 +83,7 @@ public class PIDTestController implements IController {
 
             if (gamepad.dpad_down) {
                 debounce = true;
-                turnParameters[selectorIndex] +=0.01;
+                turnParameters[selectorIndex] -=0.01;
             }
 
             if (gamepad.x) {

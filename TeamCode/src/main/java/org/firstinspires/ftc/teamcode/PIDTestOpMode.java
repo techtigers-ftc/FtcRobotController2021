@@ -64,6 +64,11 @@ public class PIDTestOpMode extends LinearOpMode {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
+        hwManager.getIntake().setPosition(0.04);
+        hwManager.getLeftArm().setPosition(0.03);
+        hwManager.getRightArm().setPosition(0.03);
+        hwManager.getCage().setPosition(0.17);
+
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
         PIDTestController driveController = new PIDTestController(gamepad1);
