@@ -20,13 +20,10 @@ public class PIDTestController implements IController {
     private double driveDirection;
     private double drivePower;
     private double turnPower;
-    private double intakePower;
-    private double spinPower;
-    private DropperActions slideAction;
     private boolean turnActive = false;
-    public int kp = 1;
-    public int ki = 0;
-    public int kd = 0;
+    public double kp = 1;
+    public double ki = 0;
+    public double kd = 0;
     private Pid pid;
     private BNO055IMU imu = HardwareManager.getInstance().getImu();
 
@@ -43,25 +40,25 @@ public class PIDTestController implements IController {
      * Does all the math and sets class atributes according to the gamepad
      */
     public void update(){
-        if (gamepad.dpad_left){
-            kp++;
+        if (gamepad.right_trigger > 0){
+            kp = kp + 0.1;
         }
-        if (gamepad.dpad_right){
-            kp--;
-        }
-
-        if (gamepad.dpad_up){
-            kd++;
-        }
-        if (gamepad.dpad_down){
-            kd--;
+        if (gamepad.left_trigger > 0){
+            kp = kp - 0.1;
         }
 
         if (gamepad.right_bumper){
-            ki++;
+            kd = kd + 0.1;
         }
         if (gamepad.left_bumper){
-            ki--;
+            kd = kd - 0.1;
+        }
+
+        if (gamepad.dpad_up){
+            ki = ki + 0.1;
+        }
+        if (gamepad.dpad_down){
+            ki = ki - 0.1;
         }
 
         if (gamepad.a){
@@ -117,16 +114,17 @@ public class PIDTestController implements IController {
 
     @Override
     public double getIntakePower() {
-        return this.intakePower;
+        return 0;
     }
 
     @Override
     public double getSpinPower() {
-        return this.spinPower;
+        return 0;
     }
 
+    @Override
     public DropperActions getDropperAction() {
-        return this.slideAction;
+        return null;
     }
 
     @Override
@@ -134,7 +132,7 @@ public class PIDTestController implements IController {
         return null;
     }
 
-    public int[] getPid(){
-        return new int[]{kp, ki, kd};
+    public double[] getPid(){
+        return new double[]{kp, ki, kd};
     }
 }

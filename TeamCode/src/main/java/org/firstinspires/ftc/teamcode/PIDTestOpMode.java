@@ -79,11 +79,13 @@ public class PIDTestOpMode extends LinearOpMode {
             driveController.update();
             driver.drive(driveController);
 
-            telemetry.addData("K " + driveController.getPid()[0] + "P " + driveController.getPid()[1] + "D " + driveController.getPid()[2], null);
+            telemetry.addData("P " + driveController.getPid()[0] +
+                    " I " + driveController.getPid()[1] +
+                    " D " + driveController.getPid()[2], null);
             Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
             double f = imuOrientation.firstAngle;
-            double s = imuOrientation.firstAngle;
-            double t = imuOrientation.firstAngle;
+            double s = imuOrientation.secondAngle;
+            double t = imuOrientation.thirdAngle;
             telemetry.addData(f + " : " + s + " : " + t + " : ", null);
             telemetry.update();
         }
