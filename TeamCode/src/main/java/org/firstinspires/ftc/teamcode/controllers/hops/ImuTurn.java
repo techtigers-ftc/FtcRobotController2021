@@ -55,8 +55,8 @@ public class ImuTurn extends BaseHop {
     public void update(){
        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
        double error = imuOrientation.firstAngle - targetAngle;
-        this.turnPower = pid.computeDriveAngle(error);
-        this.isFinished = Math.abs(error) <= tolerance;
+       this.turnPower = pid.computeDriveAngle(error);
+       this.isFinished = Math.abs(error) <= tolerance;
     }
 
     /**

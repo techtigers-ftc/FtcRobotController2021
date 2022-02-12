@@ -36,17 +36,12 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
-import org.firstinspires.ftc.teamcode.controllers.DriverController;
-import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.controllers.PIDTestController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
-import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+
+import java.text.DecimalFormat;
 
 
 /**
@@ -79,14 +74,17 @@ public class PIDTestOpMode extends LinearOpMode {
             driveController.update();
             driver.drive(driveController);
 
-            telemetry.addData("P " + driveController.getPid()[0] +
-                    " I " + driveController.getPid()[1] +
-                    " D " + driveController.getPid()[2], null);
             Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-            double f = imuOrientation.firstAngle;
-            double s = imuOrientation.secondAngle;
-            double t = imuOrientation.thirdAngle;
-            telemetry.addData(f + " : " + s + " : " + t + " : ", null);
+
+            DecimalFormat round = new DecimalFormat("0.00");
+            telemetry.addData("", driveController.getSelector());
+            telemetry.addData("Kp    : ", round.format(driveController.getKp()));
+            telemetry.addData("Ki    : ", round.format(driveController.getKi()));
+            telemetry.addData("Kd    : ", round.format(driveController.getKd()));
+            telemetry.addData("Angle : ", round.format(driveController.getTargetAngle()));
+            telemetry.addData("---------------------", null);
+            telemetry.addData("Current Angle: ", imuOrientation.firstAngle);
+            telemetry.addData( "Is Running  : ", driveController.isTurning());
             telemetry.update();
         }
     }

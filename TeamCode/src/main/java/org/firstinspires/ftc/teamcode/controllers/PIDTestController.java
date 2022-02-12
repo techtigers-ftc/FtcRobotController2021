@@ -1,13 +1,8 @@
 package org.firstinspires.ftc.teamcode.controllers;
 
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.hardware.Gamepad;
-import com.qualcomm.robotcore.util.Range;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
@@ -17,99 +12,143 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
 public class PIDTestController implements IController {
 
     private Gamepad gamepad;
-    private double driveDirection;
-    private double drivePower;
-    private double turnPower;
-    private boolean turnActive = false;
-    public double kp = 1;
-    public double ki = 0;
-    public double kd = 0;
-    private Pid pid;
-    private BNO055IMU imu = HardwareManager.getInstance().getImu();
+    private ImuTurn pidTurn;
+    private int selectorIndex = 0;
+    private double[] turnParameters = new double[] { 0.0, 0.0, 0.0, 0.9 };
+    private String[] selectorValues = new String[]{"[ -- Kp -- ]", "[ -- Ki -- ]", "[ -- Kd -- ]", "[-- Target Angle --]"};
 
     /**
      * Sets up the gamepad
      */
-    public PIDTestController(Gamepad gamepad){
-
+    public PIDTestController(Gamepad gamepad) {
         this.gamepad = gamepad;
-        this.pid = new Pid(kp,ki,kd);
     }
 
     /**
      * Does all the math and sets class atributes according to the gamepad
      */
-    public void update(){
-        if (gamepad.right_trigger > 0){
-            kp = kp + 0.1;
-        }
-        if (gamepad.left_trigger > 0){
-            kp = kp - 0.1;
+    public void update() {
+        boolean debounce = false;
+
+        if (this.pidTurn != null) {
+            if (this.pidTurn.isFinished() || this.gamepad.b) {
+                this.pidTurn = null;
+            } else {
+                this.pidTurn.update();
+            }
+        } else if (gamepad.a) {
+            this.pidTurn = new ImuTurn(
+                    HardwareManager.getInstance().getImu(),
+                    new Pid(this.turnParameters[0], this.turnParameters[1], this.turnParameters[2]),
+                    turnParameters[3] * 100,
+                    2
+            );
+            this.pidTurn.start();
+            debounce = true;
+
+        } else {
+            if (gamepad.dpad_right) {
+                debounce = true;
+                this.selectorIndex = (this.selectorIndex + 1) % this.selectorValues.length;
+            }
+            if (gamepad.dpad_left) {
+                debounce = true;
+                this.selectorIndex = (this.selectorIndex + this.selectorValues.length - 1) % this.selectorValues.length;
+            }
+
+
+            if (gamepad.right_trigger > 0) {
+                debounce = true;
+                turnParameters[selectorIndex] +=0.1;
+            }
+            if (gamepad.left_trigger > 0) {
+                debounce = true;
+                turnParameters[selectorIndex] -=0.1;
+            }
+
+            if (gamepad.right_bumper) {
+                debounce = true;
+                turnParameters[selectorIndex] +=1;
+            }
+
+            if (gamepad.left_bumper) {
+                debounce = true;
+                turnParameters[selectorIndex] -=1;
+            }
+
+            if (gamepad.dpad_up) {
+                debounce = true;
+                turnParameters[selectorIndex] +=0.01;
+            }
+
+            if (gamepad.dpad_down) {
+                debounce = true;
+                turnParameters[selectorIndex] +=0.01;
+            }
+
+            if (gamepad.x) {
+                debounce = true;
+                this.turnParameters[0] = 0;
+                this.turnParameters[1] = 0;
+                this.turnParameters[2] = 0;
+            }
         }
 
-        if (gamepad.right_bumper){
-            kd = kd + 0.1;
-        }
-        if (gamepad.left_bumper){
-            kd = kd - 0.1;
-        }
-
-        if (gamepad.dpad_up){
-            ki = ki + 0.1;
-        }
-        if (gamepad.dpad_down){
-            ki = ki - 0.1;
-        }
-
-        if (gamepad.a){
-            startTurn();
-        }
-        if (gamepad.b){
-            resetTurn();
-        }
-
-        if (turnActive){
-            Orientation imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-            double error = imuOrientation.firstAngle - 90;
-            turnPower = pid.computeDriveAngle(error);
-            if (Math.abs(error) <= 2){
-                turnActive = false;
+        if (debounce) {
+            try {
+                Thread.sleep(250);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
             }
         }
     }
 
-    public void resetTurn(){
-        this.turnPower = 0;
-        this.turnActive = false;
+    /**
+     * getter for turn power
+     *
+     * @return turn power
+     */
+    public double getTurnPower() {
+        return this.pidTurn == null ? 0 : this.pidTurn.getTurnPower();
     }
 
-    public void startTurn(){
-        turnActive = true;
-        this.pid = new Pid(kp,ki,kd);
+    public boolean isTurning() {
+        return this.pidTurn != null && !this.pidTurn.isFinished();
+    }
+
+    public String getSelector() {
+        return this.selectorValues[this.selectorIndex];
+    }
+
+    public double getKp(){
+        return this.turnParameters[0];
+    }
+    public double getKi(){
+        return this.turnParameters[1];
+    }
+    public double getKd(){
+        return this.turnParameters[2];
+    }
+    public double getTargetAngle(){
+        return this.turnParameters[3] * 100;
     }
 
     /**
      * getter for the drive direction
+     *
      * @return drive direction
      */
     public double getDriveDirection() {
-        return this.driveDirection;
+        return 0;
     }
 
     /**
      * getter for drive power
+     *
      * @return drive power
      */
     public double getDrivePower() {
-        return this.drivePower;
-    }
-
-    /**
-     * getter for turn power
-     * @return turn power
-     */
-    public double getTurnPower() {
-        return this.turnPower;
+        return 0;
     }
 
     @Override
@@ -132,7 +171,4 @@ public class PIDTestController implements IController {
         return null;
     }
 
-    public double[] getPid(){
-        return new double[]{kp, ki, kd};
-    }
 }
