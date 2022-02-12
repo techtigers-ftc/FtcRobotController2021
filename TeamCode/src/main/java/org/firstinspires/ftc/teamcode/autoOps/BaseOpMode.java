@@ -27,16 +27,30 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.autoOps;
 
-import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.controllers.AutoController;
+import org.firstinspires.ftc.teamcode.controllers.DriverController;
+import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.teamcode.controllers.IController;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
+import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
+import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
+import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
+import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
+import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
@@ -45,6 +59,7 @@ import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -60,8 +75,46 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="TESTING Autonomous Opmode", group="Linear Opmode")
-public class TestingAutoOpMode extends LinearOpMode {
+@TeleOp(name="BASE", group="Linear Opmode")
+@Disabled
+public class BaseOpMode extends LinearOpMode {
+    protected int multiplier;
+
+    public BaseOpMode(String side) throws IllegalArgumentException{
+        super();
+        side = side.toLowerCase();
+
+        if (!side.equals("red") && !side.equals("blue")){
+            throw new IllegalArgumentException("Invalid Side (arg #1)");
+        }
+
+        this.multiplier = (side.equals("blue"))? 1 : -1;
+    }
+
+    protected DropperActions scanBarcode(HardwareManager hwManager) throws InterruptedException {
+        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+        barcodeDetector.scanBarcode();
+        int level = barcodeDetector.getLevel();
+
+        DropperActions dropperLevel = null;
+        if (level == 1) {
+            dropperLevel = DropperActions.GOTO_1;
+        } else if (level == 2) {
+            dropperLevel = DropperActions.GOTO_2;
+        } else if (level == 3) {
+            dropperLevel = DropperActions.GOTO_3;
+        }
+
+        if (dropperLevel == null) {
+            return DropperActions.GOTO_3;
+        }
+
+        return dropperLevel;
+    }
+
+    protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
+        return new IHop[]{};
+    }
     @Override
     public void runOpMode() throws InterruptedException {
         HardwareManager.initialize(hardwareMap, telemetry);
@@ -81,8 +134,9 @@ public class TestingAutoOpMode extends LinearOpMode {
 
         waitForStart();
 
-        barcodeDetector.scanBarcode();
-        AutoController controller = AutoController.createController(hwManager, barcodeDetector.getLevel(), true);
+        DropperActions level = this.scanBarcode(hwManager);
+        IHop[] steps = this.createHops(level, this.multiplier);
+        AutoController controller = new AutoController(steps);
 
         while (opModeIsActive()) {
             controller.update();
@@ -92,9 +146,7 @@ public class TestingAutoOpMode extends LinearOpMode {
             dropper.manipulate(controller);
             intake.manipulate(controller);
 
-            telemetry.addData("Level", barcodeDetector.getLevel());
-            Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-            telemetry.addData("IMU", imuOrientation.firstAngle + " : " + imuOrientation.secondAngle + " : " + imuOrientation.thirdAngle);
+            telemetry.addData("Level", level);
 
             telemetry.update();
         }

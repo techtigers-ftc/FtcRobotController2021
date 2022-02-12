@@ -27,39 +27,20 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.autoOps;
 
-import com.qualcomm.robotcore.eventloop.opmode.Disabled;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
-import org.firstinspires.ftc.teamcode.controllers.AutoController;
-import org.firstinspires.ftc.teamcode.controllers.DriverController;
+import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
-import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
-import org.firstinspires.ftc.teamcode.drivers.IDriver;
-import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
-import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
-import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
-import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -75,46 +56,14 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="BASE", group="Linear Opmode")
-@Disabled
-public class BaseOpMode extends LinearOpMode {
-    private String side;
-    private String option;
-
-    public BaseOpMode(String side, String option) throws IllegalArgumentException{
-        side = side.toLowerCase();
-        option = option.toLowerCase();
-
-        if (!side.equals("red") && !side.equals("blue")){
-            throw new IllegalArgumentException("Invalid Side (arg #1)");
-        }
-
-        this.side = side;
-        this.option = option;
+@Autonomous(name="Remote Tournament OpMode", group="Remote")
+public class RemoteTournamentOpMode extends BaseOpMode {
+    public RemoteTournamentOpMode() throws IllegalArgumentException {
+        super("blue");
     }
 
-    private DropperActions scanBarcode(HardwareManager hwManager) throws InterruptedException {
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
-        barcodeDetector.scanBarcode();
-        int level = barcodeDetector.getLevel();
-
-        DropperActions dropperLevel = null;
-        if (level == 1) {
-            dropperLevel = DropperActions.GOTO_1;
-        } else if (level == 2) {
-            dropperLevel = DropperActions.GOTO_2;
-        } else if (level == 3) {
-            dropperLevel = DropperActions.GOTO_3;
-        }
-
-        if (dropperLevel == null) {
-            return DropperActions.GOTO_3;
-        }
-
-        return dropperLevel;
-    }
-
-    private IHop[] createForRemoteTournament(DropperActions dropperLevel){
+    @Override
+    protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 new DeadReckonDrive(0.5, -Math.PI/2, 100),
                 new DeadReckonDrive(0.5, 0, 1050),
@@ -166,51 +115,5 @@ public class BaseOpMode extends LinearOpMode {
                         new IntakeHop(IntakeActions.RECEIVE, 2700),
                 }),
         };
-    }
-
-    private IHop[] createForTestImu(HardwareManager hwManager){
-        return new IHop[]{
-                new ImuTurn(hwManager.getImu(), new Pid(0.02,0, 1.1), 90,2),
-                new ImuTurn(hwManager.getImu(), new Pid(1,0, 0), 90,1)
-        };
-    }
-    @Override
-    public void runOpMode() throws InterruptedException {
-        HardwareManager.initialize(hardwareMap, telemetry);
-        HardwareManager hwManager = HardwareManager.getInstance();
-
-        IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
-                hwManager.getRightFront(), hwManager.getRightBack());
-        IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
-        IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
-        IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
-
-        hwManager.getIntake().setPosition(0.3);
-        hwManager.getLeftArm().setPosition(0.03);
-        hwManager.getRightArm().setPosition(0.03);
-        hwManager.getCage().setPosition(0.09);
-
-        waitForStart();
-
-        DropperActions level = this.scanBarcode(hwManager);
-        IHop[] steps = createForTestImu(hwManager);
-        AutoController controller = new AutoController(steps);
-
-//        AutoController controller = AutoController.createController(hwManager, this.scanBarcode(hwManager),
-//                false);
-
-        while (opModeIsActive()) {
-            controller.update();
-
-            driver.drive(controller);
-            spinner.manipulate(controller);
-            dropper.manipulate(controller);
-            intake.manipulate(controller);
-
-            telemetry.addData("Level", this.scanBarcode(hwManager));
-
-            telemetry.update();
-        }
     }
 }

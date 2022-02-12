@@ -16,7 +16,7 @@ public class RunUntilDistanceAction implements IAction {
     private double speed;
     private DistanceSensor colorSensor;
     private ElapsedTime debounceTime;
-    private double lastTime;
+    private ElapsedTime timeoutTimer;
     private boolean freightDetected;
     private boolean debounceTriggered;
 
@@ -43,11 +43,11 @@ public class RunUntilDistanceAction implements IAction {
         this.distance = distance;
         this.speed = speed;
         this.colorSensor = HardwareManager.getInstance().getColorSensor();
-        this.lastTime = 0;
         this.freightDetected = false;
         this.debounceTriggered = false;
 
         this.debounceTime = new ElapsedTime();
+        this.timeoutTimer = new ElapsedTime();
 
     }
 
@@ -80,6 +80,6 @@ public class RunUntilDistanceAction implements IAction {
 
     @Override
     public boolean isFinished() {
-        return this.freightDetected;
+        return (this.freightDetected || this.timeoutTimer.milliseconds() > 5000);
     }
 }
