@@ -25,6 +25,8 @@ public class ImuTurn extends BaseHop {
     private double turnPower;
     private boolean isFinished;
     private  ElapsedTime runtime;
+    private boolean firstTurnDone;
+    private  ElapsedTime settleTime;
 
     /**
      * Initializes all of the values
@@ -44,6 +46,9 @@ public class ImuTurn extends BaseHop {
         this.isFinished = false;
         this.runtime = new ElapsedTime();
         this.runtime.reset();
+        this.firstTurnDone=false;
+        this.settleTime = null;
+
         HardwareManager.getInstance().getTelemetry().addData("this has run", null);
     }
 
@@ -56,7 +61,20 @@ public class ImuTurn extends BaseHop {
        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
        double error = imuOrientation.firstAngle - targetAngle;
        this.turnPower = pid.computeDriveAngle(error);
-       this.isFinished = Math.abs(error) <= tolerance;
+       this.firstTurnDone = Math.abs(error) <= tolerance;
+
+       if(this.firstTurnDone && settleTime == null){
+           settleTime = new ElapsedTime();
+           settleTime.reset();
+       } else if(settleTime.milliseconds() >= 500){
+           if(Math.abs(error) <= tolerance){
+               isFinished = true;
+           }
+           else{
+               settleTime = null;
+               firstTurnDone = false;
+           }
+        }
     }
 
     /**
