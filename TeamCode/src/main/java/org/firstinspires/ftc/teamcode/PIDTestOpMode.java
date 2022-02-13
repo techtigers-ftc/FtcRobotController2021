@@ -36,6 +36,7 @@ import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
 import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
 import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
+import org.firstinspires.ftc.teamcode.controllers.PIDDriveTestController;
 import org.firstinspires.ftc.teamcode.controllers.PIDTestController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
@@ -71,7 +72,7 @@ public class PIDTestOpMode extends LinearOpMode {
 
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        PIDTestController driveController = new PIDTestController(gamepad1);
+        PIDDriveTestController driveController = new PIDDriveTestController(gamepad1);
 
         waitForStart();
 
