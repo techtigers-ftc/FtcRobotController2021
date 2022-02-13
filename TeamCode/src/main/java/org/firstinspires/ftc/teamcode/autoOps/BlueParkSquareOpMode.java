@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode.autoOps;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -37,9 +38,12 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -63,20 +67,22 @@ public class BlueParkSquareOpMode extends BaseOpMode {
 
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
+        BNO055IMU imu = HardwareManager.getInstance().getImu();
         return new IHop[]{
                 new DeadReckonDrive(0.5, -Math.PI/2, 200),
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 600),
+                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
                 new RunSpinner(multiplier * 0.5, 3000),
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
                 }),
-//                new DeadReckonDrive(0.5, Math.PI/2, 1000),
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), 0, 2),
+
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
                 new DropperHop(DropperActions.DROP, 2000),
-                new DeadReckonDrive(0.5, Math.PI/2, 250),
-                new DeadReckonTurn(multiplier, 350), // replace with imu turn
+                new DeadReckonDrive(0.5, Math.PI/2, 200),
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -88, 2),
 
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(0.25, -Math.PI/2, 6000),

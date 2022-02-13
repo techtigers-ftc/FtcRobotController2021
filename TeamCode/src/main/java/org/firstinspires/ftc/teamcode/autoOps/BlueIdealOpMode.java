@@ -66,7 +66,7 @@ public class BlueIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 new DeadReckonDrive(0.5, -Math.PI/2, 200),
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 600),
+                new DeadReckonDrive(multiplier * 0.25, 0, 700),
                 new RunSpinner(multiplier * 0.5, 3000),
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),

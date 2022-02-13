@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode.autoOps;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -36,9 +37,12 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -60,6 +64,7 @@ public class BlueCarouselFailSafeOpMode extends BaseOpMode {
         super("blue");
     }
 
+
     @Override
     protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) {
         return DropperActions.GOTO_3;
@@ -67,14 +72,15 @@ public class BlueCarouselFailSafeOpMode extends BaseOpMode {
 
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
+        BNO055IMU imu = HardwareManager.getInstance().getImu();
         return new IHop[]{
                 new DeadReckonDrive(0.5, -Math.PI/2, 200),
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 650), // originally 600
+                new DeadReckonDrive(multiplier * 0.25, 0, 700), // originally 600
                 new RunSpinner(multiplier * 0.5, 3000),
 
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
-                new DeadReckonTurn(multiplier, 350), // replace with imu turn
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
 
                 new DeadReckonDrive(0.25, -Math.PI/2, 1000),
 
