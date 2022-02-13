@@ -37,9 +37,12 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
+import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -64,22 +67,38 @@ public class BlueOverBarrierOpMode extends BaseOpMode {
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
-                new DeadReckonDrive(0.5, -Math.PI/2, 200),
+                // Drive to Carousel
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
+
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 700),
+                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+
+                // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
+
+                // Strafe to shipping hub and align to it
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
                 }),
-                new DeadReckonDrive(multiplier * 0.5, -Math.PI/2, 300),
-                new DropperHop(DropperActions.DROP, 2000),
-                new DeadReckonTurn(multiplier, 350), // replace with imu turn
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), 0, 2),
 
+                // Drive and Drop block
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 300, 2),
+                new DropperHop(DropperActions.DROP, 2000),
+
+                // Turn towards warehouse
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
+
+                // Drive into warehouse over barrier
                 new ParallelHop(new IHop[] {
-                        new DeadReckonDrive(0.5, Math.PI/2, 3000),
+                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                                -90, 3000, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
-                })
+                }),
+
         };
     }
 }

@@ -99,7 +99,6 @@ public class BlueIdealOpMode extends BaseOpMode {
 
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
-//                        new DeadReckonDrive(1, 9*Math.PI/20, 600),
                         new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
                                 -90, 600, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
