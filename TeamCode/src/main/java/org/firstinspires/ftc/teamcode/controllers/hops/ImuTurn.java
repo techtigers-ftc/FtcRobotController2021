@@ -25,8 +25,8 @@ public class ImuTurn extends BaseHop {
     private double turnPower;
     private boolean isFinished;
     private  ElapsedTime runtime;
-    private boolean firstTurnDone;
-    private  ElapsedTime settleTime;
+    private boolean isDebouncing;
+    private  ElapsedTime debounceTime;
 
     /**
      * Initializes all of the values
@@ -46,8 +46,8 @@ public class ImuTurn extends BaseHop {
         this.isFinished = false;
         this.runtime = new ElapsedTime();
         this.runtime.reset();
-        this.firstTurnDone=false;
-        this.settleTime = null;
+        this.isDebouncing = false;
+        this.debounceTime = new ElapsedTime();
 
         HardwareManager.getInstance().getTelemetry().addData("this has run", null);
     }
@@ -58,23 +58,25 @@ public class ImuTurn extends BaseHop {
      */
     @Override
     public void update(){
-       Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
-       double error = imuOrientation.firstAngle - targetAngle;
-       this.turnPower = pid.computeDriveAngle(error);
-       this.firstTurnDone = Math.abs(error) <= tolerance;
+        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
+        double actual = imuOrientation.firstAngle;
+        double error = actual - targetAngle;
 
-       if(this.firstTurnDone && settleTime == null){
-           settleTime = new ElapsedTime();
-           settleTime.reset();
-       } else if(settleTime.milliseconds() >= 500){
-           if(Math.abs(error) <= tolerance){
-               isFinished = true;
-           }
-           else{
-               settleTime = null;
-               firstTurnDone = false;
-           }
+        if (isDebouncing){
+            if (debounceTime.milliseconds() >= 500){
+                isDebouncing = false;
+                isFinished = isAtTarget(error)? true: false;
+            } else{
+                turnPower = 0;
+            }
+        } else if( isAtTarget(error)){
+            isDebouncing = true;
+            debounceTime.reset();
+            turnPower = 0;
+        } else{
+            this.turnPower = pid.computeDriveAngle(error);
         }
+
     }
 
     /**
@@ -105,5 +107,16 @@ public class ImuTurn extends BaseHop {
     @Override
     public double getTurnPower() {
         return this.turnPower;
+    }
+
+    private boolean isAtTarget(double error){
+        if(error > 180){
+            error = error - 360;
+        }
+        if (error < -180){
+            error = error + 360;
+        }
+
+        return  Math.abs(error) <= tolerance;
     }
 }

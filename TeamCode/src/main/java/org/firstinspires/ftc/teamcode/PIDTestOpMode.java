@@ -64,7 +64,7 @@ public class PIDTestOpMode extends LinearOpMode {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        hwManager.getIntake().setPosition(0.04);
+        hwManager.getIntake().setPosition(0.3);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.17);

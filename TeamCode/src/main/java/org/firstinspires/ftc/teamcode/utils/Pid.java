@@ -58,6 +58,12 @@ public class Pid {
      */
 
     public double computeDriveAngle(double error){
+        if(error > 180){
+            error = error - 360;
+        }
+        if (error < -180){
+            error = error + 360;
+        }
 
         double currentTime = this.runTime.milliseconds();
         double elapsedTime = currentTime - lastTime;
