@@ -29,6 +29,7 @@
 
 package org.firstinspires.ftc.teamcode.autoOps;
 
+import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -79,6 +80,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
 @Disabled
 public class BaseOpMode extends LinearOpMode {
     protected int multiplier;
+    protected BNO055IMU imu;
 
     public BaseOpMode(String side) throws IllegalArgumentException{
         super();
@@ -142,6 +144,8 @@ public class BaseOpMode extends LinearOpMode {
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
+
+        this.imu = hwManager.getImu();
 
         waitForStart();
 

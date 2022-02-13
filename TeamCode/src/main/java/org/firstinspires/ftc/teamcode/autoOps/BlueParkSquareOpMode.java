@@ -70,7 +70,6 @@ public class BlueParkSquareOpMode extends BaseOpMode {
 
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
-        BNO055IMU imu = HardwareManager.getInstance().getImu();
         return new IHop[]{
                 // Drive to Carousel
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
