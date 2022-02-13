@@ -65,54 +65,52 @@ public class RemoteTournamentOpMode extends BaseOpMode {
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
-                new DeadReckonDrive(0.5, -Math.PI/2, 100),
-                new DeadReckonDrive(0.5, 0, 1050),
-                new DeadReckonDrive(0.25, 0, 600),
-                new RunSpinner(0.5, 3000),
+                new DeadReckonDrive(0.5, -Math.PI/2, 200),
+                new DeadReckonDrive(multiplier * 0.5, 0, 1050),
+                new DeadReckonDrive(multiplier * 0.25, 0, 600),
+                new RunSpinner(multiplier * 0.5, 3000),
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, Math.PI, 2500),
+                        new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
                 }),
-                new DeadReckonDrive(0.5, Math.PI/2, 1000),
-                new DeadReckonDrive(0.5, -Math.PI/2, 600),
-                new DropperHop(DropperActions.DROP),
-                new DeadReckonDrive(0.5, Math.PI/2, 300),
-                new DeadReckonTurn(1, 350),
+//                new DeadReckonDrive(0.5, Math.PI/2, 1000),
+                new DeadReckonDrive(multiplier * 0.5, -Math.PI/2, 300),
+                new DropperHop(DropperActions.DROP, 2000),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI/2, 250),
+                new DeadReckonTurn(multiplier, 350), // replace with imu turn
 
-                new DeadReckonDrive(0.5, 0, 1500),
+                new DeadReckonDrive(multiplier * 0.5, 0, 1500),
 
                 new ParallelHop(new IHop[] {
-                        new DeadReckonDrive(1, 9*Math.PI/20, 800),
-                        new DropperHop(DropperActions.RECEIVE),
-                        new IntakeHop(IntakeActions.RECEIVE, 800),
+                        new DeadReckonDrive(1, 9*Math.PI/20, 600),
+                        new DropperHop(DropperActions.RECEIVE, 600),
+                        new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
-                new DeadReckonDrive(0.5, Math.PI/2, 600), // originally 1700
-                new DeadReckonDrive(0.25, Math.PI/2, 800), // originally 1700
-
+                new DeadReckonDrive(0.25, Math.PI/2, 1700),
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
                 new DeadReckonDrive(0.5, 0, 800),
 
                 new DeadReckonDrive(0.5, -9*Math.PI/20, 2600),
 
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, Math.PI, 700),
+                        new DeadReckonDrive(0.5, Math.PI, 400),
                         new DropperHop(DropperActions.GOTO_3),
                 }),
 
                 new DeadReckonTurn(-0.5, 900),
                 new DeadReckonDrive(0.5, -Math.PI/2, 100),
-                new DropperHop(DropperActions.DROP),
+                new DropperHop(DropperActions.DROP, 700),
                 new DeadReckonDrive(0, -Math.PI/2, 500),
 
                 new DeadReckonDrive(0.5, Math.PI/2, 250),
                 new DeadReckonTurn(1, 350),
 
-                new DeadReckonDrive(0.5, 0, 1200),
+                new DeadReckonDrive(1, 0, 600),
 
                 new ParallelHop(new IHop[] {
                         new DeadReckonDrive(0.5, 9*Math.PI/20, 2700),
                         new DropperHop(DropperActions.RECEIVE),
-                        new IntakeHop(IntakeActions.RECEIVE, 2700),
+//                        new IntakeHop(IntakeActions.RECEIVE, 2700),
                 }),
         };
     }

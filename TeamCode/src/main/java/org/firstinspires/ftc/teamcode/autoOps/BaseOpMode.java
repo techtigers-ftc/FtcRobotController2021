@@ -91,8 +91,7 @@ public class BaseOpMode extends LinearOpMode {
         this.multiplier = (side.equals("blue"))? 1 : -1;
     }
 
-    protected DropperActions scanBarcode(HardwareManager hwManager) throws InterruptedException {
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) throws InterruptedException {
         barcodeDetector.scanBarcode();
         int level = barcodeDetector.getLevel();
 
@@ -134,7 +133,7 @@ public class BaseOpMode extends LinearOpMode {
 
         waitForStart();
 
-        DropperActions level = this.scanBarcode(hwManager);
+        DropperActions level = this.scanBarcode(barcodeDetector);
         IHop[] steps = this.createHops(level, this.multiplier);
         AutoController controller = new AutoController(steps);
 

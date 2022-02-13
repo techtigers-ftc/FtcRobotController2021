@@ -36,6 +36,7 @@ import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
+import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
@@ -64,7 +65,7 @@ public class ImuTestOpMode extends BaseOpMode {
 
 
     @Override
-    protected DropperActions scanBarcode(HardwareManager hwManager) throws InterruptedException {
+    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) throws InterruptedException {
         return DropperActions.GOTO_3;
     }
 
