@@ -37,6 +37,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
@@ -74,18 +75,27 @@ public class BlueCarouselFailSafeOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         BNO055IMU imu = HardwareManager.getInstance().getImu();
         return new IHop[]{
-                new DeadReckonDrive(0.5, -Math.PI/2, 200),
+                // Drive to Carousel
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
+
                 new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 700), // originally 600
+                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+
+                // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
 
-                new DeadReckonDrive(0.5, -Math.PI/2, 300),
-                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
+                // Drive back and back into wall
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 300, 2),
+                new ImuTurn(imu, this.createTurnPid(), multiplier * -90, 2),
+                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
+                        multiplier * -90, 1000, 2),
 
-                new DeadReckonDrive(0.25, -Math.PI/2, 1000),
-
+                // Go into square and forward a little bit
                 new DeadReckonDrive(multiplier * 0.5, Math.PI, 800),
-                new DeadReckonDrive(0.5, Math.PI/2, 100),
+                new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                        -90, 100, 2)
         };
     }
 }

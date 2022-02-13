@@ -114,6 +114,18 @@ public class BaseOpMode extends LinearOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{};
     }
+
+    protected Pid createTurnPid(){
+        return new Pid(0.05, 0, 2.1);
+    }
+
+    protected Pid createDrivePid(){
+        return new Pid(0.05, 0, 5);
+    }
+
+    protected Pid createBackwardDrivePid(){
+        return new Pid(-0.05, 0, -2.1);
+    }
     @Override
     public void runOpMode() throws InterruptedException {
         HardwareManager.initialize(hardwareMap, telemetry);

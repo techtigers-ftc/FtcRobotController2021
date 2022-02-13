@@ -37,7 +37,7 @@ public class ImuTurn extends BaseHop {
      */
 
 
-    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle , double tolerance){
+    public ImuTurn(BNO055IMU imu, Pid pid, double targetAngle, double tolerance){
         this.pid = pid;
         this.imu = imu;
         this.targetAngle = targetAngle;
@@ -48,8 +48,6 @@ public class ImuTurn extends BaseHop {
         this.runtime.reset();
         this.isDebouncing = false;
         this.debounceTime = new ElapsedTime();
-
-        HardwareManager.getInstance().getTelemetry().addData("this has run", null);
     }
 
 
@@ -65,7 +63,7 @@ public class ImuTurn extends BaseHop {
         if (isDebouncing){
             if (debounceTime.milliseconds() >= 500){
                 isDebouncing = false;
-                isFinished = isAtTarget(error)? true: false;
+                isFinished = isAtTarget(error);
             } else{
                 turnPower = 0;
             }

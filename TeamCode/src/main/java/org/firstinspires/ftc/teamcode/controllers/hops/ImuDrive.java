@@ -37,7 +37,7 @@ public class ImuDrive extends BaseHop {
      */
 
 
-    public ImuDrive(BNO055IMU imu, Pid pid,double drivePower, double driveDirection, double targetAngle , double time, double tolerance){
+    public ImuDrive(BNO055IMU imu, Pid pid, double drivePower, double driveDirection, double targetAngle , double time, double tolerance){
         this.pid = pid;
         this.imu = imu;
         this.targetAngle = targetAngle;
@@ -46,7 +46,7 @@ public class ImuDrive extends BaseHop {
         this.isFinished = false;
         this.runtime = new ElapsedTime();
         this.runtime.reset();
-        this.driveDirection =driveDirection;
+        this.driveDirection = driveDirection;
         this.drivePower = drivePower;
         this.time = time;
         HardwareManager.getInstance().getTelemetry().addData("this has run", null);
@@ -60,8 +60,8 @@ public class ImuDrive extends BaseHop {
     public void update(){
        Orientation  imuOrientation = this.imu.getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
        double error = imuOrientation.firstAngle - targetAngle;
-        this.turnPower = pid.computeDriveAngle(error);
-        this.isFinished = runtime.milliseconds() >= time;
+       this.turnPower = pid.computeDriveAngle(error);
+       this.isFinished = runtime.milliseconds() >= time;
     }
 
     /**

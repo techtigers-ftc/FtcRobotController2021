@@ -83,7 +83,7 @@ public class DropperManipulator implements IManipulator {
                 return new IAction[]{
                         new ParallelAction(new IAction[]{
                                 this.getArmAction(0.45, 500),
-                                new ServoAction(this.cageServo, 0.55, 500)
+                                new ServoAction(this.cageServo, 0.58, 500)
                         })
                 };
 

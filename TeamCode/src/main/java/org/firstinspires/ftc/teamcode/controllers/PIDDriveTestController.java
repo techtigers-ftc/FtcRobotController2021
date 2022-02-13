@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.controllers;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
-import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
@@ -13,7 +12,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
 public class PIDDriveTestController implements IController {
 
     private Gamepad gamepad;
-    private ImuDrive pidTurn;
+    private ImuDrive pidDrive;
     private int selectorIndex = 0;
     private double[] turnParameters = new double[] { 0.0, 0.0, 0.0, 0.9 };
     private String[] selectorValues = new String[]{"[ -- Kp -- ]", "[ -- Ki -- ]", "[ -- Kd -- ]", "[-- Target Angle --]"};
@@ -31,23 +30,23 @@ public class PIDDriveTestController implements IController {
     public void update() {
         boolean debounce = false;
 
-        if (this.pidTurn != null) {
-            if (this.pidTurn.isFinished() || this.gamepad.b) {
-                this.pidTurn = null;
+        if (this.pidDrive != null) {
+            if (this.pidDrive.isFinished() || this.gamepad.b) {
+                this.pidDrive = null;
             } else {
-                this.pidTurn.update();
+                this.pidDrive.update();
             }
         } else if (gamepad.a) {
-            this.pidTurn = new ImuDrive(
+            this.pidDrive = new ImuDrive(
                     HardwareManager.getInstance().getImu(),
                     new Pid(this.turnParameters[0], this.turnParameters[1], this.turnParameters[2]),
-                    0.5,
-                    Math.PI/2,
+                    0.25,
+                    0,
                     turnParameters[3] * 100,
-                    1,
+                    5000,
                     2
             );
-            this.pidTurn.start();
+            this.pidDrive.start();
             debounce = true;
 
         } else {
@@ -113,11 +112,11 @@ public class PIDDriveTestController implements IController {
      * @return turn power
      */
     public double getTurnPower() {
-        return this.pidTurn == null ? 0 : this.pidTurn.getTurnPower();
+        return this.pidDrive == null ? 0 : this.pidDrive.getTurnPower();
     }
 
     public boolean isTurning() {
-        return this.pidTurn != null && !this.pidTurn.isFinished();
+        return this.pidDrive != null && !this.pidDrive.isFinished();
     }
 
     public String getSelector() {
@@ -143,7 +142,7 @@ public class PIDDriveTestController implements IController {
      * @return drive direction
      */
     public double getDriveDirection() {
-        return 0;
+        return this.pidDrive == null ? 0 : this.pidDrive.getDriveDirection();
     }
 
     /**
@@ -152,7 +151,7 @@ public class PIDDriveTestController implements IController {
      * @return drive power
      */
     public double getDrivePower() {
-        return 0;
+        return this.pidDrive == null ? 0 : this.pidDrive.getDrivePower();
     }
 
     @Override

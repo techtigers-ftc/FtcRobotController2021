@@ -29,6 +29,8 @@
 
 package org.firstinspires.ftc.teamcode.autoOps;
 
+import android.provider.ContactsContract;
+
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -38,6 +40,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
@@ -82,10 +85,11 @@ public class BlueParkSquareOpMode extends BaseOpMode {
                 new DeadReckonDrive(0.5, -Math.PI/2, 300),
                 new DropperHop(DropperActions.DROP, 2000),
                 new DeadReckonDrive(0.5, Math.PI/2, 200),
-                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -88, 2),
+                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
 
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.25, -Math.PI/2, 6000),
+                        new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
+                                multiplier * -90, 6000, 2),
                         new DropperHop(DropperActions.RECEIVE),
                 }),
 
