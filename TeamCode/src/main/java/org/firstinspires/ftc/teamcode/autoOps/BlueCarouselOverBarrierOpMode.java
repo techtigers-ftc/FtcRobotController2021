@@ -29,9 +29,6 @@
 
 package org.firstinspires.ftc.teamcode.autoOps;
 
-import android.provider.ContactsContract;
-
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -45,7 +42,6 @@ import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
@@ -62,9 +58,9 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Park Square", group="Remote")
-public class BlueParkSquareOpMode extends BaseOpMode {
-    public BlueParkSquareOpMode() throws IllegalArgumentException {
+@Autonomous(name="BLUE carousel over barrier", group="Blue")
+public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
+    public BlueCarouselOverBarrierOpMode() throws IllegalArgumentException {
         super("blue");
     }
 
@@ -93,22 +89,16 @@ public class BlueParkSquareOpMode extends BaseOpMode {
                         0, 300, 2),
                 new DropperHop(DropperActions.DROP, 2000),
 
-                // Back out and turn away from square
-                new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        0, 200, 2),
+                // Turn towards warehouse
                 new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
 
-                // Back into wall near square
-                new ParallelHop(new IHop[]{
-                        new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
-                                multiplier * -90, 6000, 2),
-                        new DropperHop(DropperActions.RECEIVE),
+                // Drive into warehouse over barrier
+                new ParallelHop(new IHop[] {
+                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                                -90, 3000, 2),
+                        new DropperHop(DropperActions.RECEIVE, 600),
                 }),
 
-                // Strafe into square and go forward a little
-                new DeadReckonDrive(multiplier * 0.5, Math.PI, 1000),
-                new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -90, 100, 2)
         };
     }
 }
