@@ -68,19 +68,57 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, 0, 1000),
+                        new DeadReckonDrive(0.5, 0, 900),
                         new DropperHop(dropperLevel, 1000)
                 }),
 
                 // Back up and drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                                0, 600, 2),
+                                0, 450, 2),
                 new DropperHop(DropperActions.DROP, 2000),
 
                 // Go forward and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
                         0, 350, 2),
-                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 5),
+                new ImuTurn(imu, createTurnPid(), multiplier * -90, 10),
+
+                // Strafe into wall
+                new DeadReckonDrive(multiplier * 0.5, 0, 1000),
+
+                // First Block
+
+                // Drive into warehouse and intake freight
+                new ParallelHop(new IHop[] {
+                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
+                                -88, 900, 2),
+                        new DropperHop(DropperActions.RECEIVE, 600),
+                        new IntakeHop(IntakeActions.RECEIVE, 600),
+                }),
+                new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
+                        -88, 1400, 2),
+
+                // Back up and strafe to wall
+                new DeadReckonDrive(1, -Math.PI/2, 250),
+                new DeadReckonDrive(1, 0, 200),
+
+                // Back out of warehouse, strafe away from wall and turn towards shipping hub
+                new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
+                        -88, 850, 2),
+                new DeadReckonDrive(0.5, Math.PI, 400),
+                new DropperHop(DropperActions.GOTO_3, 200),
+                new ImuTurn(imu, this.createTurnPid(), 0, 2),
+
+                // Back up and drop freight
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
+                new DropperHop(DropperActions.DROP, 1200),
+
+                // Back out and turn towards warehouse
+                new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                        0, 350, 2),
+                new ImuTurn(imu, createTurnPid(), multiplier * -90, 5),
+
+                // Second Block
 
                 // Strafe into wall
                 new DeadReckonDrive(multiplier * 0.5, 0, 1500),
@@ -93,36 +131,36 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -88, 1200, 2),
+                        -88, 1400, 2),
+
+                // Back up and strafe to wall
+                new DeadReckonDrive(1, -Math.PI/2, 250),
+                new DeadReckonDrive(1, 0, 200),
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
                 new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -88, 1100, 2),
+                        -88, 850, 2),
                 new DeadReckonDrive(0.5, Math.PI, 400),
-
-                new ParallelHop(new IHop[]{
-                        new ImuTurn(imu, this.createTurnPid(), 0, 2),
-                        new DropperHop(DropperActions.GOTO_3, 500),
-                }),
+                new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
 
                 // Back up and drop freight
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 100, 2),
+                        0, 200, 2),
                 new DropperHop(DropperActions.DROP, 1200),
 
                 // Back out and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
                         0, 350, 2),
-                new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 5),
+                new ImuTurn(imu, createTurnPid(), multiplier * -90, 5),
 
                 // Strafe into wall
-                new DeadReckonDrive(multiplier * 0.5, 0, 1500),
+                new DeadReckonDrive(multiplier * 0.5, 0, 1000),
 
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                                -90, 2700, 2),
-                        new DropperHop(DropperActions.RECEIVE),
+                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
+                                -88, 900, 2),
+                        new DropperHop(DropperActions.RECEIVE, 600),
                 }),
         };
     }
