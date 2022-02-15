@@ -118,15 +118,15 @@ public class BaseOpMode extends LinearOpMode {
     }
 
     protected Pid createTurnPid(){
-        return new Pid(0.05, 0, 2.1);
-    }
+        return new Pid(0.1, 0, 6.1);
+    } // 0.05, 0, 2.5
 
     protected Pid createDrivePid(){
         return new Pid(0.05, 0, 5);
     }
 
     protected Pid createBackwardDrivePid(){
-        return new Pid(-0.05, 0, -2.1);
+        return new Pid(-0.05, 0, -5);
     }
     @Override
     public void runOpMode() throws InterruptedException {

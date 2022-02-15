@@ -72,7 +72,7 @@ public class PIDTestOpMode extends LinearOpMode {
 
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        PIDDriveTestController driveController = new PIDDriveTestController(gamepad1);
+        PIDTestController driveController = new PIDTestController(gamepad1);
 
         waitForStart();
 
