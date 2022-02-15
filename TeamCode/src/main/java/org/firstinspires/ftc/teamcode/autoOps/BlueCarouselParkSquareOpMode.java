@@ -75,7 +75,7 @@ public class BlueCarouselParkSquareOpMode extends BaseOpMode {
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
                         0, 200, 2),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 1050),
+                new DeadReckonDrive(multiplier * 0.5, 0, 700),
                 new DeadReckonDrive(multiplier * 0.25, 0, 1000),
 
                 // Spin Carousel
@@ -106,7 +106,7 @@ public class BlueCarouselParkSquareOpMode extends BaseOpMode {
                 }),
 
                 // Strafe into square and go forward a little
-                new DeadReckonDrive(multiplier * 0.5, Math.PI, 1000),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI, 900),
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
                         -90, 100, 2)
         };

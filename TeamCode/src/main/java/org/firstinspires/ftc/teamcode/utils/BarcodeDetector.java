@@ -41,14 +41,14 @@ public class BarcodeDetector{
 
         if (aPct > THRESHHOLD ){
             if(bPct > THRESHHOLD){
-                this.level = 3;
+                this.level = 1;
             }
             else {
-                this.level = 2;
+                this.level = 3;
             }
         }
         else {
-            this.level = 1;
+            this.level = 2;
         }
     }
 

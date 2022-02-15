@@ -71,7 +71,7 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
                         0, 200, 2),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 1050),
+                new DeadReckonDrive(multiplier * 0.5, 0, 700),
                 new DeadReckonDrive(multiplier * 0.25, 0, 1000),
 
                 // Spin Carousel
