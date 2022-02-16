@@ -56,7 +56,7 @@ import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Carousel Fail-safe", group="Blue")
+@Autonomous(name="BLUE Warehouse Fail-safe", group="Blue")
 public class BlueWarehouseFailSafeOpMode extends BaseOpMode {
     public BlueWarehouseFailSafeOpMode() throws IllegalArgumentException {
         super("blue");
@@ -72,8 +72,8 @@ public class BlueWarehouseFailSafeOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 // Go forward and turn towards warehouse
-                new ImuDrive(imu, createDrivePid(), 0.5, -Math.PI/2,
-                        0, 500, 2),
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 300, 2),
                 new ImuTurn(imu, createTurnPid(), multiplier * -90, 10),
 
                 // Strafe into wall
@@ -81,7 +81,7 @@ public class BlueWarehouseFailSafeOpMode extends BaseOpMode {
 
                 // Go into Warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -88, 1700, 2),
+                        -88, 100, 2),
         };
     }
 }

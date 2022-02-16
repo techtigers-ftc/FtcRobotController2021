@@ -56,7 +56,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Warehouse 1 block", group="BLUE")
+@Autonomous(name="BLUE Warehouse 1 block", group="Blue")
 public class BlueWarehouseNonIdealOpMode extends BaseOpMode {
     public BlueWarehouseNonIdealOpMode() throws IllegalArgumentException {
         super("blue");
@@ -67,14 +67,14 @@ public class BlueWarehouseNonIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, 0, 900),
+                        new DeadReckonDrive(0.5, 0, 850),
                         new DropperHop(dropperLevel, 1000)
                 }),
 
                 // Back up and drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                                0, 450, 2),
-                new DropperHop(DropperActions.DROP, 2000),
+                        0, 450, 2),
+                new DropperHop(DropperActions.DROP, 800),
 
                 // Go forward and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,

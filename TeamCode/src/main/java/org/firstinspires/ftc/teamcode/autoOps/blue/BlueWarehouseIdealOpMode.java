@@ -58,7 +58,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Warehouse multi block", group="BLUE")
+@Autonomous(name="BLUE Warehouse multi-block", group="Blue")
 public class BlueWarehouseIdealOpMode extends BaseOpMode {
     public BlueWarehouseIdealOpMode() throws IllegalArgumentException {
         super("blue");
@@ -69,7 +69,7 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, 0, 900),
+                        new DeadReckonDrive(0.5, 0, 850),
                         new DropperHop(dropperLevel, 1000)
                 }),
 
@@ -91,12 +91,12 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
-                                -88, 1350, 2),
+                                -86, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -88, 1400, 2),
+                        -86, 1400, 2),
 
                 // Back up and strafe to wall
                 new DeadReckonDrive(1, -Math.PI/2, 250),
@@ -104,7 +104,7 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
                 new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -88, 850, 2),
+                        -86, 750, 2),
                 new DeadReckonDrive(0.5, Math.PI, 400),
                 new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
@@ -126,13 +126,13 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
 
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                                -88, 1800, 2),
+                        new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
+                                -86, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -88, 1400, 2),
+                        -86, 1400, 2),
 
                 // Back up and strafe to wall
                 new DeadReckonDrive(1, -Math.PI/2, 250),
@@ -140,7 +140,7 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
                 new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -88, 850, 2),
+                        -86, 750, 2),
                 new DeadReckonDrive(0.5, Math.PI, 400),
                 new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
