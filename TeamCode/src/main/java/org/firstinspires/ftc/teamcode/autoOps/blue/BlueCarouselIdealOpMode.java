@@ -27,10 +27,11 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode.autoOps;
+package org.firstinspires.ftc.teamcode.autoOps.blue;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;

@@ -27,23 +27,20 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode.autoOps;
+package org.firstinspires.ftc.teamcode.autoOps.blue;
 
-import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
+import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
+import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
-import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
+import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
-import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
-import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
 /**
@@ -59,42 +56,40 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Carousel Fail-safe", group="Blue")
-public class BlueCarouselFailSafeOpMode extends BaseOpMode {
-    public BlueCarouselFailSafeOpMode() throws IllegalArgumentException {
+@Autonomous(name="BLUE Warehouse 1 block", group="BLUE")
+public class BlueWarehouseNonIdealOpMode extends BaseOpMode {
+    public BlueWarehouseNonIdealOpMode() throws IllegalArgumentException {
         super("blue");
-    }
-
-
-    @Override
-    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) {
-        return DropperActions.GOTO_3;
     }
 
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
-                // Drive to Carousel
+                // Strafe and align with shipping hub
+                new ParallelHop(new IHop[]{
+                        new DeadReckonDrive(0.5, 0, 900),
+                        new DropperHop(dropperLevel, 1000)
+                }),
+
+                // Back up and drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 200, 2),
+                                0, 450, 2),
+                new DropperHop(DropperActions.DROP, 2000),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
-
-                // Spin Carousel
-                new RunSpinner(multiplier * 0.5, 3000),
-
-                // Drive back and back into wall
-                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 300, 2),
-                new ImuTurn(imu, this.createTurnPid(), multiplier * -90, 2),
-                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
-                        multiplier * -90, 1000, 2),
-
-                // Go into square and forward a little bit
-                new DeadReckonDrive(multiplier * 0.5, Math.PI, 800),
+                // Go forward and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -90, 100, 2)
+                        0, 350, 2),
+                new ImuTurn(imu, createTurnPid(), multiplier * -90, 10),
+
+                // Strafe into wall
+                new DeadReckonDrive(multiplier * 0.5, 0, 1000),
+
+                // Go into Warehouse
+                new ParallelHop(new IHop[] {
+                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
+                                -88, 900, 2),
+                        new DropperHop(DropperActions.RECEIVE, 600),
+                }),
         };
     }
 }
