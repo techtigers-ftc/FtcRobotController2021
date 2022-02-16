@@ -26,6 +26,12 @@ public enum DropperActions {
      */
     GOTO_3,
 
+
+    /**
+     * Move dropper to level that we can drop on the shared shipping hub
+     */
+    GOTO_SHARED_LEVEL,
+
     /**
      * Go to Custom shipping element level
      */
@@ -35,12 +41,6 @@ public enum DropperActions {
      * Go to level 3
      */
     DROP,
-
-    /**
-     * Move dropper to drop the custom shipping element
-     */
-
-    DROP_ELEMENT,
 
     /**
      * Move slide to receive

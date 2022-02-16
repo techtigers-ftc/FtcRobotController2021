@@ -52,7 +52,7 @@ public class ManipulatorController implements IController {
             this.dropperAction = DropperActions.GOTO_2;
 
         } else if (gamepad.a){
-            this.dropperAction = DropperActions.GOTO_1;
+            this.dropperAction = DropperActions.GOTO_SHARED_LEVEL;
 
         } else if (gamepad.b) {
             this.dropperAction = DropperActions.DROP;
