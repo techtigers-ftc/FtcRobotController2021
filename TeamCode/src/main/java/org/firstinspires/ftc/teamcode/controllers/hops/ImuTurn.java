@@ -61,7 +61,7 @@ public class ImuTurn extends BaseHop {
         double error = actual - targetAngle;
 
         if (isDebouncing){
-            if (debounceTime.milliseconds() >= 250){
+            if (debounceTime.milliseconds() >= 300){
                 isDebouncing = false;
                 isFinished = isAtTarget(error);
             } else{

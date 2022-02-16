@@ -75,7 +75,7 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
                 // Back up and drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
                                 0, 450, 2),
-                new DropperHop(DropperActions.DROP, 2000),
+                new DropperHop(DropperActions.DROP, 800),
 
                 // Go forward and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
@@ -89,8 +89,8 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
 
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
-                                -88, 900, 2),
+                        new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
+                                -88, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
@@ -111,22 +111,22 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
                 // Back up and drop freight
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
                         0, 200, 2),
-                new DropperHop(DropperActions.DROP, 1200),
+                new DropperHop(DropperActions.DROP, 800),
 
                 // Back out and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
                         0, 350, 2),
                 new ImuTurn(imu, createTurnPid(), multiplier * -90, 5),
 
-                // Second Block
-
                 // Strafe into wall
                 new DeadReckonDrive(multiplier * 0.5, 0, 1500),
 
+                // Second Block
+
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
-                                -88, 900, 2),
+                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                                -88, 1800, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
@@ -147,7 +147,7 @@ public class BlueWarehouseIdealOpMode extends BaseOpMode {
                 // Back up and drop freight
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
                         0, 200, 2),
-                new DropperHop(DropperActions.DROP, 1200),
+                new DropperHop(DropperActions.DROP, 800),
 
                 // Back out and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,

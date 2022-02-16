@@ -118,8 +118,9 @@ public class BaseOpMode extends LinearOpMode {
     }
 
     protected Pid createTurnPid(){
-        return new Pid(0.1, 0, 10);
-    } // 0.05, 0, 2.5
+        return new Pid(0.1, 0, 8);
+    } // 0.05, 0, 2.1
+    // 0.1, 0, 10
 
     protected Pid createDrivePid(){
         return new Pid(0.05, 0, 5);
