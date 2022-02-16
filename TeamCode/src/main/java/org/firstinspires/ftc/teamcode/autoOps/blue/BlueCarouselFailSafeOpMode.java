@@ -95,7 +95,7 @@ public class BlueCarouselFailSafeOpMode extends BaseOpMode {
                 // Go into square and forward a little bit
                 new DeadReckonDrive(multiplier * 0.5, Math.PI, 800),
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -90, 100, 2)
+                        multiplier * -90, 100, 2)
         };
     }
 }
