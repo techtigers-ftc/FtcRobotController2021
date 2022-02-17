@@ -60,6 +60,7 @@ import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.firstinspires.ftc.teamcode.utils.LeftMarkersBarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
@@ -140,7 +141,15 @@ public class BaseOpMode extends LinearOpMode {
         IManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
-        BarcodeDetector barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+
+        BarcodeDetector barcodeDetector = null;
+
+        if (this.multiplier == 1) {
+            barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+        } else {
+            barcodeDetector =  new LeftMarkersBarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+        }
+
 
         hwManager.getIntake().setPosition(0.3);
         hwManager.getLeftArm().setPosition(0.03);

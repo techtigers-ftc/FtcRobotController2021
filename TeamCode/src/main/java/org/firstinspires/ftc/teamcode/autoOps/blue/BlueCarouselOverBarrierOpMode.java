@@ -69,7 +69,7 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 // Drive to Carousel
-                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
