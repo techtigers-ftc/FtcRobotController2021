@@ -66,11 +66,11 @@ public class RedCarouselParkSquareOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 // Drive to Carousel
-                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.25, 0, 800 + (-100 * multiplier)),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
@@ -89,7 +89,7 @@ public class RedCarouselParkSquareOpMode extends BaseOpMode {
 
                 // Back out and turn away from square
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        0, 200, 2),
+                        0, 300, 2),
                 new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
 
                 // Back into wall near square
@@ -102,7 +102,7 @@ public class RedCarouselParkSquareOpMode extends BaseOpMode {
                 // Strafe into square and go forward a little
                 new DeadReckonDrive(multiplier * 0.5, Math.PI, 900),
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -90, 100, 2)
+                        multiplier * -90, 100, 2)
         };
     }
 }

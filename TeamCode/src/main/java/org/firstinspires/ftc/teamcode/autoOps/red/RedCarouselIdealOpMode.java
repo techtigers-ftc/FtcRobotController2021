@@ -68,16 +68,18 @@ public class RedCarouselIdealOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 // Drive to Carousel
-                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 200, 2),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 900), // 700
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.5, 0, 700),
+                new DeadReckonDrive(multiplier * 0.25, 0, 900 + (-100 * multiplier)),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
 
                 // Strafe to shipping hub and align to it
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
@@ -86,7 +88,7 @@ public class RedCarouselIdealOpMode extends BaseOpMode {
 
                 // Drive and Drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 300, 2),
+                        0, 250, 2),
                 new DropperHop(DropperActions.DROP, 2000),
 
                 // Back out and turn towards warehouse
@@ -99,13 +101,13 @@ public class RedCarouselIdealOpMode extends BaseOpMode {
 
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
-                                -90, 600, 2),
+                        new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
+                                multiplier * -88, 1200, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        multiplier * -90, 1700, 2),
+                        multiplier * -88, 1700, 2),
         };
     }
 }
