@@ -73,7 +73,7 @@ public class BlueCarouselIdealOpMode extends BaseOpMode {
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 800),
+                new DeadReckonDrive(multiplier * 0.25, 0, 900 + (-100 * multiplier)),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
@@ -103,12 +103,12 @@ public class BlueCarouselIdealOpMode extends BaseOpMode {
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                                -88, 1200, 2),
+                                multiplier * -88, 1200, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -88, 1700, 2),
+                        multiplier * -88, 1700, 2),
         };
     }
 }

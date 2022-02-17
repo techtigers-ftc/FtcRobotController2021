@@ -67,7 +67,7 @@ public class BlueWarehouseNonIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, 0, 850),
+                        new DeadReckonDrive(0.5, 0, 750),
                         new DropperHop(dropperLevel, 1000)
                 }),
 

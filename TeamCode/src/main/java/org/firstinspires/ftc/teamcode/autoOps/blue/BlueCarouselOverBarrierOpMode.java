@@ -73,7 +73,7 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 800),
+                new DeadReckonDrive(multiplier * 0.25, 0, 800 + (-100 * multiplier)),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
@@ -98,7 +98,7 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
                 // Drive into warehouse over barrier
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                                -90, 3000, 2),
+                                multiplier * -90, 3000, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                 }),
 

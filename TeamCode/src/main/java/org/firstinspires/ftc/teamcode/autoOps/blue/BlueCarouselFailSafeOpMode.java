@@ -80,7 +80,7 @@ public class BlueCarouselFailSafeOpMode extends BaseOpMode {
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.25, 0, 800 + (-100 * multiplier)),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),

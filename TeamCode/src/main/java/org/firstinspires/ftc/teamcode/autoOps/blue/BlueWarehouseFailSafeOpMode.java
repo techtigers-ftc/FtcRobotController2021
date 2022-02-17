@@ -81,7 +81,7 @@ public class BlueWarehouseFailSafeOpMode extends BaseOpMode {
 
                 // Go into Warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        -88, 100, 2),
+                        multiplier * -88, 100, 2),
         };
     }
 }
