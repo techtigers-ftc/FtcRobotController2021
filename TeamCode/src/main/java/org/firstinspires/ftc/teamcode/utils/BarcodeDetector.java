@@ -38,17 +38,20 @@ public class BarcodeDetector{
         double aPct = aCount/COUNT;
         double bPct = bCount/COUNT;
 
+        this.level = this.calculateLevel(aPct>THRESHHOLD, bPct>THRESHHOLD);
+    }
 
-        if (aPct > THRESHHOLD ){
-            if(bPct > THRESHHOLD){
-                this.level = 1;
+    protected int calculateLevel(boolean aDetected, boolean bDetected) {
+        if (aDetected){
+            if(bDetected){
+                return 1;
             }
             else {
-                this.level = 3;
+                return 3;
             }
         }
         else {
-            this.level = 2;
+            return 2;
         }
     }
 
