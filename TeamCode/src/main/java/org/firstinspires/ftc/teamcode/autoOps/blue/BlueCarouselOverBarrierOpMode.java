@@ -73,12 +73,14 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
                         0, 200, 2),
 
                 new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.25, 0, 800),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
 
                 // Strafe to shipping hub and align to it
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
@@ -87,7 +89,7 @@ public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
 
                 // Drive and Drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 300, 2),
+                        0, 250, 2),
                 new DropperHop(DropperActions.DROP, 2000),
 
                 // Turn towards warehouse
