@@ -66,7 +66,7 @@ public class RedWarehouseNonIdealOpMode extends BaseOpMode {
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, 0, 1250),
-                        new DropperHop(dropperLevel, 1000)
+                        new DropperHop(dropperLevel, 500)
                 }),
 
                 // Back up and drop block
@@ -84,8 +84,8 @@ public class RedWarehouseNonIdealOpMode extends BaseOpMode {
 
                 // Go into Warehouse
                 new ParallelHop(new IHop[] {
-                        new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
-                                multiplier * -88, 900, 2),
+                        new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
+                                multiplier * -86, 1100, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                 }),
         };
