@@ -71,8 +71,8 @@ public class RedCarouselIdealOpMode extends BaseOpMode {
                 new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 200, 2),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 700),
-                new DeadReckonDrive(multiplier * 0.25, 0, 900 + (-100 * multiplier)),
+                new DeadReckonDrive(multiplier * 0.5, 0, 800 + (-100 * multiplier)), // 700 blue, 900 red
+                new DeadReckonDrive(multiplier * 0.25, 0, 900),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),

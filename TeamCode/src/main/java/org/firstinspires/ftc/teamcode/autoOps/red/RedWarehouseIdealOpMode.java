@@ -67,8 +67,8 @@ public class RedWarehouseIdealOpMode extends BaseOpMode {
         return new IHop[]{
                 // Strafe and align with shipping hub
                 new ParallelHop(new IHop[]{
-                        new DeadReckonDrive(0.5, 0, 750),
-                        new DropperHop(dropperLevel, 1000)
+                        new DeadReckonDrive(multiplier * 0.5, 0, 1250),
+                        new DropperHop(dropperLevel, 500)
                 }),
 
                 // Back up and drop block
@@ -89,21 +89,21 @@ public class RedWarehouseIdealOpMode extends BaseOpMode {
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
-                                -86, 1350, 2),
+                                multiplier * -86, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -86, 1400, 2),
+                        multiplier * -86, 1400, 2),
 
                 // Back up and strafe to wall
                 new DeadReckonDrive(1, -Math.PI/2, 250),
-                new DeadReckonDrive(1, 0, 200),
+                new DeadReckonDrive(multiplier * 1, 0, 200),
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
-                new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -86, 750, 2),
-                new DeadReckonDrive(0.5, Math.PI, 400),
+                new ImuDrive(imu, createBackwardDrivePid(), 0.75, -Math.PI/2,
+                        multiplier * -86, 1000, 2),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI, 400),
                 new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
 
@@ -125,21 +125,21 @@ public class RedWarehouseIdealOpMode extends BaseOpMode {
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
-                                -86, 1350, 2),
+                                multiplier * -86, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -86, 1400, 2),
+                        multiplier * -86, 1400, 2),
 
                 // Back up and strafe to wall
                 new DeadReckonDrive(1, -Math.PI/2, 250),
-                new DeadReckonDrive(1, 0, 200),
+                new DeadReckonDrive(multiplier * 1, 0, 200),
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
-                new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -86, 750, 2),
-                new DeadReckonDrive(0.5, Math.PI, 400),
+                new ImuDrive(imu, createBackwardDrivePid(), 0.75, -Math.PI/2,
+                        multiplier * -86, 1000, 2),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI, 400),
                 new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
 
@@ -154,11 +154,11 @@ public class RedWarehouseIdealOpMode extends BaseOpMode {
                 new ImuTurn(imu, createTurnPid(), multiplier * -90, 5),
 
                 // Strafe into wall
-                new DeadReckonDrive(multiplier * 0.5, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.5, 0, 1500),
 
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 1, Math.PI/2,
-                                -88, 900, 2),
+                                multiplier * -88, 900, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                 }),
         };
