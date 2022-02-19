@@ -89,8 +89,8 @@ public class DropperManipulator implements IManipulator {
             case GOTO_SHARED_LEVEL:
                 return new IAction[]{
                         new ParallelAction(new IAction[]{
-                                this.getArmAction(0.18, 500),
-                                new ServoAction(this.cageServo, 0.3, 500)
+                                this.getArmAction(0.14, 500),
+                                new ServoAction(this.cageServo, 0.35, 500)
                         })
                 };
             case GOTO_SHIPPING:
