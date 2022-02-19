@@ -56,7 +56,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Warehouse 1 block", group="Blue")
+@Autonomous(name="BLUE Warehouse One block", group="BlueWarehouse")
 public class BlueWarehouseNonIdealOpMode extends BaseOpMode {
     public BlueWarehouseNonIdealOpMode() throws IllegalArgumentException {
         super("blue");

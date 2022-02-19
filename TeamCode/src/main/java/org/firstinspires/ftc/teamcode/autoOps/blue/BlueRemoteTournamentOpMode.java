@@ -27,7 +27,7 @@
  * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-package org.firstinspires.ftc.teamcode.autoOps;
+package org.firstinspires.ftc.teamcode.autoOps.blue;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
@@ -59,9 +59,9 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="Remote Tournament OpMode", group="Remote")
-public class RemoteTournamentOpMode extends BaseOpMode {
-    public RemoteTournamentOpMode() throws IllegalArgumentException {
+@Autonomous(name="BLUE Remote Tournament", group="BlueCarousel")
+public class BlueRemoteTournamentOpMode extends BaseOpMode {
+    public BlueRemoteTournamentOpMode() throws IllegalArgumentException {
         super("blue");
     }
 
@@ -69,16 +69,18 @@ public class RemoteTournamentOpMode extends BaseOpMode {
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
         return new IHop[]{
                 // Drive to Carousel
-                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                new ImuDrive(imu, createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 200, 2),
 
-                new DeadReckonDrive(multiplier * 0.5, 0, 1050),
-                new DeadReckonDrive(multiplier * 0.25, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.5, 0, 800 + (-100 * multiplier)), // 700 blue, 900 red
+                new DeadReckonDrive(multiplier * 0.25, 0, 900),
 
                 // Spin Carousel
                 new RunSpinner(multiplier * 0.5, 3000),
 
                 // Strafe to shipping hub and align to it
+                new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        0, 200, 2),
                 new ParallelHop(new IHop[]{
                         new DeadReckonDrive(multiplier * 0.5, Math.PI, 2500),
                         new DropperHop(dropperLevel)
@@ -87,12 +89,12 @@ public class RemoteTournamentOpMode extends BaseOpMode {
 
                 // Drive and Drop block
                 new ImuDrive(imu, createBackwardDrivePid(), 0.5, -Math.PI/2,
-                        0, 300, 2),
+                        0, 250, 2),
                 new DropperHop(DropperActions.DROP, 2000),
 
                 // Back out and turn towards warehouse
                 new ImuDrive(imu, createDrivePid(), 0.5, Math.PI/2,
-                        0, 350, 2),
+                        0, 250, 2),
                 new ImuTurn(imu, new Pid(0.05, 0, 2.1), multiplier * -90, 2),
 
                 // Strafe into wall
@@ -103,21 +105,21 @@ public class RemoteTournamentOpMode extends BaseOpMode {
                 // Drive into warehouse and intake freight
                 new ParallelHop(new IHop[] {
                         new ImuDrive(imu, createDrivePid(), 0.75, Math.PI/2,
-                                -86, 1350, 2),
+                                multiplier * -86, 1350, 2),
                         new DropperHop(DropperActions.RECEIVE, 600),
                         new IntakeHop(IntakeActions.RECEIVE, 600),
                 }),
                 new ImuDrive(imu, createDrivePid(), 0.25, Math.PI/2,
-                        -86, 1400, 2),
+                        multiplier * -86, 1400, 2),
 
                 // Back up and strafe to wall
                 new DeadReckonDrive(1, -Math.PI/2, 250),
-                new DeadReckonDrive(1, 0, 200),
+                new DeadReckonDrive(multiplier, 0, 200),
 
                 // Back out of warehouse, strafe away from wall and turn towards shipping hub
-                new ImuDrive(imu, createBackwardDrivePid(), 1, -Math.PI/2,
-                        -86, 750, 2),
-                new DeadReckonDrive(0.5, Math.PI, 400),
+                new ImuDrive(imu, createBackwardDrivePid(), 0.75, -Math.PI/2,
+                        multiplier * -86, 1150, 2),
+                new DeadReckonDrive(multiplier * 0.5, Math.PI, 400),
                 new DropperHop(DropperActions.GOTO_3, 200),
                 new ImuTurn(imu, this.createTurnPid(), 0, 2),
 

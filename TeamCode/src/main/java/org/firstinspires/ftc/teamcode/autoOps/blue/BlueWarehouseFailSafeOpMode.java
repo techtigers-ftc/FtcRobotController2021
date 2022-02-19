@@ -56,7 +56,7 @@ import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Warehouse Fail-safe", group="Blue")
+@Autonomous(name="BLUE Warehouse Fail-safe", group="zFail-Safe")
 public class BlueWarehouseFailSafeOpMode extends BaseOpMode {
     public BlueWarehouseFailSafeOpMode() throws IllegalArgumentException {
         super("blue");

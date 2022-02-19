@@ -59,7 +59,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="BLUE Carousel through gap", group="Blue")
+@Autonomous(name="BLUE Carousel through gap", group="BlueCarousel")
 public class BlueCarouselIdealOpMode extends BaseOpMode {
     public BlueCarouselIdealOpMode() throws IllegalArgumentException {
         super("blue");

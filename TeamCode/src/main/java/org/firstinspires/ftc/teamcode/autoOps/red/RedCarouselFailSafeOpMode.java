@@ -54,7 +54,7 @@ import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@Autonomous(name="RED Carousel Fail-safe", group="Red")
+@Autonomous(name="RED Carousel Fail-safe", group="zFail-Safe")
 public class RedCarouselFailSafeOpMode extends BaseOpMode {
     public RedCarouselFailSafeOpMode() throws IllegalArgumentException {
         super("red");
