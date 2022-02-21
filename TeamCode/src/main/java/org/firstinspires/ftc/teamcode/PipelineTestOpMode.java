@@ -74,12 +74,14 @@ public class PipelineTestOpMode extends LinearOpMode
             @Override
             public void onOpened()
             {
+                telemetry.addLine("Opened");
                 phoneCam.startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
             }
 
             @Override
             public void onError(int errorCode)
             {
+                telemetry.addData("error", 0);
                 /*
                  * This will be called if the camera could not be opened
                  */
@@ -95,15 +97,6 @@ public class PipelineTestOpMode extends LinearOpMode
         waitForStart();
 
         while (opModeIsActive()) {
-            /*
-             * Send some stats to the telemetry
-             */
-//            telemetry.addData("Frame Count", phoneCam.getFrameCount());
-//            telemetry.addData("FPS", String.format("%.2f", phoneCam.getFps()));
-//            telemetry.addData("Total frame time ms", phoneCam.getTotalFrameTimeMs());
-//            telemetry.addData("Pipeline time ms", phoneCam.getPipelineTimeMs());
-//            telemetry.addData("Overhead time ms", phoneCam.getOverheadTimeMs());
-//            telemetry.addData("Theoretical max FPS", phoneCam.getCurrentPipelineMaxFps());
 
             telemetry.addData("Position", pipeline.getPosition());
             telemetry.update();
@@ -126,11 +119,11 @@ public class PipelineTestOpMode extends LinearOpMode
         private int position;
 
         final Rect LEFT_ROI = new Rect(
-                new Point(60, 35),
-                new Point(120, 75));
+                new Point(64, 120),
+                new Point(256, 360));
         final Rect RIGHT_ROI = new Rect(
-                new Point(140, 35),
-                new Point(200, 75));
+                new Point(384, 120),
+                new Point(576, 360));
         final double PERCENT_COLOR_THRESHOLD = 0.3;
 
 
@@ -144,21 +137,26 @@ public class PipelineTestOpMode extends LinearOpMode
         public int getPosition() {
             return this.position;
         }
+
+        public int calcPos(boolean TSEleft, boolean TSEright) {
+            if (TSEleft) {
+                return 2;
+            } else if (TSEright) {
+                return 3;
+            } else {
+                return 1;
+            }
+        }
+
         @Override
         public Mat processFrame(Mat input)
         {
             Imgproc.cvtColor(input, mat, Imgproc.COLOR_RGB2HSV);
 
-//            int width = input.cols();
-//            int height = input.rows();
-//            double[] color = input.get(height/2, width/2);
-//            this.telemetry.addData("Width", width);
-//            this.telemetry.addData("Height", height);
-//
+//            this.telemetry.addData("HUE", mat.get(mat.rows()/2, mat.cols()/2)[0]);
 
-
-            Scalar lowHSV = new Scalar(34, 50, 70);
-            Scalar highHSV = new Scalar(45, 255, 255);
+            Scalar lowHSV = new Scalar(70, 50, 70);
+            Scalar highHSV = new Scalar(130, 255, 255);
 
             Core.inRange(mat, lowHSV, highHSV, mat);
 
@@ -174,15 +172,9 @@ public class PipelineTestOpMode extends LinearOpMode
             boolean TSEleft = leftValue > PERCENT_COLOR_THRESHOLD;
             boolean TSEright = rightValue > PERCENT_COLOR_THRESHOLD;
 
-            if (TSEleft) {
-                this.position = 1;
-            } else if (TSEright) {
-                this.position = 2;
-            } else {
-                this.position = 3;
-            }
+            this.position = calcPos(TSEleft, TSEright);
 
-            return this.mat;
+            return input;
         }
 
         @Override
