@@ -28,9 +28,11 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
+import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.core.Point;
 import org.opencv.core.Scalar;
+import org.opencv.core.Rect;
 import org.opencv.imgproc.Imgproc;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraFactory;
@@ -62,7 +64,9 @@ public class PipelineTestOpMode extends LinearOpMode
         int cameraMonitorViewId = hardwareMap.appContext.getResources().getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
         phoneCam = OpenCvCameraFactory.getInstance().createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
 
-        phoneCam.setPipeline(new SamplePipeline(this.telemetry));
+        SamplePipeline pipeline = new SamplePipeline(this.telemetry);
+
+        phoneCam.setPipeline(pipeline);
         phoneCam.setViewportRenderingPolicy(OpenCvCamera.ViewportRenderingPolicy.OPTIMIZE_VIEW);
         phoneCam.setViewportRenderer(OpenCvCamera.ViewportRenderer.GPU_ACCELERATED);
         phoneCam.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener()
@@ -90,8 +94,7 @@ public class PipelineTestOpMode extends LinearOpMode
          */
         waitForStart();
 
-        while (opModeIsActive())
-        {
+        while (opModeIsActive()) {
             /*
              * Send some stats to the telemetry
              */
@@ -101,6 +104,8 @@ public class PipelineTestOpMode extends LinearOpMode
 //            telemetry.addData("Pipeline time ms", phoneCam.getPipelineTimeMs());
 //            telemetry.addData("Overhead time ms", phoneCam.getOverheadTimeMs());
 //            telemetry.addData("Theoretical max FPS", phoneCam.getCurrentPipelineMaxFps());
+
+            telemetry.addData("Position", pipeline.getPosition());
             telemetry.update();
 
             /*
@@ -118,44 +123,66 @@ public class PipelineTestOpMode extends LinearOpMode
         boolean toggleRecording = false;
         private Telemetry telemetry;
         private Mat mat;
+        private int position;
+
+        final Rect LEFT_ROI = new Rect(
+                new Point(60, 35),
+                new Point(120, 75));
+        final Rect RIGHT_ROI = new Rect(
+                new Point(140, 35),
+                new Point(200, 75));
+        final double PERCENT_COLOR_THRESHOLD = 0.3;
 
 
         public SamplePipeline(Telemetry telemetry){
             super();
             this.telemetry = telemetry;
             this.mat = new Mat();
+            this.position = 0;
         }
 
+        public int getPosition() {
+            return this.position;
+        }
         @Override
         public Mat processFrame(Mat input)
         {
-            int width = input.cols();
-            int height = input.rows();
-            double[] color = input.get(height/2, width/2);
-            this.telemetry.addData("Width", width);
-            this.telemetry.addData("Height", height);
+            Imgproc.cvtColor(input, mat, Imgproc.COLOR_RGB2HSV);
 
-            this.telemetry.addData("R", color[0]);
-            this.telemetry.addData("G", color[1]);
-            this.telemetry.addData("B", color[2]);
-            this.telemetry.addData("A", color[3]);
+//            int width = input.cols();
+//            int height = input.rows();
+//            double[] color = input.get(height/2, width/2);
+//            this.telemetry.addData("Width", width);
+//            this.telemetry.addData("Height", height);
+//
 
 
+            Scalar lowHSV = new Scalar(34, 50, 70);
+            Scalar highHSV = new Scalar(45, 255, 255);
 
-            /*
-             * Draw a simple box around the middle 1/2 of the entire frame
-             */
-            Imgproc.rectangle(
-                    input,
-                    new Point(
-                            input.cols()/2 - 20,
-                            input.rows()/2 - 20),
-                    new Point(
-                            input.cols()/2 + 20,
-                            input.rows()/2 + 20),
-                    new Scalar(0, 255, 0), 4);
+            Core.inRange(mat, lowHSV, highHSV, mat);
 
-            return input;
+            Mat left = mat.submat(LEFT_ROI);
+            Mat right = mat.submat(RIGHT_ROI);
+
+            double leftValue = Core.sumElems(left).val[0] / LEFT_ROI.area() / 255;
+            double rightValue = Core.sumElems(right).val[0] / RIGHT_ROI.area() / 255;
+
+            this.telemetry.addData("Left Value", leftValue);
+            this.telemetry.addData("Right Value", rightValue);
+
+            boolean TSEleft = leftValue > PERCENT_COLOR_THRESHOLD;
+            boolean TSEright = rightValue > PERCENT_COLOR_THRESHOLD;
+
+            if (TSEleft) {
+                this.position = 1;
+            } else if (TSEright) {
+                this.position = 2;
+            } else {
+                this.position = 3;
+            }
+
+            return this.mat;
         }
 
         @Override
