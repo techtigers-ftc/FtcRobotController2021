@@ -15,7 +15,7 @@ public class BarcodeDetector{
     HardwareMap hardwareMap;
     TensorFlowObjectDetector tfod;
     final int COUNT = 20;
-    final double THRESHHOLD = .6;
+    final double THRESHHOLD = .4;
 
     public BarcodeDetector(WebcamName webcamName, HardwareMap hardwareMap){
         this.level = -1;
@@ -59,6 +59,9 @@ public class BarcodeDetector{
         int[] results = new int[]{0,0};
 
         List<Recognition> recogs = tfod.update();
+        if (recogs.size() > 2) {
+            recogs.remove(2);
+        }
 
         if (recogs != null) {
             for (Recognition recog : recogs) {
