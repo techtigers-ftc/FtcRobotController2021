@@ -34,24 +34,9 @@ import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesOrder;
-import org.firstinspires.ftc.robotcore.external.navigation.AxesReference;
-import org.firstinspires.ftc.robotcore.external.navigation.Orientation;
 import org.firstinspires.ftc.teamcode.controllers.AutoController;
-import org.firstinspires.ftc.teamcode.controllers.DriverController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
-import org.firstinspires.ftc.teamcode.controllers.IController;
-import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
-import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
-import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
-import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonTurn;
-import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
-import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
-import org.firstinspires.ftc.teamcode.controllers.hops.RunSpinner;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
@@ -60,7 +45,6 @@ import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
-import org.firstinspires.ftc.teamcode.utils.LeftMarkersBarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
 
@@ -145,9 +129,9 @@ public class BaseOpMode extends LinearOpMode {
         BarcodeDetector barcodeDetector = null;
 
         if (this.multiplier == 1) {
-            barcodeDetector =  new BarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+            barcodeDetector =  new BarcodeDetector(hwManager, false);
         } else {
-            barcodeDetector =  new LeftMarkersBarcodeDetector(hwManager.getWebcamName(), hardwareMap);
+            barcodeDetector =  new BarcodeDetector(hwManager, true);
         }
 
 

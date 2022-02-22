@@ -11,6 +11,9 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.openftc.easyopencv.OpenCvCamera;
+import org.openftc.easyopencv.OpenCvCameraFactory;
+import org.openftc.easyopencv.OpenCvInternalCamera;
 
 /**
  * Is a manager for all of our physical devices that we connect to the robot
@@ -28,9 +31,9 @@ public class HardwareManager {
     private Servo cage;
     private Servo intake;
     private Telemetry telemetry;
-    private WebcamName cameraName;
     private BNO055IMU imu;
     private DistanceSensor color;
+    private OpenCvCamera camera;
 
     private static HardwareManager instance;
 
@@ -92,7 +95,11 @@ public class HardwareManager {
 
         this.intake.setDirection(Servo.Direction.REVERSE);
 
-        this.cameraName = hardwareMap.get(WebcamName.class, "cam");
+        int cameraMonitorViewId = hardwareMap.appContext.getResources()
+                    .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+        this.camera = OpenCvCameraFactory.getInstance()
+                    .createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
+
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
@@ -152,7 +159,7 @@ public class HardwareManager {
         return telemetry;
     }
 
-    public WebcamName getWebcamName() {return cameraName;}
+    public OpenCvCamera getCamera() {return camera;}
 
     public BNO055IMU getImu() {return imu;}
 
