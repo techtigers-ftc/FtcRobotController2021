@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.cv;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.opencv.core.Core;
 import org.opencv.core.Mat;
 import org.opencv.core.Point;
@@ -51,6 +53,9 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
         // Filter colors not in between bounds for hue.
         Core.inRange(mat, LOWER_BOUND, UPPER_BOUND, mat);
 
+        Imgproc.rectangle(input, LEFT_ROI, new Scalar(100, 0, 0));
+        Imgproc.rectangle(input, RIGHT_ROI, new Scalar(100, 0, 0));
+
         // Extract regions of interest, where we expect the shipping element to be
         Mat left = mat.submat(LEFT_ROI);
         Mat right = mat.submat(RIGHT_ROI);
@@ -72,7 +77,7 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
         left.release();
         right.release();
 
-        return input;
+        return mat;
     }
 }
 

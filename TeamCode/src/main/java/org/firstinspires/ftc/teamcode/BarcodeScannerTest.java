@@ -27,6 +27,7 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.teamcode.cv.BarcodeScannerPipeline;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.opencv.core.Core;
@@ -49,21 +50,18 @@ import org.openftc.easyopencv.PipelineRecordingParameters;
  */
 @TeleOp
 public class BarcodeScannerTest extends LinearOpMode {
-    OpenCvCamera phoneCam;
-
     @Override
     public void runOpMode() {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        BarcodeDetector detector = new BarcodeDetector(hwManager, false);
-        try {
-            detector.scanBarcode();
-            telemetry.addData("Position", detector.getLevel());
-        } catch (InterruptedException ex) {
-            telemetry.addLine("Error");
-        }
+        telemetry.addLine("Opening camera");
+        openCamera(hwManager);
 
+        BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
+        hwManager.getCamera().setPipeline(pipeline);
+
+        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
 
         telemetry.addLine("Waiting for start");
         telemetry.update();
@@ -73,13 +71,56 @@ public class BarcodeScannerTest extends LinearOpMode {
          */
         waitForStart();
 
-        while (opModeIsActive()) {
-            /*
-             * For the purposes of this sample, throttle ourselves to 10Hz loop to avoid burning
-             * excess CPU cycles for no reason. (By default, telemetry is only sent to the DS at 4Hz
-             * anyway). Of course in a real OpMode you will likely not want to do this.
-             */
-            sleep(100);
+        try {
+            BarcodeDetector detector = new BarcodeDetector(pipeline, false);
+
+            while (opModeIsActive()) {
+                /*
+                 * For the purposes of this sample, throttle ourselves to 10Hz loop to avoid burning
+                 * excess CPU cycles for no reason. (By default, telemetry is only sent to the DS at 4Hz
+                 * anyway). Of course in a real OpMode you will likely not want to do this.
+                 */
+                sleep(100);
+
+                telemetry.addLine("Scanning bar code");
+                detector.scanBarcode();
+
+                telemetry.addData("Position", detector.getLevel());
+                telemetry.addData("Update---", Math.random());
+                telemetry.update();
+            }
+//        } catch (InterruptedException ex) {
+//            telemetry.addLine("Interrupted exception caught");
+        } finally {
+            telemetry.addLine("Closing camera");
+            hwManager.getCamera().stopStreaming();
+            closeCamera(hwManager);
         }
+        telemetry.update();
+    }
+
+    private static void openCamera(HardwareManager hwManager) {
+        Telemetry telemetry = hwManager.getTelemetry();
+        hwManager.getCamera().openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
+            @Override
+            public void onOpened() {
+                telemetry.addLine("Cam Newton Opened");
+            }
+
+            @Override
+            public void onError(int errorCode) {
+                telemetry.addLine("ERROR");
+            }
+        });
+    }
+
+    private static void closeCamera(HardwareManager hwManager) {
+        Telemetry telemetry = hwManager.getTelemetry();
+        hwManager.getCamera().closeCameraDeviceAsync(new OpenCvCamera.AsyncCameraCloseListener() {
+            @Override
+            public void onClose() {
+                telemetry.addLine("Cam Newton Closed");
+            }
+        });
     }
 }

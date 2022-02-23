@@ -8,6 +8,7 @@ import org.firstinspires.ftc.teamcode.cv.BarcodeScannerPipeline;
 import org.firstinspires.ftc.teamcode.cv.ShippingElementPosition;
 import org.firstinspires.ftc.teamcode.utils.TensorFlowObjectDetector;
 import org.openftc.easyopencv.OpenCvCamera;
+import org.openftc.easyopencv.OpenCvCameraRotation;
 
 import java.util.List;
 
@@ -15,35 +16,28 @@ import java.util.List;
  * Start a pipeline and use of the position detected to
  * determine the level
  */
-public class BarcodeDetector{
+public class BarcodeDetector {
     private boolean isRedAlliance;
-    private OpenCvCamera camera;
+    private BarcodeScannerPipeline pipeline;
     private final int SLEEP_DURATION = 500;
     private int level;
 
     /**
      * Initializes a new barcode detector
-     * @param manager HardwareManager
+     *
+     * @param pipeline      Reference to a properly initialized pipeline object.
      * @param isRedAlliance true if the robot is on the red alliance
      */
-    public BarcodeDetector(HardwareManager manager, boolean isRedAlliance){
-        this.camera = manager.getCamera();
+    public BarcodeDetector(BarcodeScannerPipeline pipeline, boolean isRedAlliance) {
+        this.pipeline = pipeline;
         this.isRedAlliance = isRedAlliance;
-
     }
 
     /**
      * Starts the pipeline and runs a scan until a reasonable confidence level,
      * determining the level to drop
      */
-    public void scanBarcode() throws InterruptedException {
-        BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
-
-        this.camera.setPipeline(pipeline);
-        this.camera.startStreaming(640, 480);
-
-        Thread.sleep(SLEEP_DURATION);
-
+    public void scanBarcode() {
         ShippingElementPosition position = pipeline.getPosition();
         if (isRedAlliance) {
             if (position == ShippingElementPosition.LEFT) {
@@ -67,7 +61,7 @@ public class BarcodeDetector{
     /**
      * @return the level detected by the barcode scanner
      */
-    public int getLevel(){
+    public int getLevel() {
         return this.level;
     }
 }

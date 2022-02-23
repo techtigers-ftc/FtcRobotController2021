@@ -99,7 +99,6 @@ public class HardwareManager {
                     .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
         this.camera = OpenCvCameraFactory.getInstance()
                     .createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
-
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
