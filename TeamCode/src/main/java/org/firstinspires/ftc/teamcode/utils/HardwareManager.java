@@ -7,6 +7,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
@@ -14,6 +15,8 @@ import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.openftc.easyopencv.OpenCvCamera;
 import org.openftc.easyopencv.OpenCvCameraFactory;
 import org.openftc.easyopencv.OpenCvInternalCamera;
+
+import java.util.concurrent.TimeoutException;
 
 /**
  * Is a manager for all of our physical devices that we connect to the robot
@@ -34,18 +37,17 @@ public class HardwareManager {
     private BNO055IMU imu;
     private DistanceSensor color;
     private OpenCvCamera camera;
+    private boolean isCameraReady;
 
     private static HardwareManager instance;
 
-    public HardwareManager(){}
-
     /**
      * Initializes hardware
+     *
      * @param hardwareMap The Hardware map to the robot's ports
-     * @param telemetry The telemetry for debugging
+     * @param telemetry   The telemetry for debugging
      */
-
-    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry){
+    private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry) {
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");
         this.leftBack = hardwareMap.get(DcMotor.class, "left_back");
         this.rightFront = hardwareMap.get(DcMotor.class, "right_front");
@@ -60,15 +62,6 @@ public class HardwareManager {
         this.intake = hardwareMap.get(Servo.class, "intake_servo");
 
         this.color = hardwareMap.get(DistanceSensor.class, "color");
-
-//        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-//        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
-//        parameters.accelUnit           = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
-//        parameters.calibrationDataFile = "BNO055IMUCalibration.json"; // see the calibration sample opmode
-//        parameters.loggingEnabled      = true;
-//        parameters.loggingTag          = "IMU";
-//        parameters.accelerationIntegrationAlgorithm = new JustLoggingAccelerationIntegrator();
-
 
         BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
         parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
@@ -96,22 +89,56 @@ public class HardwareManager {
         this.intake.setDirection(Servo.Direction.REVERSE);
 
         int cameraMonitorViewId = hardwareMap.appContext.getResources()
-                    .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
+                .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
         this.camera = OpenCvCameraFactory.getInstance()
-                    .createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
+                .createInternalCamera(OpenCvInternalCamera.CameraDirection.BACK, cameraMonitorViewId);
+
+        this.isCameraReady = false;
     }
 
-    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
-//        if (instance == null) {
-            instance = new HardwareManager(hardwareMap, telemetry);
-//        }
+    public static void initialize(HardwareMap hardwareMap, Telemetry telemetry) {
+        instance = new HardwareManager(hardwareMap, telemetry);
     }
 
-    public static HardwareManager getInstance(){
-        if (instance == null){
+    public static HardwareManager getInstance() {
+        if (instance == null) {
             throw new IllegalStateException("Hardware Manager has not been initialized");
         }
         return instance;
+    }
+
+    public void openCamera() {
+        this.camera.openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
+            @Override
+            public void onOpened() {
+                telemetry.addLine("Cam Newton Opened");
+                HardwareManager.getInstance().isCameraReady = true;
+            }
+
+            @Override
+            public void onError(int errorCode) {
+                telemetry.addLine("ERROR: Opening camera failed");
+            }
+        });
+    }
+
+    public void closeCamera() {
+        this.camera.closeCameraDeviceAsync(() -> telemetry.addLine("Cam Newton Closed"));
+    }
+
+    public void waitForCamera() throws TimeoutException {
+        for (int i = 0; i < 10; i++){
+            if (isCameraReady) {
+                return;
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e){
+                e.printStackTrace();
+            }
+
+        }
+        throw new TimeoutException("Cam Newton Retired AKA Camera was not initialized");
     }
 
     public DcMotor getLeftFront() {
@@ -158,10 +185,16 @@ public class HardwareManager {
         return telemetry;
     }
 
-    public OpenCvCamera getCamera() {return camera;}
+    public OpenCvCamera getCamera() {
+        return camera;
+    }
 
-    public BNO055IMU getImu() {return imu;}
+    public BNO055IMU getImu() {
+        return imu;
+    }
 
-    public DistanceSensor getColorSensor() {return color;}
+    public DistanceSensor getColorSensor() {
+        return color;
+    }
 }
 

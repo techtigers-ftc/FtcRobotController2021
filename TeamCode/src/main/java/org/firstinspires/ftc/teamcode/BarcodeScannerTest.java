@@ -43,6 +43,8 @@ import org.openftc.easyopencv.OpenCvInternalCamera;
 import org.openftc.easyopencv.OpenCvPipeline;
 import org.openftc.easyopencv.PipelineRecordingParameters;
 
+import java.util.concurrent.TimeoutException;
+
 /*
  * This sample shows use of EOCV's pipeline recording API to start/stop recording
  * when the viewport is tapped. The statistics box will turn red to indicate that
@@ -56,23 +58,24 @@ public class BarcodeScannerTest extends LinearOpMode {
         HardwareManager hwManager = HardwareManager.getInstance();
 
         telemetry.addLine("Opening camera");
-        openCamera(hwManager);
+        hwManager.openCamera();
 
-        BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
-        hwManager.getCamera().setPipeline(pipeline);
-
-        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
+        telemetry.addLine("Waiting for Cam Newton to be drafted");
+        try {
+            hwManager.waitForCamera();
+        } catch (TimeoutException e) {
+            e.printStackTrace();
+        }
 
         telemetry.addLine("Waiting for start");
         telemetry.update();
 
-        /*
-         * Wait for the user to press start on the Driver Station
-         */
-        waitForStart();
 
         try {
-            BarcodeDetector detector = new BarcodeDetector(pipeline, false);
+            BarcodeDetector detector = new BarcodeDetector(false);
+            detector.start();
+
+            waitForStart();
 
             while (opModeIsActive()) {
                 /*
@@ -89,38 +92,12 @@ public class BarcodeScannerTest extends LinearOpMode {
                 telemetry.addData("Update---", Math.random());
                 telemetry.update();
             }
-//        } catch (InterruptedException ex) {
-//            telemetry.addLine("Interrupted exception caught");
+
+            detector.stop();
         } finally {
             telemetry.addLine("Closing camera");
-            hwManager.getCamera().stopStreaming();
-            closeCamera(hwManager);
+            hwManager.getInstance().closeCamera();
         }
         telemetry.update();
-    }
-
-    private static void openCamera(HardwareManager hwManager) {
-        Telemetry telemetry = hwManager.getTelemetry();
-        hwManager.getCamera().openCameraDeviceAsync(new OpenCvCamera.AsyncCameraOpenListener() {
-            @Override
-            public void onOpened() {
-                telemetry.addLine("Cam Newton Opened");
-            }
-
-            @Override
-            public void onError(int errorCode) {
-                telemetry.addLine("ERROR");
-            }
-        });
-    }
-
-    private static void closeCamera(HardwareManager hwManager) {
-        Telemetry telemetry = hwManager.getTelemetry();
-        hwManager.getCamera().closeCameraDeviceAsync(new OpenCvCamera.AsyncCameraCloseListener() {
-            @Override
-            public void onClose() {
-                telemetry.addLine("Cam Newton Closed");
-            }
-        });
     }
 }

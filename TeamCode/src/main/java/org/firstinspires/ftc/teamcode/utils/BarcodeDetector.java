@@ -17,19 +17,17 @@ import java.util.List;
  * determine the level
  */
 public class BarcodeDetector {
+    BarcodeScannerPipeline pipeline;
     private boolean isRedAlliance;
-    private BarcodeScannerPipeline pipeline;
     private final int SLEEP_DURATION = 500;
     private int level;
 
     /**
      * Initializes a new barcode detector
      *
-     * @param pipeline      Reference to a properly initialized pipeline object.
      * @param isRedAlliance true if the robot is on the red alliance
      */
-    public BarcodeDetector(BarcodeScannerPipeline pipeline, boolean isRedAlliance) {
-        this.pipeline = pipeline;
+    public BarcodeDetector(boolean isRedAlliance) {
         this.isRedAlliance = isRedAlliance;
     }
 
@@ -39,7 +37,7 @@ public class BarcodeDetector {
      */
     public void scanBarcode() {
         ShippingElementPosition position = pipeline.getPosition();
-        if (isRedAlliance) {
+        if (!isRedAlliance) {
             if (position == ShippingElementPosition.LEFT) {
                 this.level = 2;
             } else if (position == ShippingElementPosition.RIGHT) {
@@ -56,6 +54,18 @@ public class BarcodeDetector {
                 this.level = 3;
             }
         }
+    }
+
+    public void start() {
+        OpenCvCamera camera = HardwareManager.getInstance().getCamera();
+
+        this.pipeline = new BarcodeScannerPipeline();
+        camera.setPipeline(pipeline);
+        camera.startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
+    }
+
+    public void stop() {
+        HardwareManager.getInstance().getCamera().stopStreaming();
     }
 
     /**

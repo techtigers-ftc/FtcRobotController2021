@@ -78,7 +78,7 @@ public class BaseOpMode extends LinearOpMode {
         this.multiplier = (side.equals("blue"))? 1 : -1;
     }
 
-    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) throws InterruptedException {
+    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector){
         barcodeDetector.scanBarcode();
         int level = barcodeDetector.getLevel();
 
@@ -129,9 +129,9 @@ public class BaseOpMode extends LinearOpMode {
         BarcodeDetector barcodeDetector = null;
 
         if (this.multiplier == 1) {
-            barcodeDetector =  new BarcodeDetector(hwManager, false);
+//            barcodeDetector =  new BarcodeDetector(hwManager, false);
         } else {
-            barcodeDetector =  new BarcodeDetector(hwManager, true);
+//            barcodeDetector =  new BarcodeDetector(hwManager, true);
         }
 
 
