@@ -20,14 +20,24 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
     private ShippingElementPosition position;
     private Mat mat;
     private static final Rect LEFT_ROI = new Rect(
-            new Point(64, 120),
-            new Point(256, 360));
+            new Point(64, 60),
+            new Point(256, 300));
     private static final Rect RIGHT_ROI = new Rect(
-            new Point(384, 120),
-            new Point(576, 360));
+            new Point(384, 60), // 480, 240
+            new Point(576, 300));
     private final double PERCENT_COLOR_THRESHOLD = 0.3;
+
+    // Blue
+//    private static Scalar LOWER_BOUND = new Scalar(100, 50, 70);
+//    private static Scalar UPPER_BOUND = new Scalar(120, 255, 255);
+
+    // Red
+//    private static Scalar LOWER_BOUND = new Scalar(0, 50, 70);
+//    private static Scalar UPPER_BOUND = new Scalar(20, 255, 255);
+
+    // Green
     private static Scalar LOWER_BOUND = new Scalar(70, 50, 70);
-    private static Scalar UPPER_BOUND = new Scalar(130, 255, 255);
+    private static Scalar UPPER_BOUND = new Scalar(90, 255, 255);
 
     /**
      * Initializes the barcode pipeline
@@ -53,8 +63,8 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
         // Filter colors not in between bounds for hue.
         Core.inRange(mat, LOWER_BOUND, UPPER_BOUND, mat);
 
-        Imgproc.rectangle(input, LEFT_ROI, new Scalar(100, 0, 0));
-        Imgproc.rectangle(input, RIGHT_ROI, new Scalar(100, 0, 0));
+        Imgproc.rectangle(mat, LEFT_ROI, new Scalar(100, 0, 0), 3);
+        Imgproc.rectangle(mat, RIGHT_ROI, new Scalar(100, 0, 0), 3);
 
         // Extract regions of interest, where we expect the shipping element to be
         Mat left = mat.submat(LEFT_ROI);
