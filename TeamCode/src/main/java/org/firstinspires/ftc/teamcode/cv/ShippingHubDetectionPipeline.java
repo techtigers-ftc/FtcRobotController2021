@@ -60,7 +60,7 @@ public class ShippingHubDetectionPipeline extends OpenCvPipeline {
     }
 
     public double getRightValue() {
-        return this.rightValue;
+            return this.rightValue;
     }
 
     public double getAvgValue() {

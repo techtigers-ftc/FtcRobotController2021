@@ -37,6 +37,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import org.firstinspires.ftc.teamcode.controllers.AutoController;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.cv.BarcodeScannerPipeline;
+import org.firstinspires.ftc.teamcode.cv.ShippingHubDetectionPipeline;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
@@ -46,6 +48,9 @@ import org.firstinspires.ftc.teamcode.manipulators.SpinnerManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
+import org.openftc.easyopencv.OpenCvCameraRotation;
+
+import java.util.concurrent.TimeoutException;
 
 
 /**
@@ -67,6 +72,7 @@ public class BaseOpMode extends LinearOpMode {
     protected int multiplier;
     protected BNO055IMU imu;
     protected String side;
+    protected ShippingHubDetectionPipeline shippingHubPipeline;
 
     public BaseOpMode(String side) throws IllegalArgumentException{
         super();
@@ -77,6 +83,7 @@ public class BaseOpMode extends LinearOpMode {
         }
 
         this.multiplier = (side.equals("blue"))? 1 : -1;
+        this.shippingHubPipeline = null;
     }
 
     protected DropperActions scanBarcode(BarcodeDetector barcodeDetector){
@@ -116,6 +123,10 @@ public class BaseOpMode extends LinearOpMode {
         return new Pid(-0.05, 0, -5);
     }
 
+    protected Pid createShippingHubPid(){
+        return new Pid(0.75, 0, 25);
+    }
+
     @Override
     public void runOpMode() throws InterruptedException {
         HardwareManager.initialize(hardwareMap, telemetry);
@@ -127,13 +138,24 @@ public class BaseOpMode extends LinearOpMode {
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
-        BarcodeDetector barcodeDetector = null;
-
-        if (this.multiplier == 1) {
-//            barcodeDetector =  new BarcodeDetector(hwManager, false);
-        } else {
-//            barcodeDetector =  new BarcodeDetector(hwManager, true);
+        hwManager.openCamera();
+        try {
+            hwManager.waitForCamera();
+        } catch (TimeoutException e) {
+            e.printStackTrace();
         }
+
+        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+
+        BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
+        BarcodeDetector barcodeDetector = new BarcodeDetector(this.side, pipeline);
+
+        this.shippingHubPipeline = new ShippingHubDetectionPipeline(this.side);
 
 
         hwManager.getIntake().setPosition(0.3);

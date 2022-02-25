@@ -24,10 +24,11 @@ public class BarcodeDetector {
     /**
      * Initializes a new barcode detector
      *
-     * @param isRedAlliance true if the robot is on the red alliance
+     * @param side Side robot is on
      */
-    public BarcodeDetector(boolean isRedAlliance) {
-        this.isRedAlliance = isRedAlliance;
+    public BarcodeDetector(String side, BarcodeScannerPipeline pipeline) {
+        this.isRedAlliance = side.toLowerCase() == "red";
+        this.pipeline = pipeline;
     }
 
     /**
@@ -58,13 +59,7 @@ public class BarcodeDetector {
     public void start() {
         OpenCvCamera camera = HardwareManager.getInstance().getCamera();
 
-        this.pipeline = new BarcodeScannerPipeline();
         camera.setPipeline(pipeline);
-        camera.startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
-    }
-
-    public void stop() {
-        HardwareManager.getInstance().getCamera().stopStreaming();
     }
 
     /**

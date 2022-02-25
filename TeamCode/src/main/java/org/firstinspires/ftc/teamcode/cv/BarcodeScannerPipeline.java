@@ -39,12 +39,15 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
     private static Scalar LOWER_BOUND = new Scalar(70, 50, 70);
     private static Scalar UPPER_BOUND = new Scalar(90, 255, 255);
 
+    private boolean isReady;
+
     /**
      * Initializes the barcode pipeline
      */
     public BarcodeScannerPipeline() {
         this.position = ShippingElementPosition.NONE;
         this.mat = new Mat();
+        this.isReady = false;
     }
 
     /**
@@ -57,6 +60,7 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
     @Override
     public Mat processFrame(Mat input)
     {
+        this.isReady = true;
         // Change given RGB to HSV to simplify color comparison.
         Imgproc.cvtColor(input, mat, Imgproc.COLOR_RGB2HSV);
 
@@ -88,6 +92,10 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
         right.release();
 
         return mat;
+    }
+
+    public boolean isReady(){
+        return this.isReady;
     }
 }
 

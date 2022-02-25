@@ -57,13 +57,25 @@ public class BarcodeScannerTest extends LinearOpMode {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        telemetry.addLine("Opening camera");
         hwManager.openCamera();
+        telemetry.addLine("Opening camera");
+        telemetry.update();
 
-        telemetry.addLine("Waiting for Cam Newton to be drafted");
         try {
             hwManager.waitForCamera();
         } catch (TimeoutException e) {
+            e.printStackTrace();
+        }
+        telemetry.addLine("Waiting for Cam Newton to be drafted");
+        telemetry.update();
+
+
+        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
+        telemetry.addLine("Started Stream");
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
             e.printStackTrace();
         }
 
@@ -72,19 +84,13 @@ public class BarcodeScannerTest extends LinearOpMode {
 
 
         try {
-            BarcodeDetector detector = new BarcodeDetector(false);
+            BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
+            BarcodeDetector detector = new BarcodeDetector("blue", pipeline);
             detector.start();
 
             waitForStart();
 
             while (opModeIsActive()) {
-                /*
-                 * For the purposes of this sample, throttle ourselves to 10Hz loop to avoid burning
-                 * excess CPU cycles for no reason. (By default, telemetry is only sent to the DS at 4Hz
-                 * anyway). Of course in a real OpMode you will likely not want to do this.
-                 */
-                sleep(100);
-
                 telemetry.addLine("Scanning bar code");
                 detector.scanBarcode();
 
@@ -92,8 +98,6 @@ public class BarcodeScannerTest extends LinearOpMode {
                 telemetry.addData("Update---", Math.random());
                 telemetry.update();
             }
-
-            detector.stop();
         } finally {
             telemetry.addLine("Closing camera");
             hwManager.getInstance().closeCamera();

@@ -20,8 +20,7 @@ public class DetectHubStrafeHop extends BaseHop {
     private double tolerance;
 
     private boolean isFinished;
-    private boolean isDebouncing;
-    private  ElapsedTime debounceTime;
+
 
 
     public DetectHubStrafeHop(ShippingHubDetectionPipeline pipeline, Pid pid, double tolerance){
@@ -31,11 +30,10 @@ public class DetectHubStrafeHop extends BaseHop {
         this.tolerance = tolerance;
 
         this.isFinished = false;
-        this.isDebouncing = false;
-        this.debounceTime = new ElapsedTime();
     }
 
     public void start() {
+        HardwareManager.getInstance().getCamera().setPipeline(pipeline);
         this.pid.resetPid();
     }
 
@@ -61,6 +59,7 @@ public class DetectHubStrafeHop extends BaseHop {
     private boolean isAtTarget(double error){
         return Math.abs(error) < tolerance;
     }
+
 
 }
 

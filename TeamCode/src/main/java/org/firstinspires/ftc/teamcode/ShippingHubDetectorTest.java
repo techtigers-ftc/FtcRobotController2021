@@ -34,6 +34,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.MoveUntilVisibleHop;
 import org.firstinspires.ftc.teamcode.cv.ShippingHubDetectionPipeline;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
+import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
 import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
@@ -63,40 +64,32 @@ public class ShippingHubDetectorTest extends LinearOpMode {
         } catch (TimeoutException e) {
             e.printStackTrace();
         }
+        hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
 
         try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
 
+        try {
             ShippingHubDetectionPipeline pipeline = new ShippingHubDetectionPipeline("blue");
-            hwManager.getCamera().setPipeline(pipeline);
-            hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
 
             IHop[] hops = new IHop[]{
-                    new DropperHop(DropperActions.GOTO_3),
-                    new MoveUntilVisibleHop(pipeline, 0.65, 20),
+//                    new DropperHop(DropperActions.GOTO_3),
+                    new MoveUntilVisibleHop(pipeline, 0.2, 0.25),
                     new DetectHubStrafeHop(pipeline, new Pid(0.75, 0, 25), 0.1)
             };
             AutoController controller = new AutoController(hops);
             MecanumDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                     hwManager.getRightFront(), hwManager.getRightBack());
-            IntakeManipulator intake = new IntakeManipulator(hwManager.getIntake(), hwManager.getIntakeMotor());
+            DropperManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
-            for (int i = 0; i < 5; i++) {
-                telemetry.addData("Left", pipeline.getLeftValue());
-                telemetry.addData("Right", pipeline.getRightValue());
-                telemetry.addData("Error", pipeline.getError());
-                telemetry.addLine("Waiting for start");
-                telemetry.update();
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException ex) {}
-            }
+            telemetry.addLine("Waiting for Start");
+            telemetry.update();
+
             waitForStart();
 
-            telemetry.addData("Left", pipeline.getLeftValue());
-            telemetry.addData("Right", pipeline.getRightValue());
-            telemetry.addData("Error", pipeline.getError());
-            telemetry.addLine("Waiting for start");
-            telemetry.update();
 
             while (opModeIsActive()) {
                 /*
@@ -106,8 +99,7 @@ public class ShippingHubDetectorTest extends LinearOpMode {
                  */
                 controller.update();
                 driver.drive(controller);
-                intake.manipulate(controller);
-                sleep(100);
+                dropper.manipulate(controller);
 
                 telemetry.addData("Left", pipeline.getLeftValue());
                 telemetry.addData("Right", pipeline.getRightValue());

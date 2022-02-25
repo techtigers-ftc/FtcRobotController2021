@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.controllers.hops;
 
 import org.firstinspires.ftc.teamcode.cv.ShippingHubDetectionPipeline;
+import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 
 public class MoveUntilVisibleHop extends BaseHop {
     private ShippingHubDetectionPipeline pipeline;
@@ -21,14 +22,18 @@ public class MoveUntilVisibleHop extends BaseHop {
     }
 
     public void update() {
-        this.isFinished = this.pipeline.getAvgValue() < this.target;;
+        this.isFinished = this.pipeline.getAvgValue() > this.target;;
     }
 
     public double getDriveDirection() {
-        return 3/2 * Math.PI;
+        return -Math.PI/2;
     }
 
     public double getDrivePower() {
         return this.drivePower;
+    }
+
+    public void start() {
+        HardwareManager.getInstance().getCamera().setPipeline(pipeline);
     }
 }
