@@ -30,6 +30,7 @@ public class ShippingHubDetectionPipeline extends OpenCvPipeline {
 
     private double leftValue;
     private double rightValue;
+    private double avgValue;
 
     /**
      * Initializes the barcode pipeline
@@ -62,6 +63,10 @@ public class ShippingHubDetectionPipeline extends OpenCvPipeline {
         return this.rightValue;
     }
 
+    public double getAvgValue() {
+        return this.avgValue;
+    }
+
     @Override
     public Mat processFrame(Mat input)
     {
@@ -87,6 +92,8 @@ public class ShippingHubDetectionPipeline extends OpenCvPipeline {
 
         this.leftValue = leftValue;
         this.rightValue = rightValue;
+        this.avgValue = avgValue;
+
         if (avgValue > 0.15){
             this.error = rightValue - leftValue;
         } else {

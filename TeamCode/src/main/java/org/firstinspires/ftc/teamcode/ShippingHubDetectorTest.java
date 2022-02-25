@@ -31,6 +31,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.DetectHubStrafeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.MoveUntilVisibleHop;
 import org.firstinspires.ftc.teamcode.cv.ShippingHubDetectionPipeline;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
@@ -71,6 +72,7 @@ public class ShippingHubDetectorTest extends LinearOpMode {
 
             IHop[] hops = new IHop[]{
                     new DropperHop(DropperActions.GOTO_3),
+                    new MoveUntilVisibleHop(pipeline, 0.65, 20),
                     new DetectHubStrafeHop(pipeline, new Pid(0.75, 0, 25), 0.1)
             };
             AutoController controller = new AutoController(hops);

@@ -40,10 +40,7 @@ public class DetectHubStrafeHop extends BaseHop {
     }
 
     public boolean isFinished() {
-        if (isFinished){
-            return true;
-        }
-        return false;
+        return this.isFinished;
     }
 
     public void update() {
