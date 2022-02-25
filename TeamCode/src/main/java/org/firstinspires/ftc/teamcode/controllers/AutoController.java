@@ -46,7 +46,7 @@ public class AutoController implements IController{
 
     private void gotoNextHop() {
         this.hopIndexIndex++;
-        this.currentHop = this.hops.length == this.hopIndexIndex? new NothingHop() : this.hops[AutoController.this.hopIndexIndex];
+        this.currentHop = this.hops.length == this.hopIndexIndex? new NothingHop() : this.hops[this.hopIndexIndex];
         this.currentHop.start();
     }
 

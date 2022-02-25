@@ -66,12 +66,13 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
 public class BaseOpMode extends LinearOpMode {
     protected int multiplier;
     protected BNO055IMU imu;
+    protected String side;
 
     public BaseOpMode(String side) throws IllegalArgumentException{
         super();
-        side = side.toLowerCase();
+        this.side = side.toLowerCase();
 
-        if (!side.equals("red") && !side.equals("blue")){
+        if (!this.side.equals("red") && !this.side.equals("blue")){
             throw new IllegalArgumentException("Invalid Side (arg #1)");
         }
 

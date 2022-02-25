@@ -19,7 +19,6 @@ import java.util.List;
 public class BarcodeDetector {
     BarcodeScannerPipeline pipeline;
     private boolean isRedAlliance;
-    private final int SLEEP_DURATION = 500;
     private int level;
 
     /**

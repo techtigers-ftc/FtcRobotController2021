@@ -66,7 +66,7 @@ public class BarcodeScannerPipeline extends OpenCvPipeline {
         Imgproc.rectangle(mat, LEFT_ROI, new Scalar(100, 0, 0), 3);
         Imgproc.rectangle(mat, RIGHT_ROI, new Scalar(100, 0, 0), 3);
 
-        // Extract regions of interest, where we expect the shipping element to be
+        // Extract regions of interest, where we expect the shipping hub to be
         Mat left = mat.submat(LEFT_ROI);
         Mat right = mat.submat(RIGHT_ROI);
 
