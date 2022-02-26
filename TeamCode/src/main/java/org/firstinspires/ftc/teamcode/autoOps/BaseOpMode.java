@@ -58,15 +58,15 @@ import java.util.concurrent.TimeoutException;
  * the autonomous or the teleop period of an FTC match. The names of OpModes appear on the menu
  * of the FTC Driver Station. When an selection is made from the menu, the corresponding OpMode
  * class is instantiated on the Robot Controller and executed.
- *
+ * <p>
  * This particular OpMode just executes a basic Tank Drive Teleop for a two wheeled robot
  * It includes all the skeletal structure that all linear OpModes contain.
- *
+ * <p>
  * Use Android Studios to Copy this Class, and Paste it into your team's code folder with a new name.
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="BASE", group="Linear Opmode")
+@TeleOp(name = "BASE", group = "Linear Opmode")
 @Disabled
 public class BaseOpMode extends LinearOpMode {
     protected int multiplier;
@@ -74,19 +74,19 @@ public class BaseOpMode extends LinearOpMode {
     protected String side;
     protected ShippingHubDetectionPipeline shippingHubPipeline;
 
-    public BaseOpMode(String side) throws IllegalArgumentException{
+    public BaseOpMode(String side) throws IllegalArgumentException {
         super();
         this.side = side.toLowerCase();
 
-        if (!this.side.equals("red") && !this.side.equals("blue")){
+        if (!this.side.equals("red") && !this.side.equals("blue")) {
             throw new IllegalArgumentException("Invalid Side (arg #1)");
         }
 
-        this.multiplier = (side.equals("blue"))? 1 : -1;
+        this.multiplier = (side.equals("blue")) ? 1 : -1;
         this.shippingHubPipeline = null;
     }
 
-    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector){
+    protected DropperActions getDropperAction(BarcodeDetector barcodeDetector) {
         barcodeDetector.scanBarcode();
         int level = barcodeDetector.getLevel();
 
@@ -106,24 +106,24 @@ public class BaseOpMode extends LinearOpMode {
         return dropperLevel;
     }
 
-    protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
+    protected IHop[] createHops(DropperActions dropperLevel, int multiplier) {
         return new IHop[]{};
     }
 
-    protected Pid createTurnPid(){
+    protected Pid createTurnPid() {
         return new Pid(0.1, 0, 8);
     } // 0.05, 0, 2.1
     // 0.1, 0, 10
 
-    protected Pid createDrivePid(){
+    protected Pid createDrivePid() {
         return new Pid(0.05, 0, 5);
     }
 
-    protected Pid createBackwardDrivePid(){
+    protected Pid createBackwardDrivePid() {
         return new Pid(-0.05, 0, -5);
     }
 
-    protected Pid createShippingHubPid(){
+    protected Pid createShippingHubPid() {
         return new Pid(0.75, 0, 25);
     }
 
@@ -138,50 +138,73 @@ public class BaseOpMode extends LinearOpMode {
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
+        // Set reference to the IMU
+        this.imu = hwManager.getImu();
+
+        // Open camera and wait for it to be ready
         hwManager.openCamera();
+        this.telemetry.addLine("Waiting for camera");
+        this.telemetry.update();
         try {
             hwManager.waitForCamera();
         } catch (TimeoutException e) {
             e.printStackTrace();
         }
+        this.telemetry.addLine("Camera opened");
+        this.telemetry.update();
 
+        // Start streaming camera and wait for it to be ready
+        this.telemetry.addLine("Waiting for stream");
+        this.telemetry.update();
         hwManager.getCamera().startStreaming(640, 480, OpenCvCameraRotation.SIDEWAYS_LEFT);
         try {
             Thread.sleep(3000);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        this.telemetry.addLine("Camera ready");
+        this.telemetry.update();
 
-        BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
-        BarcodeDetector barcodeDetector = new BarcodeDetector(this.side, pipeline);
-
-        this.shippingHubPipeline = new ShippingHubDetectionPipeline(this.side);
-
-
-        hwManager.getIntake().setPosition(0.3);
+        // Initialize starting manipulator positions
+        hwManager.getIntake().setPosition(0.6);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.09);
 
-        this.imu = hwManager.getImu();
+        try {
 
-        waitForStart();
+            // Initialize barcode detector and pipeline
+            BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
+            hwManager.getCamera().setPipeline(pipeline);
 
-        DropperActions level = this.scanBarcode(barcodeDetector);
-        IHop[] steps = this.createHops(level, this.multiplier);
-        AutoController controller = new AutoController(steps);
+            waitForStart();
 
-        while (opModeIsActive()) {
-            controller.update();
+            BarcodeDetector barcodeDetector = new BarcodeDetector(this.side, pipeline);
+            DropperActions level = this.getDropperAction(barcodeDetector);
 
-            driver.drive(controller);
-            spinner.manipulate(controller);
-            dropper.manipulate(controller);
-            intake.manipulate(controller);
+            // Initialize shipping hub detection pipeline
+            this.shippingHubPipeline = new ShippingHubDetectionPipeline(this.side);
+            hwManager.getCamera().setPipeline(this.shippingHubPipeline);
 
-            telemetry.addData("Level", level);
+            IHop[] steps = this.createHops(level, this.multiplier);
+            AutoController controller = new AutoController(steps);
 
+            while (opModeIsActive()) {
+                controller.update();
+
+                driver.drive(controller);
+                spinner.manipulate(controller);
+                dropper.manipulate(controller);
+                intake.manipulate(controller);
+
+                telemetry.addData("Level", level);
+
+                telemetry.update();
+            }
+        } finally {
+            telemetry.addLine("Closing camera");
             telemetry.update();
+            hwManager.getInstance().closeCamera();
         }
     }
 }

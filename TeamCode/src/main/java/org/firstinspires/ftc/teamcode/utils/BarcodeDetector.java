@@ -56,12 +56,6 @@ public class BarcodeDetector {
         }
     }
 
-    public void start() {
-        OpenCvCamera camera = HardwareManager.getInstance().getCamera();
-
-        camera.setPipeline(pipeline);
-    }
-
     /**
      * @return the level detected by the barcode scanner
      */

@@ -85,8 +85,8 @@ public class BarcodeScannerTest extends LinearOpMode {
 
         try {
             BarcodeScannerPipeline pipeline = new BarcodeScannerPipeline();
+            hwManager.getCamera().setPipeline(pipeline);
             BarcodeDetector detector = new BarcodeDetector("blue", pipeline);
-            detector.start();
 
             waitForStart();
 

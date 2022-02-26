@@ -35,12 +35,14 @@ import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.DetectHubStrafeHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.DriveAndIntakeBlockHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.DropperHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.IntakeHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.MoveUntilVisibleHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
 import org.firstinspires.ftc.teamcode.utils.HopBuilder;
 
@@ -66,14 +68,95 @@ public class BlueWarehouseOpMode extends BaseOpMode {
 
     @Override
     protected IHop[] createHops(DropperActions dropperLevel, int multiplier){
-        HopBuilder builder = new HopBuilder();
+//        HopBuilder builder = new HopBuilder();
 //        return builder.add(new MoveUntilVisibleHop(this.shippingHubPipeline, 0.2, 0.25))
 //                .add(new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.1))
 //                .build();
 
         return new IHop[]{
-                new MoveUntilVisibleHop(this.shippingHubPipeline, 0.2, 0.25),
-                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.1)
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
+                        0, 250, 2),
+                new ImuTurn(imu, this.createTurnPid(), -25, 2),
+                new MoveUntilVisibleHop(this.shippingHubPipeline, 0.175, 0.25),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DropperHop(dropperLevel, 500),
+                new DeadReckonDrive(0.5, -Math.PI/2, 175),
+                new DropperHop(DropperActions.DROP),
+
+                // Drop barcode block
+
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        -25, 800, 2),
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                -90, 1000, 2),
+                new DeadReckonDrive(0.6, 0, 1000),
+
+                // Enter warehouse and collect block
+
+                new ParallelHop(new IHop[]{
+                        new DropperHop(DropperActions.RECEIVE),
+                        new DriveAndIntakeBlockHop(Math.PI/2, 0.5)
+                }),
+                new NothingHop(500),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.75, -Math.PI/2,
+                        -90, 1200, 2),
+                new DeadReckonDrive(0.6, Math.PI, 300),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        -25, 500, 2),
+
+                // Approach shipping hub
+
+                new MoveUntilVisibleHop(this.shippingHubPipeline, 0.175, 0.25),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DropperHop(DropperActions.GOTO_3, 500),
+                new DeadReckonDrive(0.5, -Math.PI/2, 175),
+
+                // Drop freight
+
+                new DropperHop(DropperActions.DROP),
+
+                // Go back into warehouse
+
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        -25, 800, 2),
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        -90, 1000, 2),
+                new DeadReckonDrive(0.6, 0, 1000),
+                new ParallelHop(new IHop[]{
+                        new DropperHop(DropperActions.RECEIVE),
+                        new DriveAndIntakeBlockHop(Math.PI/2, 0.5)
+                }),
+                new NothingHop(500),
+
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.75, -Math.PI/2,
+                        -90, 1200, 2),
+                new DeadReckonDrive(0.6, Math.PI, 300),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.5, -Math.PI/2,
+                        -25, 500, 2),
+
+                // Approach shipping hub
+
+                new MoveUntilVisibleHop(this.shippingHubPipeline, 0.175, 0.25),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DropperHop(DropperActions.GOTO_3, 500),
+                new DeadReckonDrive(0.5, -Math.PI/2, 175),
+
+                // Drop freight
+
+                new DropperHop(DropperActions.DROP),
+
+                // Enter warehouse
+
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        -25, 800, 2),
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        -90, 1000, 2),
+                new DeadReckonDrive(0.6, 0, 1000),
+                new ParallelHop(new IHop[]{
+                        new DropperHop(DropperActions.RECEIVE),
+                        new ImuDrive(imu, this.createDrivePid(), 0.5, Math.PI/2,
+                                -90, 1500, 2),
+                }),
         };
     }
 }

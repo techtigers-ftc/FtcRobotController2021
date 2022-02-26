@@ -60,20 +60,9 @@ public class ImuTurn extends BaseHop {
         double actual = imuOrientation.firstAngle;
         double error = actual - targetAngle;
 
-        if (isDebouncing){
-            if (debounceTime.milliseconds() >= 300){
-                isDebouncing = false;
-                isFinished = isAtTarget(error);
-            } else{
-                turnPower = 0;
-            }
-        } else if( isAtTarget(error)){
-            isDebouncing = true;
-            debounceTime.reset();
-            turnPower = 0;
-        } else{
-            this.turnPower = pid.computeDriveAngle(error);
-        }
+
+        this.turnPower = pid.computeDriveAngle(error);
+        this.isFinished = isAtTarget(error);
 
     }
 

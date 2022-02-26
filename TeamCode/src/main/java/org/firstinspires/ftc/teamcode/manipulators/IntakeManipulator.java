@@ -61,7 +61,7 @@ public class IntakeManipulator implements IManipulator {
                         new RunUntilDistanceAction(this.intakeMotor, -1, 1.5),
 
                         new ParallelAction(new IAction[]{
-                                new ServoAction(this.intakeServo, 0.3, 500),
+                                new ServoAction(this.intakeServo, 0.6, 500),
                                 new MotorAction(this.intakeMotor, -1, 100)
 
                         }),
@@ -69,7 +69,7 @@ public class IntakeManipulator implements IManipulator {
                 };
             case TRANSFER:
                 return new IAction[]{
-                        new ServoAction(this.intakeServo, 0.3, 500)
+                        new ServoAction(this.intakeServo, 0.6, 500)
                 };
             default:
                 return new IAction[0];

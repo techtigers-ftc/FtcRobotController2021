@@ -62,7 +62,7 @@ public class RedCarouselFailSafeOpMode extends BaseOpMode {
 
 
     @Override
-    protected DropperActions scanBarcode(BarcodeDetector barcodeDetector) {
+    protected DropperActions getDropperAction(BarcodeDetector barcodeDetector) {
         return DropperActions.GOTO_3;
     }
 

@@ -88,7 +88,7 @@ public class HardwareManager {
 
         this.cage.setDirection(Servo.Direction.REVERSE);
 
-        this.intake.setDirection(Servo.Direction.REVERSE);
+        this.intake.setDirection(Servo.Direction.FORWARD);
 
         int cameraMonitorViewId = hardwareMap.appContext.getResources()
                 .getIdentifier("cameraMonitorViewId", "id", hardwareMap.appContext.getPackageName());
