@@ -33,6 +33,7 @@ import android.provider.ContactsContract;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -64,6 +65,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  */
 
 @Autonomous(name="BLUE Carousel Park Square", group="BlueCarousel")
+@Disabled
 public class BlueCarouselParkSquareOpMode extends BaseOpMode {
     public BlueCarouselParkSquareOpMode() throws IllegalArgumentException {
         super("blue");

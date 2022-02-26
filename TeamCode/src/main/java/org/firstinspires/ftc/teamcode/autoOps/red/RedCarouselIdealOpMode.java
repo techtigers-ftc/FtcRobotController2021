@@ -30,6 +30,7 @@
 package org.firstinspires.ftc.teamcode.autoOps.red;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -59,6 +60,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  */
 
 @Autonomous(name="RED Carousel through gap", group="RedCarousel")
+@Disabled
 public class RedCarouselIdealOpMode extends BaseOpMode {
     public RedCarouselIdealOpMode() throws IllegalArgumentException {
         super("red");

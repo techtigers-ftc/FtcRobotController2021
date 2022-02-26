@@ -31,6 +31,7 @@ package org.firstinspires.ftc.teamcode.autoOps.blue;
 
 import com.qualcomm.hardware.bosch.BNO055IMU;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -61,6 +62,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  */
 
 @Autonomous(name="BLUE Carousel Fail-safe", group="zFail-Safe")
+@Disabled
 public class BlueCarouselFailSafeOpMode extends BaseOpMode {
     public BlueCarouselFailSafeOpMode() throws IllegalArgumentException {
         super("blue");

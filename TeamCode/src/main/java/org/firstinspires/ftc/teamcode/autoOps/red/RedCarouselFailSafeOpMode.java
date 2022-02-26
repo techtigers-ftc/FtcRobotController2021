@@ -30,6 +30,7 @@
 package org.firstinspires.ftc.teamcode.autoOps.red;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -55,6 +56,7 @@ import org.firstinspires.ftc.teamcode.utils.BarcodeDetector;
  */
 
 @Autonomous(name="RED Carousel Fail-safe", group="zFail-Safe")
+@Disabled
 public class RedCarouselFailSafeOpMode extends BaseOpMode {
     public RedCarouselFailSafeOpMode() throws IllegalArgumentException {
         super("red");

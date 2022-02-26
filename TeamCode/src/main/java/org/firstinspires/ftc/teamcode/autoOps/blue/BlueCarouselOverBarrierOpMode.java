@@ -30,6 +30,7 @@
 package org.firstinspires.ftc.teamcode.autoOps.blue;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -60,6 +61,7 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  */
 
 @Autonomous(name="BLUE Carousel Over Barrier", group="BlueCarousel")
+@Disabled
 public class BlueCarouselOverBarrierOpMode extends BaseOpMode {
     public BlueCarouselOverBarrierOpMode() throws IllegalArgumentException {
         super("blue");

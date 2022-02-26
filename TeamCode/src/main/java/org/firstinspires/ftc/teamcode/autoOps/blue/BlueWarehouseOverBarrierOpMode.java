@@ -30,6 +30,7 @@
 package org.firstinspires.ftc.teamcode.autoOps.blue;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 
 import org.firstinspires.ftc.teamcode.autoOps.BaseOpMode;
 import org.firstinspires.ftc.teamcode.controllers.DropperActions;
@@ -57,6 +58,7 @@ import org.firstinspires.ftc.teamcode.controllers.hops.ParallelHop;
  */
 
 @Autonomous(name="BLUE Warehouse Over Barrier", group="BlueWarehouse")
+@Disabled
 public class BlueWarehouseOverBarrierOpMode extends BaseOpMode {
     public BlueWarehouseOverBarrierOpMode() throws IllegalArgumentException {
         super("blue");
