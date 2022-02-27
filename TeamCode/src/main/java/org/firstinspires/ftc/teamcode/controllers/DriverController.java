@@ -29,7 +29,7 @@ public class DriverController implements IController {
 
         this.gamepad = gamepad;
         this.gear = 1;
-        this.gears = new double[] {1, 0.4};
+        this.gears = new double[] {1, 0.7};
         this.bPressed = false;
     }
 
@@ -59,7 +59,7 @@ public class DriverController implements IController {
             bPressed = false;
         }
 
-        this.spinPower = 0.5 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
+        this.spinPower = 0.6 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
 
     }
 

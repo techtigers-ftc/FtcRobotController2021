@@ -23,6 +23,7 @@ package org.firstinspires.ftc.teamcode;
 
 import android.renderscript.ScriptGroup;
 
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -51,6 +52,7 @@ import java.util.concurrent.TimeoutException;
  * recording is active.
  */
 @TeleOp
+@Disabled
 public class BarcodeScannerTest extends LinearOpMode {
     @Override
     public void runOpMode() {
