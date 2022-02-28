@@ -11,10 +11,12 @@ import org.firstinspires.ftc.teamcode.utils.Pid;
  */
 public class PIDDriveTestController implements IController {
 
+    private static final double MULTIPLIER = 1000;
+
     private Gamepad gamepad;
     private ImuDrive pidDrive;
     private int selectorIndex = 0;
-    private double[] turnParameters = new double[] { 0.0, 0.0, 0.0, 0.9 };
+    private double[] turnParameters = new double[] { 0.0, 0.0, 0.0, 90/MULTIPLIER };
     private String[] selectorValues = new String[]{"[ -- Kp -- ]", "[ -- Ki -- ]", "[ -- Kd -- ]", "[-- Target Angle --]"};
 
     /**
@@ -41,8 +43,8 @@ public class PIDDriveTestController implements IController {
                     HardwareManager.getInstance().getImu(),
                     new Pid(this.turnParameters[0], this.turnParameters[1], this.turnParameters[2]),
                     0.25,
-                    0,
-                    turnParameters[3] * 100,
+                    Math.PI/2,
+                    turnParameters[3] * MULTIPLIER,
                     5000,
                     2
             );
@@ -60,33 +62,29 @@ public class PIDDriveTestController implements IController {
             }
 
 
+            if (gamepad.dpad_up) {
+                debounce = true;
+                turnParameters[selectorIndex] +=1/MULTIPLIER;
+            }
+            if (gamepad.dpad_down) {
+                debounce = true;
+                turnParameters[selectorIndex] -=1/MULTIPLIER;
+            }
             if (gamepad.right_trigger > 0) {
                 debounce = true;
-                turnParameters[selectorIndex] +=0.1;
+                turnParameters[selectorIndex] +=10/MULTIPLIER;
             }
             if (gamepad.left_trigger > 0) {
                 debounce = true;
-                turnParameters[selectorIndex] -=0.1;
+                turnParameters[selectorIndex] -=10/MULTIPLIER;
             }
-
             if (gamepad.right_bumper) {
                 debounce = true;
-                turnParameters[selectorIndex] +=1;
+                turnParameters[selectorIndex] += 100/MULTIPLIER;
             }
-
             if (gamepad.left_bumper) {
                 debounce = true;
-                turnParameters[selectorIndex] -=1;
-            }
-
-            if (gamepad.dpad_up) {
-                debounce = true;
-                turnParameters[selectorIndex] +=0.01;
-            }
-
-            if (gamepad.dpad_down) {
-                debounce = true;
-                turnParameters[selectorIndex] -=0.01;
+                turnParameters[selectorIndex] -= 100/MULTIPLIER;
             }
 
             if (gamepad.x) {
@@ -133,7 +131,7 @@ public class PIDDriveTestController implements IController {
         return this.turnParameters[2];
     }
     public double getTargetAngle(){
-        return this.turnParameters[3] * 100;
+        return this.turnParameters[3] * MULTIPLIER;
     }
 
     /**

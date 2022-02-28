@@ -45,7 +45,7 @@ public class Pid {
         this.runTime.reset();
 
         this.lastError = 0;
-        this.lastTime = runTime.milliseconds();
+        this.lastTime = runTime.milliseconds()/1000;
         this.lastTime = 0;
 
 
@@ -65,18 +65,14 @@ public class Pid {
             error = error + 360;
         }
 
-        double currentTime = this.runTime.milliseconds();
+        double currentTime = this.runTime.milliseconds()/1000;
         double elapsedTime = currentTime - lastTime;
         lastTime = currentTime;
         double errorChange = 0;
 
-        if ( elapsedTime > 0){
-
-            //slope
+        if (elapsedTime > 0){
             errorChange = (error - lastError)/elapsedTime;
-
-
-            totalError = lastError*elapsedTime + totalError;
+            totalError += (error + lastError) * 0.5 * elapsedTime;
         }
 
         lastError = error;
@@ -85,8 +81,6 @@ public class Pid {
         steering += errorChange * kd;
         steering += totalError * ki;
 
-
         return steering;
-
     }
 }

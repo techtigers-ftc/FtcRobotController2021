@@ -60,21 +60,20 @@ import java.text.DecimalFormat;
  */
 
 @TeleOp(name="PID test", group="Linear Opmode")
-@Disabled
 public class PIDTestOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
-        hwManager.getIntake().setPosition(0.3);
+        hwManager.getIntake().setPosition(0.6);
         hwManager.getLeftArm().setPosition(0.03);
         hwManager.getRightArm().setPosition(0.03);
         hwManager.getCage().setPosition(0.17);
 
         IDriver driver = new MecanumDriver(hwManager.getLeftFront(), hwManager.getLeftBack(),
                 hwManager.getRightFront(), hwManager.getRightBack());
-        PIDTestController driveController = new PIDTestController(gamepad1);
+        PIDDriveTestController driveController = new PIDDriveTestController(gamepad1);
 
         waitForStart();
 
@@ -84,7 +83,7 @@ public class PIDTestOpMode extends LinearOpMode {
 
             Orientation imuOrientation = hwManager.getImu().getAngularOrientation(AxesReference.INTRINSIC, AxesOrder.ZYX, AngleUnit.DEGREES);
 
-            DecimalFormat round = new DecimalFormat("0.00");
+            DecimalFormat round = new DecimalFormat("0.000");
             telemetry.addData("", driveController.getSelector());
             telemetry.addData("Kp    : ", round.format(driveController.getKp()));
             telemetry.addData("Ki    : ", round.format(driveController.getKi()));
