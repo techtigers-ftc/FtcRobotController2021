@@ -5,6 +5,8 @@ import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
+import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.SeriesHop;
 import org.firstinspires.ftc.teamcode.utils.HardwareManager;
 import org.firstinspires.ftc.teamcode.utils.Pid;
 
@@ -47,7 +49,7 @@ public class DriverController implements IController {
     public void update(){
 
         if (currentHop != null){
-            if (currentHop.isFinished() || gamepad.b){
+            if (currentHop.isFinished() || gamepad.x){
                 currentHop = null;
             } else{
                 currentHop.update();
@@ -128,7 +130,11 @@ public class DriverController implements IController {
         this.spinPower = 0.6 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
 
         if (gamepad.a){
-            this.currentHop = new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),90,0);
+            this.currentHop = new SeriesHop(new IHop[]{
+                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),90,0),
+                    new NothingHop(500),
+                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),-90,0)
+            } );
         }
     }
 }
