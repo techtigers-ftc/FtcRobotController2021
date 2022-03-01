@@ -105,7 +105,7 @@ public class SeriesHop extends BaseHop {
 
     @Override
     public boolean isFinished(){
-        return this.isFinished();
+        return this.isFinished;
     }
 
 
