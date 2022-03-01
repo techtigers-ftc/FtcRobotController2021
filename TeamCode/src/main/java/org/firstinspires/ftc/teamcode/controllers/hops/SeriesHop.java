@@ -4,6 +4,9 @@ import org.firstinspires.ftc.teamcode.controllers.DropperActions;
 import org.firstinspires.ftc.teamcode.controllers.IntakeActions;
 
 public class SeriesHop extends BaseHop {
+    /**
+     * This class executes a series of hops in order
+     */
     private double drivePower;
     private double turnPower;
     private double driveDirection;
@@ -16,6 +19,9 @@ public class SeriesHop extends BaseHop {
     private IntakeActions intakeActions;
 
     public SeriesHop(IHop[] hops) throws IllegalArgumentException{
+        /**
+         * Setting and initializing params
+         */
         if (hops == null) {
             throw new IllegalArgumentException("Invalid hops (arg #1)");
         }
@@ -28,6 +34,8 @@ public class SeriesHop extends BaseHop {
     }
 
     private void gotoNextHop() {
+        //calculating whether to go to the next hop or not
+        //if final hop in array, use a nothing hop
         this.hopIndexIndex++;
         this.currentHop = this.hops.length == this.hopIndexIndex? new NothingHop() : this.hops[this.hopIndexIndex];
         this.currentHop.start();
@@ -35,7 +43,7 @@ public class SeriesHop extends BaseHop {
 
     @Override
     public void update() {
-        // Entirely Rick Chubb's fault
+        // sets the hop's properties to the series hop's properties
         this.currentHop.update();
         this.driveDirection = this.currentHop.getDriveDirection();
         this.drivePower = this.currentHop.getDrivePower();
@@ -52,26 +60,31 @@ public class SeriesHop extends BaseHop {
         }
     }
     @Override
+    //set drive direction
     public double getDriveDirection() {
         return this.driveDirection;
     }
 
     @Override
+    //set drive power
     public double getDrivePower() {
         return this.drivePower;
     }
 
     @Override
+    //set turn power
     public double getTurnPower() {
         return this.turnPower;
     }
 
     @Override
+    //set inake power
     public double getIntakePower() {
         return this.intakePower;
     }
 
     @Override
+    //set spin power
     public double getSpinPower() {
         return this.spinPower;
     }

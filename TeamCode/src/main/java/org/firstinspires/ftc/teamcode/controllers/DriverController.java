@@ -120,6 +120,7 @@ public class DriverController implements IController {
         //this is the speed of the orientation turn, just plain right stick x
         this.turnPower = (y < 0)? -gamepad.right_stick_x : gamepad.right_stick_x;
 
+        // gears allow us to make smaller adjustments as the normal robot is very sensitive
         if (gamepad.b && !bPressed){
             int numOfGears = gears.length;
             gear = gear%numOfGears + 1;
@@ -129,6 +130,8 @@ public class DriverController implements IController {
         }
         this.spinPower = 0.6 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
 
+        // this is the teleOp assist
+        // when button is pressed, a series of tasks are completed while ignoring other inputs other than the cancel
         if (gamepad.a){
             this.currentHop = new SeriesHop(new IHop[]{
                     new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),90,0),
