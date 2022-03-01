@@ -17,6 +17,7 @@ public class SeriesHop extends BaseHop {
     private IHop currentHop;
     private DropperActions dropperActions;
     private IntakeActions intakeActions;
+    private boolean isFinished;
 
     public SeriesHop(IHop[] hops) throws IllegalArgumentException{
         /**
@@ -31,13 +32,18 @@ public class SeriesHop extends BaseHop {
         this.turnPower = 0;
         this.hopIndexIndex = -1;
         this.gotoNextHop();
+        this.isFinished = false;
     }
 
     private void gotoNextHop() {
         //calculating whether to go to the next hop or not
         //if final hop in array, use a nothing hop
         this.hopIndexIndex++;
-        this.currentHop = this.hops.length == this.hopIndexIndex? new NothingHop() : this.hops[this.hopIndexIndex];
+        if (this.hops.length == this.hopIndexIndex){
+            isFinished = true;
+        } else{
+            currentHop = this.hops[hopIndexIndex];
+        }
         this.currentHop.start();
     }
 
@@ -95,6 +101,11 @@ public class SeriesHop extends BaseHop {
 
     public IntakeActions getIntakeAction() {
         return this.intakeActions;
+    }
+
+    @Override
+    public boolean isFinished(){
+        return this.isFinished();
     }
 
 

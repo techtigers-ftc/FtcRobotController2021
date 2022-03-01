@@ -3,7 +3,9 @@ package org.firstinspires.ftc.teamcode.controllers;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.util.Range;
 
+import org.firstinspires.ftc.teamcode.controllers.hops.DeadReckonDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.IHop;
+import org.firstinspires.ftc.teamcode.controllers.hops.ImuDrive;
 import org.firstinspires.ftc.teamcode.controllers.hops.ImuTurn;
 import org.firstinspires.ftc.teamcode.controllers.hops.NothingHop;
 import org.firstinspires.ftc.teamcode.controllers.hops.SeriesHop;
@@ -26,11 +28,12 @@ public class DriverController implements IController {
     private double[] gears;
     private boolean bPressed;
     private IHop currentHop;
+    private String side;
 
     /**
      * Sets up the gamepad
      */
-    public DriverController(Gamepad gamepad){
+    public DriverController(Gamepad gamepad, String side){
         if (gamepad == null){
             throw new IllegalArgumentException("Invalid Gamepad (arg 1)");
         }
@@ -40,6 +43,7 @@ public class DriverController implements IController {
         this.gears = new double[] {1, 0.7};
         this.bPressed = false;
         this.currentHop = null;
+        this.side = side;
     }
 
     /**
@@ -128,15 +132,26 @@ public class DriverController implements IController {
         } else if (bPressed && !gamepad.b){
             bPressed = false;
         }
-        this.spinPower = 0.6 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
+
+
+        //this.spinPower = 0.6 * ((gamepad.left_bumper?-1:0) + (gamepad.right_bumper?1:0));
+
+        if (gamepad.left_bumper){
+            if(side == "red"){
+                this.spinPower = 0.6;
+            } else{
+                this.spinPower = -0.6;
+            }
+        }
+
+        double driveDir = (side == "red")? Math.PI : 0;
 
         // this is the teleOp assist
         // when button is pressed, a series of tasks are completed while ignoring other inputs other than the cancel
-        if (gamepad.a){
+        if (gamepad.left_trigger > 2){
             this.currentHop = new SeriesHop(new IHop[]{
-                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),90,0),
-                    new NothingHop(500),
-                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01,0.005,0.005),-90,0)
+                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.05,0.005,0.005),0,0),
+                    new DeadReckonDrive(1,driveDir,200)
             } );
         }
     }
