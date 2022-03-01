@@ -66,7 +66,7 @@ import java.util.List;
  */
 
 @TeleOp(name="Start Opmode", group="Linear Opmode")
-public class StartOpMode extends LinearOpMode {
+public class RedOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
         HardwareManager.initialize(hardwareMap, telemetry);
@@ -78,7 +78,7 @@ public class StartOpMode extends LinearOpMode {
         IManipulator spinner = new SpinnerManipulator(hwManager.getSpinnerMotor());
         IManipulator dropper = new DropperManipulator(hwManager.getLeftArm(), hwManager.getRightArm(), hwManager.getCage());
 
-        IController driveController = new DriverController(gamepad1);
+        IController driveController = new DriverController(gamepad1, "red");
         IController manipulatorController = new ManipulatorController(gamepad2);
 
         hwManager.getIntake().setPosition(0.04);
