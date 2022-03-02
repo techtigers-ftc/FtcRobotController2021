@@ -43,7 +43,7 @@ public class PIDDriveTestController implements IController {
                     HardwareManager.getInstance().getImu(),
                     new Pid(this.turnParameters[0], this.turnParameters[1], this.turnParameters[2]),
                     0.25,
-                    Math.PI/2,
+                    -Math.PI/2,
                     turnParameters[3] * MULTIPLIER,
                     5000,
                     2

@@ -138,19 +138,21 @@ public class DriverController implements IController {
 
         if (gamepad.left_bumper){
             if(side == "red"){
-                this.spinPower = 0.6;
-            } else{
                 this.spinPower = -0.6;
+            } else{
+                this.spinPower = 0.6;
             }
+        } else {
+            this.spinPower = 0;
         }
 
-        double driveDir = (side == "red")? Math.PI : 0;
+        double driveDir = (side == "red")? 0 : Math.PI;
 
         // this is the teleOp assist
         // when button is pressed, a series of tasks are completed while ignoring other inputs other than the cancel
-        if (gamepad.left_trigger > 2){
+        if (gamepad.left_trigger > 0.1){
             this.currentHop = new SeriesHop(new IHop[]{
-                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.05,0.005,0.005),0,0),
+//                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01, 0.064, 0.001),-Math.PI/2,2),
                     new DeadReckonDrive(1,driveDir,200)
             } );
         }

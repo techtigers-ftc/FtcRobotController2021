@@ -64,6 +64,7 @@ public class Pid {
         if (error < -180){
             error = error + 360;
         }
+        HardwareManager.getInstance().getTelemetry().addData("error", error);
 
         double currentTime = this.runTime.milliseconds()/1000;
         double elapsedTime = currentTime - lastTime;

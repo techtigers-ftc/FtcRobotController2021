@@ -116,13 +116,18 @@ public class BaseOpMode extends LinearOpMode {
     // 0.1, 0, 10
 //    0.01, 0.005, 0.005
 
+    // For turns under 10 degrees
+    protected Pid createMiniTurnPid() {
+        return new Pid(0.01, 0.064, 0.001);
+    }
+
 
     protected Pid createDrivePid() {
-        return new Pid(0.010, 0, 0.05);
+        return new Pid(0.030, 0, 0);
     }
 
     protected Pid createBackwardDrivePid() {
-        return new Pid(-0.010, 0, -0.05);
+        return new Pid(-0.030, 0, 0);
     }
 
     protected Pid createShippingHubPid() {
@@ -200,6 +205,7 @@ public class BaseOpMode extends LinearOpMode {
                 intake.manipulate(controller);
 
                 telemetry.addData("Level", level);
+                telemetry.addData("Avg Whiteness", shippingHubPipeline.getAvgValue());
 
                 telemetry.update();
             }

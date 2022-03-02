@@ -61,7 +61,7 @@ import org.firstinspires.ftc.teamcode.utils.HardwareManager;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Start Opmode", group="Linear Opmode")
+@TeleOp(name="Blue Opmode", group="BLUE")
 public class BlueOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {

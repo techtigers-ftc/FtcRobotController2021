@@ -65,7 +65,7 @@ import java.util.List;
  * Remove or comment out the @Disabled line to add this opmode to the Driver Station OpMode list
  */
 
-@TeleOp(name="Start Opmode", group="Linear Opmode")
+@TeleOp(name="Red Opmode", group="RED")
 public class RedOpMode extends LinearOpMode {
     @Override
     public void runOpMode() {
