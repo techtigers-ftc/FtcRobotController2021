@@ -72,17 +72,37 @@ public class BlueCarouselOpMode extends BaseOpMode {
 //                .build();
 
         MoveUntilVisibleHop moveHop = new MoveUntilVisibleHop(this.shippingHubPipeline,
-                (multiplier == 1)? 0.175: 0.15, 0.25);
+                (multiplier == 1)? 0.15: 0.15, 0.25);
 
         return new IHop[]{
-//                new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
-//                        0, 300, 2),
-//                new DeadReckonDrive(multiplier * 0.5, 0, 1000),
-//                new RunSpinner(0.5, 3000),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
+                        0, 400, 2),
+                new ImuTurn(imu, createMiniTurnPid(), 0, 2),
+                new DeadReckonDrive(multiplier * 0.5, 0, 800),
+                new ImuTurn(imu, createMiniTurnPid(), 0, 2),
+                new DeadReckonDrive(multiplier * 0.25, 0, 800),
+                new RunSpinner(multiplier * 0.6, 2200),
+
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.3, -Math.PI/2,
-                        0, 5000, 2),
-//                new ImuTurn(imu, this.createTurnPid(), multiplier * 90, 2),
-//                new ImuDrive(imu, this.createBackwardDrivePid(), 0.3, -Math.PI/2, 0, 600,2)
+                        0, 2500, 2),
+                new ImuTurn(imu, this.createTurnPid(), multiplier * 90, 2),
+                moveHop,
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+
+                new ImuDrive(imu, this.createDrivePid(), multiplier * 0.25, Math.PI/2,
+                        90, 100, 2),
+                new DropperHop(dropperLevel, 500),
+                new ImuDrive(imu, this.createBackwardDrivePid(), multiplier * 0.25, -Math.PI/2,
+                        90, 200, 2),
+                new DropperHop(DropperActions.DROP),
+
+                new ImuDrive(imu, this.createDrivePid(), multiplier * 0.4, Math.PI/2,
+                        90, 1000, 2),
+                new DropperHop(DropperActions.RECEIVE, 500),
+                new ImuTurn(imu, createTurnPid(), multiplier * -90, 2),
+                new DeadReckonDrive(multiplier * 0.4, 0, 1000),
+                new ImuDrive(imu, this.createBackwardDrivePid(), multiplier * 0.25, -Math.PI/2,
+                        -90, 1200, 2),
         };
 
     }

@@ -76,14 +76,15 @@ public class BlueWarehouseOpMode extends BaseOpMode {
 //                .build();
 
         MoveUntilVisibleHop moveHop = new MoveUntilVisibleHop(this.shippingHubPipeline,
-                (multiplier == 1)? 0.175: 0.15, 0.25);
+                (multiplier == 1)? 0.1: 0.15, 0.25);
 
         return new IHop[]{
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
                         0, 250, 2),
-                new ImuTurn(imu, this.createTurnPid(), multiplier * -25, 2),
+                new ImuTurn(imu, this.createMidTurnPid(), multiplier * -25, 2),
                 moveHop,
-                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.2),
+                new DeadReckonDrive(0.5, Math.PI/2, 100),
                 new DropperHop(dropperLevel, 500),
                 new DeadReckonDrive(0.5, -Math.PI/2, 175),
                 new DropperHop(DropperActions.DROP),
@@ -103,9 +104,6 @@ public class BlueWarehouseOpMode extends BaseOpMode {
                         new DriveAndIntakeBlockHop(Math.PI/2, 0.5)
                 }),
                 new NothingHop(500),
-//                new ImuDrive(imu, this.createBackwardDrivePid(), 0.75, -Math.PI/2,
-//                        multiplier * -88, 200, 2),
-//                new DeadReckonDrive(multiplier * 0.5, 0, 300),
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.75, -Math.PI/2,
                         multiplier * -92, 1000, 2),
                 new DeadReckonDrive(multiplier * 0.6, Math.PI, 300),
@@ -116,7 +114,7 @@ public class BlueWarehouseOpMode extends BaseOpMode {
 
                 new DropperHop(DropperActions.GOTO_3, 500),
                 moveHop,
-                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.2),
                 new DeadReckonDrive(0.5, -Math.PI/2, 125),
 
                 // Drop freight
@@ -146,9 +144,9 @@ public class BlueWarehouseOpMode extends BaseOpMode {
 
                 new DropperHop(DropperActions.GOTO_3, 500),
                 moveHop,
-                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
+                new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.2),
 
-                new ImuTurn(imu, this.createMiniTurnPid(), (multiplier == 1)? -15: 25, 2),
+                new ImuTurn(imu, this.createMiniTurnPid(), multiplier * -15, 2),
                 new DeadReckonDrive(0.5, -Math.PI/2, 175),
 
                 // Drop freight

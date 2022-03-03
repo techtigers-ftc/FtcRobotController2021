@@ -121,6 +121,10 @@ public class BaseOpMode extends LinearOpMode {
         return new Pid(0.01, 0.064, 0.001);
     }
 
+    // For turns between 20 - 30 degrees
+    protected Pid createMidTurnPid() {
+        return new Pid(0.01, 0.035, 0.005);
+    }
 
     protected Pid createDrivePid() {
         return new Pid(0.030, 0, 0);
@@ -135,7 +139,7 @@ public class BaseOpMode extends LinearOpMode {
     }
 
     @Override
-    public void runOpMode() throws InterruptedException {
+    public void runOpMode() {
         HardwareManager.initialize(hardwareMap, telemetry);
         HardwareManager hwManager = HardwareManager.getInstance();
 
@@ -212,7 +216,7 @@ public class BaseOpMode extends LinearOpMode {
         } finally {
             telemetry.addLine("Closing camera");
             telemetry.update();
-            hwManager.getInstance().closeCamera();
+            hwManager.closeCamera();
         }
     }
 }
