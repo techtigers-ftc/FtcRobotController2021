@@ -73,7 +73,7 @@ public class RedCarouselOpMode extends BaseOpMode {
 
         return new IHop[]{
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
-                        0, 400, 2),
+                        0, 00, 2),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),
                 new DeadReckonDrive(multiplier * 0.5, 0, 800),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),

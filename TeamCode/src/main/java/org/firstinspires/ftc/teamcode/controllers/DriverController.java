@@ -116,7 +116,8 @@ public class DriverController implements IController {
         //Inverted from y/x to x/y so that the 0 points forward as it would face to the right in y/x
         double y = -1*(gamepad.left_stick_y);
         double actualDir = Math.atan2(y,-gamepad.left_stick_x);
-        this.driveDirection = (actualDir+ Math.PI*2)%(Math.PI*2);
+        this.driveDirection = (actualDir);
+        //  + Math.PI*2)%(Math.PI*2)
 
         //power is the hypotenuse of the triangle made by the x and y of the left stick
         this.drivePower = Range.clip(Math.hypot(gamepad.left_stick_x, gamepad.left_stick_y), -1,1);
@@ -148,13 +149,13 @@ public class DriverController implements IController {
 
         double driveDir = (side == "red")? 0 : Math.PI;
 
-        // this is the teleOp assist
-        // when button is pressed, a series of tasks are completed while ignoring other inputs other than the cancel
-        if (gamepad.left_trigger > 0.1){
-            this.currentHop = new SeriesHop(new IHop[]{
-//                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01, 0.064, 0.001),-Math.PI/2,2),
-                    new DeadReckonDrive(1,driveDir,200)
-            } );
-        }
+//        // this is the teleOp assist
+//        // when button is pressed, a series of tasks are completed while ignoring other inputs other than the cancel
+//        if (gamepad.left_trigger > 0.1){
+//            this.currentHop = new SeriesHop(new IHop[]{
+////                    new ImuTurn(HardwareManager.getInstance().getImu(), new Pid(0.01, 0.064, 0.001),-Math.PI/2,2),
+//                    new DeadReckonDrive(1,driveDir,200)
+//            } );
+//        }
     }
 }

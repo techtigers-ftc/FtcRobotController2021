@@ -94,7 +94,7 @@ public class BlueWarehouseOpMode extends BaseOpMode {
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
                         multiplier * -25, 800, 2),
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
-                        multiplier * -90, 1000, 2),
+                        multiplier * -90, 700, 2),
                 new DeadReckonDrive(multiplier * 0.6, 0, 1000),
 
                 // Enter warehouse and collect block
@@ -126,7 +126,7 @@ public class BlueWarehouseOpMode extends BaseOpMode {
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
                         multiplier * -25, 800, 2),
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
-                        multiplier * -90, 1000, 2),
+                        multiplier * -90, 700, 2),
                 new DeadReckonDrive(multiplier * 0.6, 0, 1000),
                 new ParallelHop(new IHop[]{
                         new DropperHop(DropperActions.RECEIVE),
@@ -158,7 +158,7 @@ public class BlueWarehouseOpMode extends BaseOpMode {
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
                         multiplier * -25, 800, 2),
                 new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
-                        multiplier * -90, 1000, 2),
+                        multiplier * -90, 700, 2),
                 new DeadReckonDrive(multiplier * 0.6, 0, 1000),
                 new ParallelHop(new IHop[]{
                         new DropperHop(DropperActions.RECEIVE),
