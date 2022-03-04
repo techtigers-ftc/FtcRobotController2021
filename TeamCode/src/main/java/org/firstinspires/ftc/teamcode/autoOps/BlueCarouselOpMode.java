@@ -76,7 +76,7 @@ public class BlueCarouselOpMode extends BaseOpMode {
 
         return new IHop[]{
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
-                        0, 400, 2),
+                        0, 200, 2),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),
                 new DeadReckonDrive(multiplier * 0.5, 0, 800),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),
@@ -89,21 +89,20 @@ public class BlueCarouselOpMode extends BaseOpMode {
                 moveHop,
                 new DetectHubStrafeHop(this.shippingHubPipeline, createShippingHubPid(), 0.15),
 
-                new ImuDrive(imu, this.createDrivePid(), multiplier * 0.25, Math.PI/2,
-                        90, 100, 2),
+                new ImuDrive(imu, this.createDrivePid(), 0.25, Math.PI/2,
+                        multiplier * 90, 100, 2),
                 new DropperHop(dropperLevel, 500),
-                new ImuDrive(imu, this.createBackwardDrivePid(), multiplier * 0.25, -Math.PI/2,
-                        90, 200, 2),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
+                        multiplier * 90, 200, 2),
                 new DropperHop(DropperActions.DROP),
 
-                new ImuDrive(imu, this.createDrivePid(), multiplier * 0.4, Math.PI/2,
-                        90, 1000, 2),
+                new ImuDrive(imu, this.createDrivePid(), 0.4, Math.PI/2,
+                        multiplier * 90, 1000, 2),
                 new DropperHop(DropperActions.RECEIVE, 500),
                 new ImuTurn(imu, createTurnPid(), multiplier * -90, 2),
-                new DeadReckonDrive(multiplier * 0.4, 0, 1000),
-                new ImuDrive(imu, this.createBackwardDrivePid(), multiplier * 0.25, -Math.PI/2,
-                        -90, 1200, 2),
+                new DeadReckonDrive(multiplier * 0.4, 0, 900),
+                new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
+                        multiplier * -90, 1200, 2),
         };
-
     }
 }

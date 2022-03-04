@@ -73,7 +73,7 @@ public class RedCarouselOpMode extends BaseOpMode {
 
         return new IHop[]{
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
-                        0, 00, 2),
+                        0, 200, 2),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),
                 new DeadReckonDrive(multiplier * 0.5, 0, 800),
                 new ImuTurn(imu, createMiniTurnPid(), 0, 2),
@@ -97,10 +97,9 @@ public class RedCarouselOpMode extends BaseOpMode {
                         multiplier * 90, 1000, 2),
                 new DropperHop(DropperActions.RECEIVE, 500),
                 new ImuTurn(imu, createTurnPid(), multiplier * -90, 2),
-                new DeadReckonDrive(multiplier * 0.4, 0, 1000),
+                new DeadReckonDrive(multiplier * 0.4, 0, 900),
                 new ImuDrive(imu, this.createBackwardDrivePid(), 0.25, -Math.PI/2,
                         multiplier * -90, 1200, 2),
         };
-
     }
 }
