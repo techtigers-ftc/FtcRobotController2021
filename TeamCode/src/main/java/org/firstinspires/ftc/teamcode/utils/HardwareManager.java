@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraName;
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
+import org.firstinspires.ftc.teamcode.inputs.State;
 
 /**
  * Is a manager for all of our physical devices that we connect to the robot
@@ -23,6 +24,7 @@ public class HardwareManager {
     private DcMotor rightBack;
     private DcMotor spinnerMotor;
     private DcMotor intakeMotor;
+
     private Servo leftArm;
     private Servo rightArm;
     private Servo cage;
@@ -31,6 +33,11 @@ public class HardwareManager {
     private WebcamName cameraName;
     private BNO055IMU imu;
     private DistanceSensor color;
+    private State state;
+
+    private DcMotor rightEncoder;
+    private DcMotor leftEncoder;
+    private DcMotor backEncoder;
 
     private static HardwareManager instance;
 
@@ -44,9 +51,17 @@ public class HardwareManager {
 
     private HardwareManager(HardwareMap hardwareMap, Telemetry telemetry){
         this.leftFront = hardwareMap.get(DcMotor.class, "left_front");
+        leftFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         this.leftBack = hardwareMap.get(DcMotor.class, "left_back");
+        leftBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         this.rightFront = hardwareMap.get(DcMotor.class, "right_front");
+        rightFront.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
         this.rightBack = hardwareMap.get(DcMotor.class, "right_back");
+        rightBack.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+
 
         this.spinnerMotor = hardwareMap.get(DcMotor.class, "spinner");
         this.intakeMotor = hardwareMap.get(DcMotor.class, "intake_motor");
@@ -58,14 +73,9 @@ public class HardwareManager {
 
         this.color = hardwareMap.get(DistanceSensor.class, "color");
 
-//        BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
-//        parameters.angleUnit           = BNO055IMU.AngleUnit.DEGREES;
-//        parameters.accelUnit           = BNO055IMU.AccelUnit.METERS_PERSEC_PERSEC;
-//        parameters.calibrationDataFile = "BNO055IMUCalibration.json"; // see the calibration sample opmode
-//        parameters.loggingEnabled      = true;
-//        parameters.loggingTag          = "IMU";
-//        parameters.accelerationIntegrationAlgorithm = new JustLoggingAccelerationIntegrator();
-
+        this.leftEncoder = hardwareMap.get(DcMotor.class, "left_encoder");
+        this.rightEncoder = hardwareMap.get(DcMotor.class, "right_encoder");
+        this.backEncoder = hardwareMap.get(DcMotor.class, "back_encoder");
 
         BNO055IMU.Parameters parameters = new BNO055IMU.Parameters();
         parameters.angleUnit = BNO055IMU.AngleUnit.DEGREES;
@@ -93,6 +103,8 @@ public class HardwareManager {
         this.intake.setDirection(Servo.Direction.REVERSE);
 
         this.cameraName = hardwareMap.get(WebcamName.class, "cam");
+
+        this.state = new State();
     }
 
     public static void initialize(HardwareMap hardwareMap, Telemetry telemetry){
@@ -157,5 +169,13 @@ public class HardwareManager {
     public BNO055IMU getImu() {return imu;}
 
     public DistanceSensor getColorSensor() {return color;}
+
+    public State getState() {return state;}
+
+    public DcMotor getRightEncoder() {return rightEncoder;}
+
+    public DcMotor getLeftEncoder() {return leftEncoder;}
+
+    public DcMotor getBackEncoder() {return backEncoder;}
 }
 

@@ -42,6 +42,9 @@ import org.firstinspires.ftc.teamcode.controllers.IController;
 import org.firstinspires.ftc.teamcode.controllers.ManipulatorController;
 import org.firstinspires.ftc.teamcode.drivers.IDriver;
 import org.firstinspires.ftc.teamcode.drivers.MecanumDriver;
+import org.firstinspires.ftc.teamcode.inputs.IInput;
+import org.firstinspires.ftc.teamcode.inputs.State;
+import org.firstinspires.ftc.teamcode.inputs.StateUpdater;
 import org.firstinspires.ftc.teamcode.manipulators.IManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.DropperManipulator;
 import org.firstinspires.ftc.teamcode.manipulators.IntakeManipulator;
@@ -80,6 +83,12 @@ public class StartOpMode extends LinearOpMode {
 
         IController driveController = new DriverController(gamepad1);
         IController manipulatorController = new ManipulatorController(gamepad2);
+        IInput[] inputs = new IInput[]{
+
+        };
+        State state = new State();
+        StateUpdater stateUpdater = new StateUpdater(inputs, state);
+
 
         hwManager.getIntake().setPosition(0.04);
         hwManager.getLeftArm().setPosition(0.03);
@@ -101,6 +110,8 @@ public class StartOpMode extends LinearOpMode {
             spinner.manipulate(driveController);
             dropper.manipulate(manipulatorController);
             intake.manipulate(manipulatorController);
+
+            stateUpdater.update();
 
             telemetry.addData("Left Arm", hwManager.getLeftArm().getPosition());
             telemetry.addData("Right Arm", hwManager.getRightArm().getPosition());
